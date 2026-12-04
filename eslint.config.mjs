@@ -13,7 +13,7 @@ const compat = new FlatCompat({
 
 export default [
   {
-    ignores: ['dist/**', 'node_modules/**', 'worker/**'],
+    ignores: ['dist/**', 'node_modules/**', 'worker/node_modules/**', 'worker/.wrangler/**'],
   },
   ...compat.config({
     extends: ['./.eslintrc.json'],
