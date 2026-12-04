@@ -53,7 +53,7 @@ A deployable skeleton: Vite + TypeScript site on Vercel serving correct security
 
   Depends: M0-T01
 
-- [ ] **M0-T04** Scaffold Cloudflare Worker
+- [x] **M0-T04** Scaffold Cloudflare Worker
 
   Files: `worker/wrangler.toml`, `worker/src/index.ts`, `worker/package.json`, `worker/tsconfig.json`
 

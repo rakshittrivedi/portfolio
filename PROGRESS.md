@@ -3,8 +3,8 @@
 ## Status
 - **Current Milestone:** M0 — Repo, Tooling, CI, Vercel, Worker Scaffold, Security Headers
 - **Active Branch:** `m0-scaffold`
-- **Last Completed Task ID:** `M0-T03` (Set up GitHub Actions CI)
-- **Next Task ID:** `M0-T04` (Scaffold Cloudflare Worker)
+- **Last Completed Task ID:** `M0-T04` (Scaffold Cloudflare Worker)
+- **Next Task ID:** `M0-T05` (Add rate-limit stub to Worker)
 
 ## Source of Truth Verified
 - `/requirements.md`
