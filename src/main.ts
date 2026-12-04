@@ -5,11 +5,18 @@ export function mountApp(root: HTMLElement | null): void {
     return;
   }
 
-  root.innerHTML = `
-    <main id="main-content" class="signal-express-shell">
-      <p>Signal Express — Track laid. Boarding opens soon.</p>
-    </main>
-  `;
+  const main = document.createElement('main');
+  main.id = 'main-content';
+  main.className = 'signal-express-shell';
+
+  const heading = document.createElement('h1');
+  heading.textContent = 'Signal Express';
+
+  const status = document.createElement('p');
+  status.textContent = 'Track laid. Boarding opens soon.';
+
+  main.append(heading, status);
+  root.replaceChildren(main);
 }
 
 if (typeof document !== 'undefined') {
