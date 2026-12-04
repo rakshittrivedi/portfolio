@@ -4,6 +4,8 @@ assets/events/**/
 assets/events/**
 .env
 .env.*
+.dev.vars
+.dev.vars.*
 .wrangler/
 coverage/
 playwright-report/
