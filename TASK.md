@@ -17,7 +17,7 @@ Do not guess content. Procedural placeholder art first; final art swaps in at M1
 ### Milestone goal
 A deployable skeleton: Vite + TypeScript site on Vercel serving correct security headers; Cloudflare Worker scaffold returning `200 OK`; GitHub Actions CI running lint + type-check + build.
 
-- [ ] **M0-T01** Initialise Vite + TypeScript project
+- [x] **M0-T01** Initialise Vite + TypeScript project
 
   Files: `package.json`, `vite.config.ts`, `tsconfig.json`, `src/main.ts`, `index.html`, `.gitignore`
 
@@ -29,7 +29,7 @@ A deployable skeleton: Vite + TypeScript site on Vercel serving correct security
 
   Depends: —
 
-- [ ] **M0-T02** Add Vercel configuration with security headers
+- [x] **M0-T02** Add Vercel configuration with security headers
 
   Files: `vercel.json`
 
@@ -41,7 +41,7 @@ A deployable skeleton: Vite + TypeScript site on Vercel serving correct security
 
   Depends: M0-T01
 
-- [ ] **M0-T03** Set up GitHub Actions CI
+- [x] **M0-T03** Set up GitHub Actions CI
 
   Files: `.github/workflows/ci.yml`
 
@@ -53,7 +53,7 @@ A deployable skeleton: Vite + TypeScript site on Vercel serving correct security
 
   Depends: M0-T01
 
-- [ ] **M0-T04** Scaffold Cloudflare Worker
+- [x] **M0-T04** Scaffold Cloudflare Worker
 
   Files: `worker/wrangler.toml`, `worker/src/index.ts`, `worker/package.json`, `worker/tsconfig.json`
 
@@ -65,7 +65,7 @@ A deployable skeleton: Vite + TypeScript site on Vercel serving correct security
 
   Depends: M0-T01
 
-- [ ] **M0-T05** Add rate-limit stub to Worker
+- [x] **M0-T05** Add rate-limit stub to Worker
 
   Files: `worker/src/rate-limit.ts`
 
@@ -78,11 +78,11 @@ A deployable skeleton: Vite + TypeScript site on Vercel serving correct security
   Depends: M0-T04
 
 **M0 Verification Checklist**
-- [ ] `npm run build` produces `dist/` with `index.html`
+- [x] `npm run build` produces `dist/` with `index.html`
 - [ ] `vercel dev` serves headers: `X-Content-Type-Options`, `Strict-Transport-Security`, `Referrer-Policy`
 - [ ] CI workflow green on GitHub
-- [ ] Worker health endpoint returns `200 OK`
-- [ ] CORS header present on Worker responses
+- [x] Worker health endpoint returns `200 OK`
+- [x] CORS header present on Worker responses
 
 ---
 
