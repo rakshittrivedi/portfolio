@@ -65,7 +65,7 @@ A deployable skeleton: Vite + TypeScript site on Vercel serving correct security
 
   Depends: M0-T01
 
-- [ ] **M0-T05** Add rate-limit stub to Worker
+- [x] **M0-T05** Add rate-limit stub to Worker
 
   Files: `worker/src/rate-limit.ts`
 
@@ -78,11 +78,11 @@ A deployable skeleton: Vite + TypeScript site on Vercel serving correct security
   Depends: M0-T04
 
 **M0 Verification Checklist**
-- [ ] `npm run build` produces `dist/` with `index.html`
+- [x] `npm run build` produces `dist/` with `index.html`
 - [ ] `vercel dev` serves headers: `X-Content-Type-Options`, `Strict-Transport-Security`, `Referrer-Policy`
 - [ ] CI workflow green on GitHub
-- [ ] Worker health endpoint returns `200 OK`
-- [ ] CORS header present on Worker responses
+- [x] Worker health endpoint returns `200 OK`
+- [x] CORS header present on Worker responses
 
 ---
 

@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M0 — Repo, Tooling, CI, Vercel, Worker Scaffold, Security Headers
+- **Current Milestone:** M0 — Repo, Tooling, CI, Vercel, Worker Scaffold, Security Headers (Tasks complete; awaiting merge/push & owner sign-off)
 - **Active Branch:** `m0-scaffold`
-- **Last Completed Task ID:** `M0-T04` (Scaffold Cloudflare Worker)
-- **Next Task ID:** `M0-T05` (Add rate-limit stub to Worker)
+- **Last Completed Task ID:** `M0-T05` (Add rate-limit stub to Worker)
+- **Next Task ID:** `M1-T01` (Add self-hosted fonts — waiting for user "continue")
 
 ## Source of Truth Verified
 - `/requirements.md`

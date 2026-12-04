@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import worker from '../worker/src/index';
+import * as rateLimit from '../worker/src/rate-limit';
 
-describe('M0-T04 worker health and CORS', () => {
+describe('M0-T04 / M0-T05 worker health, CORS, and rate-limit stub', () => {
   it('returns 200 OK with status ok and locked CORS header on GET /health', async () => {
     const req = new Request('https://example.workers.dev/health', { method: 'GET' });
     const res = await worker.fetch(req);
@@ -25,5 +26,26 @@ describe('M0-T04 worker health and CORS', () => {
 
     expect(res.status).toBe(404);
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://rakshittrivedi.cv');
+  });
+
+  it('checkRateLimit stub allows requests by default', async () => {
+    await expect(rateLimit.checkRateLimit('127.0.0.1')).resolves.toEqual({ allowed: true });
+  });
+
+  it('returns 429 with CORS header when rate limit rejects request', async () => {
+    const spy = vi.spyOn(rateLimit, 'checkRateLimit').mockResolvedValueOnce({ allowed: false });
+    try {
+      const req = new Request('https://example.workers.dev/health', {
+        method: 'GET',
+        headers: { 'CF-Connecting-IP': '203.0.113.10' },
+      });
+      const res = await worker.fetch(req);
+
+      expect(spy).toHaveBeenCalledWith('203.0.113.10');
+      expect(res.status).toBe(429);
+      expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://rakshittrivedi.cv');
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

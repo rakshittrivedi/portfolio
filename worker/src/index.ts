@@ -1,3 +1,5 @@
+import { checkRateLimit } from './rate-limit';
+
 const ALLOWED_ORIGIN = 'https://rakshittrivedi.cv';
 
 function withCors(response: Response): Response {
@@ -24,6 +26,12 @@ function jsonResponse(payload: Record<string, unknown>, status = 200): Response 
 
 export default {
   async fetch(request: Request): Promise<Response> {
+    const clientIp = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+    const rate = await checkRateLimit(clientIp);
+    if (!rate.allowed) {
+      return jsonResponse({ error: 'Too Many Requests' }, 429);
+    }
+
     const url = new URL(request.url);
 
     if (url.pathname === '/health') {
