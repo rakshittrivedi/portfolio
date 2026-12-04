@@ -17,7 +17,7 @@ Do not guess content. Procedural placeholder art first; final art swaps in at M1
 ### Milestone goal
 A deployable skeleton: Vite + TypeScript site on Vercel serving correct security headers; Cloudflare Worker scaffold returning `200 OK`; GitHub Actions CI running lint + type-check + build.
 
-- [ ] **M0-T01** Initialise Vite + TypeScript project
+- [x] **M0-T01** Initialise Vite + TypeScript project
 
   Files: `package.json`, `vite.config.ts`, `tsconfig.json`, `src/main.ts`, `index.html`, `.gitignore`
 

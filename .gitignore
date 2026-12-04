@@ -1,0 +1,12 @@
+node_modules/
+dist/
+assets/events/**/
+assets/events/**
+.env
+.env.*
+.wrangler/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db

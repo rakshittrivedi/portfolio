@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M0 — Repo, Tooling, CI, Vercel, Worker Scaffold, Security Headers (Not started — awaiting "go")
-- **Active Branch:** `main` / `m0-...` (pending `git init` and GitHub remote setup)
-- **Last Completed Task ID:** None
-- **Next Task ID:** `M0-T01` (Initialise Vite + TypeScript project)
+- **Current Milestone:** M0 — Repo, Tooling, CI, Vercel, Worker Scaffold, Security Headers
+- **Active Branch:** `m0-scaffold`
+- **Last Completed Task ID:** `M0-T01` (Initialise Vite + TypeScript project)
+- **Next Task ID:** `M0-T02` (Add Vercel configuration with security headers)
 
 ## Source of Truth Verified
 - `/requirements.md`
@@ -15,11 +15,14 @@
 - `/content/navigator-kb.json`
 
 ## Decisions Made
-- None yet. All locked design decisions in `design.md` (palette tokens, typography, motion scale, scroll timeline, architecture, security constraints) are preserved as specified.
+- Initialized Git repository with `main` branch and created milestone branch `m0-scaffold`.
+- Pinned `typescript` to `~6.0.3` to satisfy `@typescript-eslint/parser@^8.74.0` peer dependency (`<6.1.0`), with `strict: true` and `noUncheckedIndexedAccess: true`.
+- Used `eslint` (`^10.16.0`) with `@eslint/eslintrc` `FlatCompat` loading `.eslintrc.json` so both `.eslintrc.json` and modern ESLint CLI work with zero vulnerabilities.
+- Added `vitest` (`^5.1.2`) to support unit tests at every task as required by the verification protocol.
 
 ## Open Blockers & Missing Assets
 1. **BLOCKER (M2-T01):** `APPENDIX A` containing the 3 verbatim `<path>` elements for `assets/autograph.svg` is referenced in `requirements.md` (A4), `design.md` (§ 1), and `TASK.md` (M2-T01), but is not present in any file in the workspace.
-2. **BLOCKER (M0 / Milestone end):** `d:\portfolio` is not yet initialized as a Git repository and has no GitHub remote configured for milestone branches (`m0-...`) and pushes.
+2. **BLOCKER (Milestone end push):** No GitHub remote (`origin`) is configured yet on the repository for pushing `main` / `m0-scaffold`.
 3. **ASSET ISSUE (M1-T08 / M9-T01):** In `assets/events/`, `Techmanthan 2026` matches `/^(.+?)\s+(\d{4})$/`, whereas `hackx3.0`, `hackx4.0`, and `startup talks` do not end with a 4-digit year and will not parse with the specified regex unless renamed or handled.
 4. **ASSET STATUS:** `assets/source/people/sunglasses.png` and `assets/source/people/open-face.png` are present. `ambient.mp3` is absent (optional; path differs between `design.md § 1` (`assets/source/sound/ambient.mp3`) and `TASK.md` M11-T04 (`assets/sound/ambient.mp3`)).
 5. **ENV NOTE:** Standard sandbox `run_command` returned `Access is denied` on `d:\portfolio`; commands on the workspace currently require `BypassSandbox: true` unless workspace NTFS/sandbox permissions are updated.
