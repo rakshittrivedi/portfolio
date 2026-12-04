@@ -41,7 +41,7 @@ A deployable skeleton: Vite + TypeScript site on Vercel serving correct security
 
   Depends: M0-T01
 
-- [ ] **M0-T03** Set up GitHub Actions CI
+- [x] **M0-T03** Set up GitHub Actions CI
 
   Files: `.github/workflows/ci.yml`
 
