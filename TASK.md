@@ -29,7 +29,7 @@ A deployable skeleton: Vite + TypeScript site on Vercel serving correct security
 
   Depends: —
 
-- [ ] **M0-T02** Add Vercel configuration with security headers
+- [x] **M0-T02** Add Vercel configuration with security headers
 
   Files: `vercel.json`
 
