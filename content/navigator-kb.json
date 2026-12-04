@@ -1,0 +1,142 @@
+[
+  {
+    "id": "who",
+    "keywords": ["who", "rakshit", "about", "introduce", "yourself", "person"],
+    "answer": "I'm Rakshit Trivedi — a B.Tech Computer Science & Engineering (AI specialization) student at Geetanjali Institute of Technical Studies (GITS), Udaipur, affiliated with RTU. I'm entering my third year. I build things that listen: signals, brainwaves, markets, cities, maps. The question I keep asking is: what is this trying to tell me?"
+  },
+  {
+    "id": "education",
+    "keywords": ["education", "college", "university", "degree", "gits", "rtu", "btech", "study"],
+    "answer": "B.Tech Computer Science & Engineering with an AI specialization at Geetanjali Institute of Technical Studies (GITS), Udaipur, affiliated with Rajasthan Technical University (RTU). Currently entering third year."
+  },
+  {
+    "id": "gdg",
+    "keywords": ["gdg", "google developer group", "ai ml lead", "community", "lead"],
+    "answer": "I am the AI/ML Lead in the Google Developer Group (GDG) at my college. I organize events and workshops on AI and machine learning for the community."
+  },
+  {
+    "id": "ambassador",
+    "keywords": ["ambassador", "google", "gemini", "student ambassador", "2026"],
+    "answer": "I'm a Google Student Ambassador for the Gemini Program 2026."
+  },
+  {
+    "id": "internship",
+    "keywords": ["internship", "infyntrek", "work experience", "ml intern"],
+    "answer": "I completed an ML internship at Infyntrek."
+  },
+  {
+    "id": "freelance",
+    "keywords": ["freelance", "client", "eeg client"],
+    "answer": "I do freelance AI/ML work. One project was an EEG-based reinforcement learning system built for a client. The client's identity is not disclosed."
+  },
+  {
+    "id": "skills",
+    "keywords": ["skills", "technologies", "tech stack", "what can you do", "capable"],
+    "answer": "My core skills: machine learning, reinforcement learning, signal processing, NLP, embedded systems (ESP32), geospatial AI, Python and NumPy, full-stack web development, research writing, and public speaking."
+  },
+  {
+    "id": "neurospeak",
+    "keywords": ["neurospeak", "blink", "eog", "eye tracking", "esp32", "assistive", "prototype"],
+    "answer": "NeuroSpeak is an assistive communication device I built. EOG electrodes detect blinks → signal conditioning → ESP32 blink detection → voice output or caregiver alert (React + Firebase dashboard). A touch sensor provides an alternate input. Cost target: under ₹5,500, versus ₹1 lakh+ for commercial eye-trackers. I built 2 working prototypes and the project won 3rd place at a hackathon.",
+    "action": {"navigate": "neurospeak"}
+  },
+  {
+    "id": "eeg-rl",
+    "keywords": ["eeg", "reinforcement learning", "brainwave", "eeg rl", "dqn", "ppo", "a2c", "a3c", "shap"],
+    "answer": "EEG-RL is a resting-state EEG classification pipeline with three paradigms: classical ML, deep EEG nets, and RL agents (DQN, PPO, A2C, A3C) with a cost-sensitive reward function. It includes subject-disjoint evaluation and explainability via SHAP and saliency maps. 96 tests, 88% coverage. Important: benchmarked on synthetic data only — not clinically validated. Built for a freelance client whose identity is not disclosed. GitHub: https://github.com/rakshittrivedi/eeg",
+    "action": {"navigate": "eeg-rl"}
+  },
+  {
+    "id": "stock",
+    "keywords": ["stock", "equity", "market", "predictor", "numpy", "backtesting", "return"],
+    "answer": "Stock Return Predictor: an Indian equity price prediction system. The model is written from scratch in NumPy — no scikit-learn in the core pipeline. Includes a backtesting engine and charts. Model details are still being confirmed; demo values are labelled 'concept'.",
+    "action": {"navigate": "stock"}
+  },
+  {
+    "id": "lendiq",
+    "keywords": ["lendiq", "lending", "loan", "cibil", "nlp", "credit", "eligibility", "hackathon"],
+    "answer": "LendIQ is a loan eligibility tool. Free text → NLP intake → structured fields → rule engine (income, debt, credit-score limits) → eligibility simulation before you apply, to protect your CIBIL score. It won global top 25 at MUJ HackX 3.0 — my first international hackathon, where I led the team. The demo shows rules passing or failing, not ML probabilities.",
+    "action": {"navigate": "lendiq"}
+  },
+  {
+    "id": "urbaniq",
+    "keywords": ["urbaniq", "urban", "city", "hospital", "site selection", "geospatial", "coverage"],
+    "answer": "UrbanIQ recommends sites for new government hospitals. It applies a 3 km coverage filter (excluding zones already within 3 km of an existing hospital) and ranks candidates by weighted score. Scoring factors are still being confirmed; demo values are labelled 'concept'.",
+    "action": {"navigate": "urbaniq"}
+  },
+  {
+    "id": "geoai",
+    "keywords": ["geoai", "geo", "land", "parcel", "cadastral", "boundary", "anomaly", "mapping"],
+    "answer": "Geo AI maps land parcels from imagery or records and detects three anomaly types: overlapping or missing boundaries; size/shape mismatch versus official records; new construction or land-use change. Input data details are still being confirmed; demo values are labelled 'concept'.",
+    "action": {"navigate": "geoai"}
+  },
+  {
+    "id": "mentaify",
+    "keywords": ["mentaify", "wellness", "student wellness", "sih", "mental health"],
+    "answer": "Mentaify is an AI-powered student wellness app I worked on, submitted at Smart India Hackathon (SIH) 2025."
+  },
+  {
+    "id": "prashikshan",
+    "keywords": ["prashikshan", "smart india hackathon", "sih", "training", "1000 users"],
+    "answer": "Prashikshan is a Smart India Hackathon project with around 1,000 active users."
+  },
+  {
+    "id": "interests",
+    "keywords": ["interests", "hobbies", "outside work", "personal", "spider-man", "mountains", "space", "history", "philosophy"],
+    "answer": "Outside of tech: I'm drawn to space, history, philosophy, and Spider-Man. When the noise gets too loud I head to the mountains."
+  },
+  {
+    "id": "contact",
+    "keywords": ["contact", "email", "linkedin", "github", "reach", "get in touch"],
+    "answer": "You can reach Rakshit at:\n• Email: rakshittrivedi106@gmail.com\n• LinkedIn: https://www.linkedin.com/in/rakshit-trivedi-794b9234b\n• GitHub: https://github.com/rakshittrivedi"
+  },
+  {
+    "id": "tagline",
+    "keywords": ["tagline", "signal", "noise", "instrument", "builds"],
+    "answer": "\"I build instruments that find the signal.\" — that's the idea behind everything here."
+  },
+  {
+    "id": "hackx",
+    "keywords": ["hackx", "muj", "international hackathon", "top 25", "global"],
+    "answer": "MUJ HackX 3.0 was my first international hackathon. I led the team, made some tough calls under pressure, and we finished in the global top 25. The rank mattered less than what I learned: when the sky is falling, keep hope, keep working."
+  },
+  {
+    "id": "public-speaking",
+    "keywords": ["speaking", "public speaking", "audiences", "talk", "present"],
+    "answer": "I speak to large audiences — it's something I genuinely enjoy and work at. It's one of the levers in the Control Room alongside the technical skills."
+  },
+  {
+    "id": "research",
+    "keywords": ["research", "papers", "writing", "academic", "publish"],
+    "answer": "Research writing is part of my practice. I write research papers in addition to building projects."
+  },
+  {
+    "id": "navigate-workshop",
+    "keywords": ["workshop", "projects", "show me", "take me to", "open"],
+    "answer": "Heading to the Workshop now.",
+    "action": {"navigate": "workshop"}
+  },
+  {
+    "id": "navigate-control-room",
+    "keywords": ["control room", "levers", "skills", "lever frame"],
+    "answer": "Heading to the Control Room.",
+    "action": {"navigate": "control-room"}
+  },
+  {
+    "id": "navigate-concourse",
+    "keywords": ["concourse", "more than tech", "beyond code", "other things"],
+    "answer": "Heading to the Concourse.",
+    "action": {"navigate": "concourse"}
+  },
+  {
+    "id": "navigate-moments",
+    "keywords": ["moments", "photos", "photos wall", "events", "gallery"],
+    "answer": "Heading to the Moments wall.",
+    "action": {"navigate": "moments"}
+  },
+  {
+    "id": "off-topic",
+    "keywords": [],
+    "answer": "I only have details about Rakshit's portfolio, projects, and background. For anything else, ask him directly at rakshittrivedi106@gmail.com."
+  }
+]
