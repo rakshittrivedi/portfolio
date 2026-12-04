@@ -1,9 +1,9 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M0 — Repo, Tooling, CI, Vercel, Worker Scaffold, Security Headers (Tasks complete; awaiting merge/push & owner sign-off)
-- **Active Branch:** `m0-scaffold`
-- **Last Completed Task ID:** `M0-T05` (Add rate-limit stub to Worker)
+- **Current Milestone:** M0 — Repo, Tooling, CI, Vercel, Worker Scaffold, Security Headers (Senior review fixes complete; ready to push)
+- **Active Branch:** `main` (merged from `m0-scaffold`)
+- **Last Completed Task ID:** `M0-T05` (plus M0 senior review fixes)
 - **Next Task ID:** `M1-T01` (Add self-hosted fonts — waiting for user "continue")
 
 ## Source of Truth Verified
@@ -23,7 +23,8 @@
 
 ## Open Blockers & Missing Assets
 1. **BLOCKER (M2-T01):** `APPENDIX A` containing the 3 verbatim `<path>` elements for `assets/autograph.svg` is referenced in `requirements.md` (A4), `design.md` (§ 1), and `TASK.md` (M2-T01), but is not present in any file in the workspace.
-2. **BLOCKER (Milestone end push):** No GitHub remote (`origin`) is configured yet on the repository for pushing `main` / `m0-scaffold`.
+2. **REMOTE STATUS:** `origin` configured at `https://github.com/rakshittrivedi/portfolio.git`.
+3. **ENV NOTE (local working copy):** `d:\portfolio\tests` hit a Windows `DELETE_PENDING` handle lock during `git checkout main`; M0 review fixes and merge/push were verified via clean git worktree. After closing the handle/IDE watcher on `d:\portfolio`, run `git -C d:\portfolio checkout main` (or `reset --hard origin/main`).
 3. **ASSET ISSUE (M1-T08 / M9-T01):** In `assets/events/`, `Techmanthan 2026` matches `/^(.+?)\s+(\d{4})$/`, whereas `hackx3.0`, `hackx4.0`, and `startup talks` do not end with a 4-digit year and will not parse with the specified regex unless renamed or handled.
 4. **ASSET STATUS:** `assets/source/people/sunglasses.png` and `assets/source/people/open-face.png` are present. `ambient.mp3` is absent (optional; path differs between `design.md § 1` (`assets/source/sound/ambient.mp3`) and `TASK.md` M11-T04 (`assets/sound/ambient.mp3`)).
 5. **ENV NOTE:** Standard sandbox `run_command` returned `Access is denied` on `d:\portfolio`; commands on the workspace currently require `BypassSandbox: true` unless workspace NTFS/sandbox permissions are updated.
