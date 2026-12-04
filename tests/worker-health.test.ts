@@ -3,21 +3,26 @@ import worker from '../worker/src/index';
 import * as rateLimit from '../worker/src/rate-limit';
 
 describe('M0-T04 / M0-T05 worker health, CORS, and rate-limit stub', () => {
-  it('returns 200 OK with status ok and locked CORS header on GET /health', async () => {
+  it('returns 200 OK with status ok, security headers, and locked CORS header on GET /health', async () => {
     const req = new Request('https://example.workers.dev/health', { method: 'GET' });
     const res = await worker.fetch(req);
 
     expect(res.status).toBe(200);
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://rakshittrivedi.cv');
+    expect(res.headers.get('Vary')).toBe('Origin');
+    expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
     await expect(res.json()).resolves.toEqual({ status: 'ok' });
   });
 
-  it('returns 405 with CORS header on non-GET /health', async () => {
+  it('returns 405 with Allow: GET and CORS header on non-GET /health', async () => {
     const req = new Request('https://example.workers.dev/health', { method: 'POST' });
     const res = await worker.fetch(req);
 
     expect(res.status).toBe(405);
+    expect(res.headers.get('Allow')).toBe('GET');
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://rakshittrivedi.cv');
+    expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
   });
 
   it('returns 404 with CORS header on unknown routes', async () => {
