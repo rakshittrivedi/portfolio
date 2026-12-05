@@ -279,7 +279,7 @@ The boarding-ticket loader draws the autograph SVG and reveals the "Board the tr
 ### Milestone goal
 Scrolling through Act I feels like a moving night train: radar pulses reveal line-art, colour floods on station arrival, the HUD updates, sky transitions from dusk to night.
 
-- [ ] **M3-T01** Build sky-arc canvas layer
+- [x] **M3-T01** Build sky-arc canvas layer
 
   Files: `src/components/TransitEngine/sky.ts`
 
@@ -291,7 +291,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M1-T05, M1-T03
 
-- [ ] **M3-T02** Build scene silhouette layers (procedural SVG)
+- [x] **M3-T02** Build scene silhouette layers (procedural SVG)
 
   Files: `src/components/TransitEngine/silhouettes.ts`, `src/components/TransitEngine/silhouettes.css`
 
@@ -303,7 +303,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M3-T01, M2-T03
 
-- [ ] **M3-T03** Build radar-pulse canvas system
+- [x] **M3-T03** Build radar-pulse canvas system
 
   Files: `src/components/TransitEngine/pulse.ts`
 
@@ -315,7 +315,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M3-T02, M1-T05
 
-- [ ] **M3-T04** Build paint-flood system
+- [x] **M3-T04** Build paint-flood system
 
   Files: `src/components/TransitEngine/paintFlood.ts`
 
@@ -327,7 +327,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M3-T03
 
-- [ ] **M3-T05** Add dust/rain particles
+- [x] **M3-T05** Add dust/rain particles
 
   Files: `src/components/TransitEngine/particles.ts`
 
@@ -339,7 +339,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M3-T01, M1-T05
 
-- [ ] **M3-T06** Build LED HUD component
+- [x] **M3-T06** Build LED HUD component
 
   Files: `src/components/HUD/HUD.ts`, `src/components/HUD/hud.css`
 
@@ -351,7 +351,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M1-T02, M1-T03
 
-- [ ] **M3-T07** Define station waypoints and wire transit engine
+- [x] **M3-T07** Define station waypoints and wire transit engine
 
   Files: `src/data/stations.ts`, `src/scenes/act1.ts`
 
@@ -363,7 +363,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M3-T04, M3-T05, M3-T06
 
-- [ ] **M3-T08** Build narration overlay
+- [x] **M3-T08** Build narration overlay
 
   Files: `src/components/TransitEngine/Narration.ts`, `src/components/TransitEngine/narration.css`
 
@@ -375,7 +375,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M3-T07, M1-T04
 
-- [ ] **M3-T09** Add glass-window reflection overlay
+- [x] **M3-T09** Add glass-window reflection overlay
 
   Files: `src/components/TransitEngine/window.ts`, `src/components/TransitEngine/window.css`
 
@@ -388,14 +388,14 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
   Depends: M3-T07
 
 **M3 Verification Checklist**
-- [ ] Sky transitions dusk → night across Act I scroll
-- [ ] Three silhouette layers scroll at different speeds
-- [ ] Radar pulse expands and reveals silhouettes
-- [ ] Paint flood covers revealed area in amber on station arrival
-- [ ] Particles drift and disappear when section is off-screen
-- [ ] HUD visible; KM increments; NOW/NEXT update
-- [ ] Two Act I narration lines appear at correct positions
-- [ ] All animations stop when `prefers-reduced-motion` active
+- [x] Sky transitions dusk → night across Act I scroll
+- [x] Three silhouette layers scroll at different speeds
+- [x] Radar pulse expands and reveals silhouettes
+- [x] Paint flood covers revealed area in amber on station arrival
+- [x] Particles drift and disappear when section is off-screen
+- [x] HUD visible; KM increments; NOW/NEXT update
+- [x] Two Act I narration lines appear at correct positions
+- [x] All animations stop when `prefers-reduced-motion` active
 
 ---
 

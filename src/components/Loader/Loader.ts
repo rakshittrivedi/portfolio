@@ -133,7 +133,9 @@ export function mountLoader(container: HTMLElement, options: LoaderOptions = {})
   overlay.appendChild(ticket);
   container.appendChild(overlay);
 
-  const paths = svgEl ? Array.from(svgEl.querySelectorAll('path')) : [];
+  const maskPaths = svgEl ? Array.from(svgEl.querySelectorAll('.autograph-mask-path')) : [];
+  const paths =
+    maskPaths.length > 0 ? maskPaths : svgEl ? Array.from(svgEl.querySelectorAll('path')) : [];
   const timeline = gsap.timeline();
 
   for (const pathEl of paths) {

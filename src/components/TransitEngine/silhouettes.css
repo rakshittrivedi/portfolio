@@ -1,0 +1,38 @@
+.transit-silhouettes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.transit-silhouette-layer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 150%;
+  min-width: 100%;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.transit-silhouette-layer--far {
+  z-index: 1;
+  height: 62%;
+}
+
+.transit-silhouette-layer--mid {
+  z-index: 2;
+  height: 46%;
+}
+
+.transit-silhouette-layer--near {
+  z-index: 3;
+  height: 24%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transit-silhouette-layer {
+    will-change: auto;
+  }
+}
