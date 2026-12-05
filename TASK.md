@@ -226,7 +226,7 @@ The boarding-ticket loader draws the autograph SVG and reveals the "Board the tr
 
   Depends: M2-T01, M1-T03, M1-T04
 
-- [ ] **M2-T03** Build Billboard parallax controller
+- [x] **M2-T03** Build Billboard parallax controller
 
   Files: `src/lib/parallax.ts` (extend), `src/components/Billboard/billboard.css`
 
