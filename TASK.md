@@ -202,7 +202,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 ### Milestone goal
 The boarding-ticket loader draws the autograph SVG and reveals the "Board the train" button. Clicking it transitions to the Prologue billboard with working parallax.
 
-- [ ] **M2-T01** Add autograph SVG asset
+- [x] **M2-T01** Add autograph SVG asset
 
   Files: `assets/autograph.svg`
 

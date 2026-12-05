@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M1 — Design System, Tokens, Motion Scale, Content Loaders, Photo Script (Complete; merged to `main`)
-- **Active Branch:** `main` (merged from `m1-design-system`)
-- **Last Completed Task ID:** `M1-T08` (plus M1 senior review fixes)
-- **Next Task ID:** `M2-T01` (Add autograph SVG asset — waiting for user "continue" & `APPENDIX A`)
+- **Current Milestone:** M2 — Loader + Home Base Billboard + Autograph
+- **Active Branch:** `m2-loader-billboard`
+- **Last Completed Task ID:** `M2-T01` (Add autograph SVG asset — placeholder in use)
+- **Next Task ID:** `M2-T02` (Build Loader component)
 
 ## Source of Truth Verified
 - `/requirements.md`
@@ -26,7 +26,7 @@
 - In `scripts/build-photos.mjs`, if `assets/events/` is absent (e.g., CI), the script exits 0 and preserves committed `public/events/` and `public/events.json`.
 
 ## Open Blockers & Missing Assets
-1. **BLOCKER (M2-T01):** `APPENDIX A` containing the 3 verbatim `<path>` elements for `assets/autograph.svg` is referenced in `requirements.md` (A4), `design.md` (§ 1), and `TASK.md` (M2-T01), but is not present in any file in the workspace.
+1. **PLACEHOLDER ASSET (`M2-T01`):** Autograph: placeholder in use; generator task pending (`assets/autograph.svg` used as-is; tracked as `A-06` in `LAUNCH-CHECKLIST.md`).
 2. **ASSET ISSUE (M1-T08 / M9-T01):** In `assets/events/`, `Techmanthan 2026` matches `/^(.+?)\s+(\d{4})$/` and was built into `public/events/techmanthan-2026/` + `public/events.json`; `hackx3.0`, `hackx4.0`, and `startup talks` do not end with a 4-digit year and are skipped until renamed with their year.
 3. **ASSET STATUS:** `assets/source/people/sunglasses.png` and `assets/source/people/open-face.png` are present. `ambient.mp3` is absent (optional; path differs between `design.md § 1` (`assets/source/sound/ambient.mp3`) and `TASK.md` M11-T04 (`assets/sound/ambient.mp3`)).
 4. **ENV NOTE:** Standard sandbox `run_command` returns `Access is denied` on `d:\portfolio`; commands on the workspace require `BypassSandbox: true`.

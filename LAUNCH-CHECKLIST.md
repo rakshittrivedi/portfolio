@@ -52,6 +52,7 @@ The following interactive demos contain data labelled "illustrative data" or "co
 - [ ] **A-03** `assets/sound/ambient.mp3` — optional; if not supplied the sound toggle is hidden
 - [ ] **A-04** Event photos — owner places originals in `assets/events/<Event Name Year>/`
 - [ ] **A-05** Illustrated/AI-generated layer art (M12) — owner approves each layer against the generation prompts in `design.md § 11.4`
+- [ ] **A-06** Autograph: placeholder in use; generator task pending (`assets/autograph.svg`)
 
 ---
 
