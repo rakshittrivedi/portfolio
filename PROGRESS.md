@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M0 — Repo, Tooling, CI, Vercel, Worker Scaffold, Security Headers (Senior review fixes complete; ready to push)
-- **Active Branch:** `main` (merged from `m0-scaffold`)
-- **Last Completed Task ID:** `M0-T05` (plus M0 senior review fixes)
-- **Next Task ID:** `M1-T01` (Add self-hosted fonts — waiting for user "continue")
+- **Current Milestone:** M1 — Design System, Tokens, Motion Scale, Content Loaders, Photo Script
+- **Active Branch:** `m1-design-system`
+- **Last Completed Task ID:** `M1-T01` (Add self-hosted fonts)
+- **Next Task ID:** `M1-T02` (Create design tokens)
 
 ## Source of Truth Verified
 - `/requirements.md`
@@ -20,6 +20,8 @@
 - Used `eslint` (`^10.16.0`) with `@eslint/eslintrc` `FlatCompat` loading `.eslintrc.json` so both `.eslintrc.json` and modern ESLint CLI work with zero vulnerabilities.
 - Added `vitest` (`^5.1.2`) to support unit tests at every task as required by the verification protocol.
 - Enabled `resolveJsonModule: true` in `tsconfig.json` for typed JSON imports in tests and content modules.
+- Self-hosted Bebas Neue, DM Sans (variable normal + italic), and JetBrains Mono (variable) Latin/Latin-Ext `.woff2` fonts in `src/fonts/` with family names matching `design.md § 2` tokens (`'Bebas Neue'`, `'DM Sans'`, `'JetBrains Mono'`).
+- Added `@types/node` devDependency for Node-side Vitest unit tests.
 
 ## Open Blockers & Missing Assets
 1. **BLOCKER (M2-T01):** `APPENDIX A` containing the 3 verbatim `<path>` elements for `assets/autograph.svg` is referenced in `requirements.md` (A4), `design.md` (§ 1), and `TASK.md` (M2-T01), but is not present in any file in the workspace.

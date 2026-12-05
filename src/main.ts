@@ -1,3 +1,5 @@
+import './styles/typography.css';
+
 export const SITE_TITLE = 'Signal Express — Rakshit Trivedi';
 
 export function mountApp(root: HTMLElement | null): void {

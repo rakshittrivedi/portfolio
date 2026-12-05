@@ -91,7 +91,7 @@ A deployable skeleton: Vite + TypeScript site on Vercel serving correct security
 ### Milestone goal
 Design tokens and typography are live; content loading utilities work; photo build script processes the existing Techmanthan 2026 folder.
 
-- [ ] **M1-T01** Add self-hosted fonts
+- [x] **M1-T01** Add self-hosted fonts
 
   Files: `src/fonts/` (font files), `src/styles/typography.css`
 
