@@ -315,7 +315,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M3-T02, M1-T05
 
-- [ ] **M3-T04** Build paint-flood system
+- [x] **M3-T04** Build paint-flood system
 
   Files: `src/components/TransitEngine/paintFlood.ts`
 
