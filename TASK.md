@@ -115,7 +115,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M1-T01
 
-- [ ] **M1-T03** Add GSAP and register plugins
+- [x] **M1-T03** Add GSAP and register plugins
 
   Files: `src/lib/gsap.ts`, `package.json`
 

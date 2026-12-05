@@ -3,8 +3,8 @@
 ## Status
 - **Current Milestone:** M1 — Design System, Tokens, Motion Scale, Content Loaders, Photo Script
 - **Active Branch:** `m1-design-system`
-- **Last Completed Task ID:** `M1-T02` (Create design tokens)
-- **Next Task ID:** `M1-T03` (Add GSAP and register plugins)
+- **Last Completed Task ID:** `M1-T03` (Add GSAP and register plugins)
+- **Next Task ID:** `M1-T04` (Add reduced-motion utilities)
 
 ## Source of Truth Verified
 - `/requirements.md`

@@ -1,4 +1,5 @@
 import './styles/global.css';
+import './lib/gsap';
 
 export const SITE_TITLE = 'Signal Express — Rakshit Trivedi';
 
