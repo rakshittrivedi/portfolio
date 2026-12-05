@@ -214,7 +214,7 @@ The boarding-ticket loader draws the autograph SVG and reveals the "Board the tr
 
   Depends: M1-T01
 
-- [ ] **M2-T02** Build Loader component
+- [x] **M2-T02** Build Loader component
 
   Files: `src/components/Loader/Loader.ts`, `src/components/Loader/loader.css`
 
