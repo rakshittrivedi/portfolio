@@ -30,7 +30,7 @@ export function slugifyEvent(input) {
 
 /**
  * Parses an event folder name formatted as "<Event Name> <YYYY>".
- * Returns null when the folder name does not include a trailing 4-digit year.
+ * Returns null when the folder name lacks a 4-digit year or produces an empty slug.
  * @param {string} folderName
  */
 export function parseEventFolder(folderName) {
@@ -40,14 +40,11 @@ export function parseEventFolder(folderName) {
   }
   const name = (match[1] ?? '').trim();
   const year = match[2] ?? '';
-  if (!name || !year) {
+  const slug = slugifyEvent(`${name} ${year}`);
+  if (!name || !year || !slug || slug === year) {
     return null;
   }
-  return {
-    name,
-    year,
-    slug: slugifyEvent(`${name} ${year}`),
-  };
+  return { name, year, slug };
 }
 
 /**
@@ -69,6 +66,14 @@ export function pickCoverFile(sortedFiles) {
   return explicit ?? sortedFiles[0] ?? null;
 }
 
+function listSortedEntries(dirPath, predicate) {
+  return fs
+    .readdirSync(dirPath, { withFileTypes: true })
+    .filter(predicate)
+    .map((entry) => entry.name)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+}
+
 /**
  * @param {string} srcPath
  * @param {string} outBasePath
@@ -86,6 +91,53 @@ async function emitOptimizedFormats(srcPath, outBasePath) {
   ]);
 }
 
+/**
+ * @param {string} folder
+ */
+async function processEventFolder(folder) {
+  const parsed = parseEventFolder(folder);
+  if (!parsed) {
+    // TODO(owner): Rename folders missing a 4-digit year (e.g. hackx3.0, hackx4.0, startup talks) to "<Event Name> <YYYY>".
+    console.warn(
+      `[build-photos] Skipping "${folder}": folder name must match "<Event Name> <YYYY>".`,
+    );
+    return null;
+  }
+
+  const folderPath = path.join(EVENTS_SRC_DIR, folder);
+  const files = listSortedEntries(folderPath, (entry) => entry.isFile() && isImageFile(entry.name));
+  const coverFile = pickCoverFile(files);
+  if (!coverFile) {
+    console.warn(`[build-photos] Skipping "${folder}": no supported images found.`);
+    return null;
+  }
+
+  const outDir = path.join(PUBLIC_EVENTS_DIR, parsed.slug);
+  if (path.dirname(outDir) !== PUBLIC_EVENTS_DIR) {
+    throw new Error(`Refusing to write outside public/events: ${outDir}`);
+  }
+
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+
+  await emitOptimizedFormats(path.join(folderPath, coverFile), path.join(outDir, 'cover'));
+
+  const photoUrls = [];
+  for (const [index, file] of files.entries()) {
+    const stem = String(index + 1).padStart(2, '0');
+    await emitOptimizedFormats(path.join(folderPath, file), path.join(outDir, stem));
+    photoUrls.push(`/events/${parsed.slug}/${stem}.webp`);
+  }
+
+  return {
+    slug: parsed.slug,
+    name: parsed.name,
+    year: parsed.year,
+    cover: `/events/${parsed.slug}/cover.webp`,
+    photos: photoUrls,
+  };
+}
+
 export async function buildPhotos() {
   if (!fs.existsSync(EVENTS_SRC_DIR)) {
     console.info(
@@ -94,61 +146,14 @@ export async function buildPhotos() {
     return [];
   }
 
-  const subdirs = fs
-    .readdirSync(EVENTS_SRC_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-
+  const subdirs = listSortedEntries(EVENTS_SRC_DIR, (entry) => entry.isDirectory());
   const events = [];
 
   for (const folder of subdirs) {
-    const parsed = parseEventFolder(folder);
-    if (!parsed) {
-      // TODO(owner): Rename folders missing a 4-digit year (e.g. hackx3.0, hackx4.0, startup talks) to "<Event Name> <YYYY>".
-      console.warn(
-        `[build-photos] Skipping "${folder}": folder name must match "<Event Name> <YYYY>".`,
-      );
-      continue;
+    const entry = await processEventFolder(folder);
+    if (entry) {
+      events.push(entry);
     }
-
-    const folderPath = path.join(EVENTS_SRC_DIR, folder);
-    const files = fs
-      .readdirSync(folderPath, { withFileTypes: true })
-      .filter((entry) => entry.isFile() && isImageFile(entry.name))
-      .map((entry) => entry.name)
-      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-
-    const coverFile = pickCoverFile(files);
-    if (!coverFile) {
-      console.warn(`[build-photos] Skipping "${folder}": no supported images found.`);
-      continue;
-    }
-
-    const outDir = path.join(PUBLIC_EVENTS_DIR, parsed.slug);
-    fs.rmSync(outDir, { recursive: true, force: true });
-    fs.mkdirSync(outDir, { recursive: true });
-
-    await emitOptimizedFormats(path.join(folderPath, coverFile), path.join(outDir, 'cover'));
-
-    const photoUrls = [];
-    for (let i = 0; i < files.length; i += 1) {
-      const file = files[i];
-      if (!file) {
-        continue;
-      }
-      const stem = String(i + 1).padStart(2, '0');
-      await emitOptimizedFormats(path.join(folderPath, file), path.join(outDir, stem));
-      photoUrls.push(`/events/${parsed.slug}/${stem}.webp`);
-    }
-
-    events.push({
-      slug: parsed.slug,
-      name: parsed.name,
-      year: parsed.year,
-      cover: `/events/${parsed.slug}/cover.webp`,
-      photos: photoUrls,
-    });
   }
 
   events.sort((a, b) => Number(b.year) - Number(a.year) || a.name.localeCompare(b.name));

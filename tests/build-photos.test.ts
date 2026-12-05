@@ -31,6 +31,7 @@ describe('M1-T08 build-photos script', () => {
     });
     expect(parseEventFolder('hackx3.0')).toBeNull();
     expect(parseEventFolder('startup talks')).toBeNull();
+    expect(parseEventFolder('!!! 2026')).toBeNull();
   });
 
   it('slugifies titles safely and detects image files and cover priority', () => {
