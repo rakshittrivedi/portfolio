@@ -238,7 +238,7 @@ The boarding-ticket loader draws the autograph SVG and reveals the "Board the tr
 
   Depends: M1-T04, M1-T05
 
-- [ ] **M2-T04** Build Home Base Billboard component
+- [x] **M2-T04** Build Home Base Billboard component
 
   Files: `src/components/Billboard/Billboard.ts`, `src/components/Billboard/billboard.css` (extend)
 

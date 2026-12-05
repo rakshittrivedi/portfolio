@@ -3,8 +3,8 @@
 ## Status
 - **Current Milestone:** M2 — Loader + Home Base Billboard + Autograph
 - **Active Branch:** `m2-loader-billboard`
-- **Last Completed Task ID:** `M2-T03` (Build Billboard parallax controller)
-- **Next Task ID:** `M2-T04` (Build Home Base Billboard component)
+- **Last Completed Task ID:** `M2-T04` (Build Home Base Billboard component)
+- **Next Task ID:** `M2-T05` (Wire Loader → Billboard transition)
 
 ## Source of Truth Verified
 - `/requirements.md`
