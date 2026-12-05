@@ -1,8 +1,8 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M2 — Loader + Home Base Billboard + Autograph (Tasks complete; verifying and merging to main)
-- **Active Branch:** `m2-loader-billboard`
+- **Current Milestone:** M2 — Loader + Home Base Billboard + Autograph (Complete; merged to `main`)
+- **Active Branch:** `main` (merged from `m2-loader-billboard`)
 - **Last Completed Task ID:** `M2-T05` (Wire Loader → Billboard transition)
 - **Next Task ID:** `M3-T01` (Build sky-arc canvas layer — waiting for user "continue")
 
@@ -24,6 +24,7 @@
 - Configured `vite.config.ts` (`contentPipelinePlugin`) to validate `story.md`, `navigator-kb.json`, and `architectures/*.json` at build start, copy `content/` into `dist/content/`, and split `gsap` into its own chunk (`0.61 kB` gzipped app shell vs `53.22 kB` gzipped GSAP).
 - Exported typed design token constants (`src/lib/tokens.ts`) verified in 1:1 parity with `src/styles/tokens.css`, plus `100dvh` mobile viewport sizing and `ScrollTrigger.config({ ignoreMobileResize: true })`.
 - In `scripts/build-photos.mjs`, if `assets/events/` is absent (e.g., CI), the script exits 0 and preserves committed `public/events/` and `public/events.json`.
+- Built M2 Loader (`src/components/Loader/Loader.ts`), parallax controller (`src/lib/parallax.ts`), Home Base Billboard (`src/components/Billboard/Billboard.ts`), and Prologue scene (`src/scenes/prologue.ts`) with first-element skip link (`a.skip-link` -> `#main-content`).
 
 ## Open Blockers & Missing Assets
 1. **PLACEHOLDER ASSET (`M2-T01`):** Autograph: placeholder in use; generator task pending (`assets/autograph.svg` used as-is; tracked as `A-06` in `LAUNCH-CHECKLIST.md`).
