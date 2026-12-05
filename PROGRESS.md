@@ -3,8 +3,8 @@
 ## Status
 - **Current Milestone:** M3 — Transit Engine (In Progress)
 - **Active Branch:** `m3-transit-engine`
-- **Last Completed Task ID:** `M3-T05` (Add dust/rain particles)
-- **Next Task ID:** `M3-T06` (Build LED HUD component)
+- **Last Completed Task ID:** `M3-T06` (Build LED HUD component)
+- **Next Task ID:** `M3-T07` (Define station waypoints and wire transit engine)
 
 ## Source of Truth Verified
 - `/requirements.md`

@@ -339,7 +339,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M3-T01, M1-T05
 
-- [ ] **M3-T06** Build LED HUD component
+- [x] **M3-T06** Build LED HUD component
 
   Files: `src/components/HUD/HUD.ts`, `src/components/HUD/hud.css`
 
