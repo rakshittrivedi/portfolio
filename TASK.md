@@ -139,7 +139,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M1-T03
 
-- [ ] **M1-T05** Add canvas utility helpers
+- [x] **M1-T05** Add canvas utility helpers
 
   Files: `src/lib/canvas.ts`
 
