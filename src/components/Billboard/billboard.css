@@ -1,0 +1,212 @@
+.billboard-layer {
+  will-change: transform;
+  transform: translate3d(0px, 0px, 0);
+}
+
+.billboard {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  background-color: var(--color-ink-navy);
+}
+
+.billboard__wall {
+  position: absolute;
+  inset: -32px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.billboard__wall-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.billboard__hoarding {
+  position: absolute;
+  inset: clamp(1rem, 3vw, 2.5rem);
+  z-index: 1;
+  pointer-events: none;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.72),
+    inset 0 0 80px rgba(13, 17, 23, 0.75);
+  background: linear-gradient(
+    145deg,
+    rgba(22, 26, 34, 0.9) 0%,
+    rgba(13, 17, 23, 0.94) 65%,
+    rgba(18, 22, 30, 0.92) 100%
+  );
+}
+
+.billboard__frame-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.billboard__stage {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 82rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+  grid-template-rows: auto auto;
+  gap: 1.5rem 2.5rem;
+  align-items: end;
+}
+
+.billboard__title-wrap {
+  grid-column: 1 / -1;
+  z-index: 3;
+}
+
+.billboard__name {
+  font-family: var(--font-board);
+  font-size: clamp(4.25rem, 20vw, 13.5rem);
+  line-height: 0.86;
+  letter-spacing: 0.02em;
+  color: var(--color-white);
+  text-transform: uppercase;
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+}
+
+.billboard__bio {
+  grid-column: 1;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 62ch;
+}
+
+.billboard__bio-paragraph {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.62;
+  color: var(--color-ticket-cream);
+}
+
+.billboard__portrait {
+  position: relative;
+  grid-column: 2;
+  z-index: 5;
+  justify-self: end;
+  width: min(100%, 400px);
+  overflow: hidden;
+}
+
+.billboard__portrait-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.7));
+}
+
+.billboard__portrait-placeholder {
+  width: min(100%, 400px);
+  aspect-ratio: 2 / 3;
+  background-color: #2f3542;
+  color: var(--color-station-yellow);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-board);
+  font-size: 4rem;
+  border: 2px solid rgba(255, 207, 46, 0.45);
+}
+
+.billboard__lens-glint {
+  position: absolute;
+  top: 12%;
+  left: -40%;
+  width: 35%;
+  height: 18%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.billboard__light-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.billboard__light-sweep::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  width: 45%;
+  height: 140%;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: billboard-sweep 3s linear infinite;
+}
+
+@keyframes billboard-sweep {
+  from {
+    transform: translate3d(-10%, 0, 0);
+  }
+  to {
+    transform: translate3d(380%, 0, 0);
+  }
+}
+
+.billboard__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0.04;
+}
+
+.billboard__grain-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .billboard__stage {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .billboard__bio,
+  .billboard__portrait {
+    grid-column: 1;
+  }
+
+  .billboard__portrait {
+    justify-self: center;
+    max-width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .billboard__light-sweep::after {
+    animation: none;
+    opacity: 0;
+  }
+}

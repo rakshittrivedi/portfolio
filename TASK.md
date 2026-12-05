@@ -202,7 +202,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 ### Milestone goal
 The boarding-ticket loader draws the autograph SVG and reveals the "Board the train" button. Clicking it transitions to the Prologue billboard with working parallax.
 
-- [ ] **M2-T01** Add autograph SVG asset
+- [x] **M2-T01** Add autograph SVG asset
 
   Files: `assets/autograph.svg`
 
@@ -214,7 +214,7 @@ The boarding-ticket loader draws the autograph SVG and reveals the "Board the tr
 
   Depends: M1-T01
 
-- [ ] **M2-T02** Build Loader component
+- [x] **M2-T02** Build Loader component
 
   Files: `src/components/Loader/Loader.ts`, `src/components/Loader/loader.css`
 
@@ -226,7 +226,7 @@ The boarding-ticket loader draws the autograph SVG and reveals the "Board the tr
 
   Depends: M2-T01, M1-T03, M1-T04
 
-- [ ] **M2-T03** Build Billboard parallax controller
+- [x] **M2-T03** Build Billboard parallax controller
 
   Files: `src/lib/parallax.ts` (extend), `src/components/Billboard/billboard.css`
 
@@ -238,7 +238,7 @@ The boarding-ticket loader draws the autograph SVG and reveals the "Board the tr
 
   Depends: M1-T04, M1-T05
 
-- [ ] **M2-T04** Build Home Base Billboard component
+- [x] **M2-T04** Build Home Base Billboard component
 
   Files: `src/components/Billboard/Billboard.ts`, `src/components/Billboard/billboard.css` (extend)
 
@@ -250,7 +250,7 @@ The boarding-ticket loader draws the autograph SVG and reveals the "Board the tr
 
   Depends: M2-T03, M1-T06
 
-- [ ] **M2-T05** Wire Loader → Billboard transition
+- [x] **M2-T05** Wire Loader → Billboard transition
 
   Files: `src/main.ts`, `src/scenes/prologue.ts`
 
