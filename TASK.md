@@ -291,7 +291,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M1-T05, M1-T03
 
-- [ ] **M3-T02** Build scene silhouette layers (procedural SVG)
+- [x] **M3-T02** Build scene silhouette layers (procedural SVG)
 
   Files: `src/components/TransitEngine/silhouettes.ts`, `src/components/TransitEngine/silhouettes.css`
 
