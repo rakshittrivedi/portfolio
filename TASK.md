@@ -279,7 +279,7 @@ The boarding-ticket loader draws the autograph SVG and reveals the "Board the tr
 ### Milestone goal
 Scrolling through Act I feels like a moving night train: radar pulses reveal line-art, colour floods on station arrival, the HUD updates, sky transitions from dusk to night.
 
-- [ ] **M3-T01** Build sky-arc canvas layer
+- [x] **M3-T01** Build sky-arc canvas layer
 
   Files: `src/components/TransitEngine/sky.ts`
 
