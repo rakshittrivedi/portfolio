@@ -3,7 +3,7 @@
 ## Status
 - **Current Milestone:** M1 — Design System, Tokens, Motion Scale, Content Loaders, Photo Script (Complete; merged to `main`)
 - **Active Branch:** `main` (merged from `m1-design-system`)
-- **Last Completed Task ID:** `M1-T08` (Implement photo build script)
+- **Last Completed Task ID:** `M1-T08` (plus M1 senior review fixes)
 - **Next Task ID:** `M2-T01` (Add autograph SVG asset — waiting for user "continue" & `APPENDIX A`)
 
 ## Source of Truth Verified
@@ -21,7 +21,8 @@
 - Added `vitest` (`^5.1.2`) and `@types/node` to support unit tests at every task as required by the verification protocol.
 - Enabled `resolveJsonModule: true` in `tsconfig.json` for typed JSON imports in tests and content modules.
 - Self-hosted Bebas Neue, DM Sans (variable normal + italic), and JetBrains Mono (variable) Latin/Latin-Ext `.woff2` fonts in `src/fonts/` with family names matching `design.md § 2` tokens (`'Bebas Neue'`, `'DM Sans'`, `'JetBrains Mono'`).
-- Configured `vite.config.ts` (`copyContentPlugin`) to copy `content/` into `dist/content/` on build so `fetch('/content/...')` works identically in dev, preview, and Vercel production without bloating the initial JS bundle.
+- Configured `vite.config.ts` (`contentPipelinePlugin`) to validate `story.md`, `navigator-kb.json`, and `architectures/*.json` at build start, copy `content/` into `dist/content/`, and split `gsap` into its own chunk (`0.61 kB` gzipped app shell vs `53.22 kB` gzipped GSAP).
+- Exported typed design token constants (`src/lib/tokens.ts`) verified in 1:1 parity with `src/styles/tokens.css`, plus `100dvh` mobile viewport sizing and `ScrollTrigger.config({ ignoreMobileResize: true })`.
 - In `scripts/build-photos.mjs`, if `assets/events/` is absent (e.g., CI), the script exits 0 and preserves committed `public/events/` and `public/events.json`.
 
 ## Open Blockers & Missing Assets
