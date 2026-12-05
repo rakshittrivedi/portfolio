@@ -303,7 +303,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M3-T01, M2-T03
 
-- [ ] **M3-T03** Build radar-pulse canvas system
+- [x] **M3-T03** Build radar-pulse canvas system
 
   Files: `src/components/TransitEngine/pulse.ts`
 
