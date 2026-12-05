@@ -127,7 +127,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M0-T01
 
-- [ ] **M1-T04** Add reduced-motion utilities
+- [x] **M1-T04** Add reduced-motion utilities
 
   Files: `src/lib/reduced-motion.ts`
 
