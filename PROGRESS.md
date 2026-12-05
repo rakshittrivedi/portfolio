@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M1 — Design System, Tokens, Motion Scale, Content Loaders, Photo Script
+- **Current Milestone:** M1 — Design System, Tokens, Motion Scale, Content Loaders, Photo Script (Tasks complete; verifying and merging to main)
 - **Active Branch:** `m1-design-system`
-- **Last Completed Task ID:** `M1-T07` (Create architecture skeleton JSON files)
-- **Next Task ID:** `M1-T08` (Implement photo build script)
+- **Last Completed Task ID:** `M1-T08` (Implement photo build script)
+- **Next Task ID:** `M2-T01` (Add autograph SVG asset — waiting for user "continue" & APPENDIX A)
 
 ## Source of Truth Verified
 - `/requirements.md`

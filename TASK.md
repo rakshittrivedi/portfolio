@@ -175,7 +175,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M1-T06
 
-- [ ] **M1-T08** Implement photo build script
+- [x] **M1-T08** Implement photo build script
 
   Files: `scripts/build-photos.mjs`, `package.json` (add `build:photos` script)
 
@@ -190,10 +190,10 @@ Design tokens and typography are live; content loading utilities work; photo bui
 **M1 Verification Checklist**
 - [ ] Fonts load from localhost in browser network tab
 - [ ] Page background is ink navy
-- [ ] `npm run build:photos` processes Techmanthan 2026 without error
-- [ ] `public/events.json` entry: `{"slug":"techmanthan-2026","name":"Techmanthan","year":"2026",...}`
-- [ ] No GPS tags in output images
-- [ ] All content loaders type-check clean
+- [x] `npm run build:photos` processes Techmanthan 2026 without error
+- [x] `public/events.json` entry: `{"slug":"techmanthan-2026","name":"Techmanthan","year":"2026",...}`
+- [x] No GPS tags in output images
+- [x] All content loaders type-check clean
 
 ---
 
