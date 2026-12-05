@@ -363,7 +363,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M3-T04, M3-T05, M3-T06
 
-- [ ] **M3-T08** Build narration overlay
+- [x] **M3-T08** Build narration overlay
 
   Files: `src/components/TransitEngine/Narration.ts`, `src/components/TransitEngine/narration.css`
 

@@ -3,8 +3,8 @@
 ## Status
 - **Current Milestone:** M3 — Transit Engine (In Progress)
 - **Active Branch:** `m3-transit-engine`
-- **Last Completed Task ID:** `M3-T07` (Define station waypoints and wire transit engine)
-- **Next Task ID:** `M3-T08` (Build narration overlay)
+- **Last Completed Task ID:** `M3-T08` (Build narration overlay)
+- **Next Task ID:** `M3-T09` (Add glass-window reflection overlay)
 
 ## Source of Truth Verified
 - `/requirements.md`

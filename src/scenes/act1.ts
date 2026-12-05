@@ -1,4 +1,5 @@
 import { STATION_ARRIVAL_EVENT } from '../components/HUD/HUD';
+import { mountNarration } from '../components/TransitEngine/Narration';
 import { mountPaintFloodLayer } from '../components/TransitEngine/paintFlood';
 import { mountParticlesLayer } from '../components/TransitEngine/particles';
 import { mountPulseLayer, type PulseConfig } from '../components/TransitEngine/pulse';
@@ -68,6 +69,7 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
   const pulseLayer = mountPulseLayer(stage);
   const paintFlood = mountPaintFloodLayer(stage);
   const particles = mountParticlesLayer(stage);
+  const narration = mountNarration(stage);
 
   let lastProgress = -1;
   let arrivalToken = 0;
@@ -162,6 +164,7 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
       destroyed = true;
       arrivalToken++;
       trigger.kill();
+      narration.destroy();
       particles.destroy();
       paintFlood.destroy();
       pulseLayer.destroy();

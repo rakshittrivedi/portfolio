@@ -1,0 +1,33 @@
+.transit-narration {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.transit-narration__line {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: min(88vw, 60ch);
+  max-width: 60ch;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 2.2vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 2px 16px rgba(13, 17, 23, 0.92),
+    0 1px 4px rgba(13, 17, 23, 0.96);
+  opacity: 0;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transit-narration__line {
+    will-change: auto;
+  }
+}
