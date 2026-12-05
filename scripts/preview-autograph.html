@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signal Express — Autograph Seed Preview (1–8)</title>
+    <style>
+      :root {
+        --ink: #0d1117;
+        --cream: #f5f0e8;
+        --yellow: #ffcf2e;
+        --amber: #ffaa00;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 2rem;
+        background: var(--ink);
+        color: #ffffff;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+
+      .header {
+        max-width: 1280px;
+        margin: 0 auto 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        letter-spacing: 0.04em;
+        color: var(--yellow);
+      }
+
+      .subtitle {
+        margin: 0.25rem 0 0;
+        color: rgba(245, 240, 232, 0.78);
+        font-size: 0.9rem;
+      }
+
+      button {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.55rem 0.95rem;
+        border-radius: 0.375rem;
+        border: 1.5px solid var(--ink);
+        background: var(--ink);
+        color: var(--yellow);
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: var(--yellow);
+        color: var(--ink);
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      .replay-all {
+        border-color: var(--yellow);
+      }
+
+      .grid {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .card {
+        background: var(--cream);
+        color: var(--ink);
+        border-radius: 0.625rem;
+        border: 2px solid rgba(255, 207, 46, 0.45);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card__bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.65rem 1rem;
+        background: var(--yellow);
+        border-bottom: 1.5px dashed rgba(13, 17, 23, 0.35);
+      }
+
+      .card__seed {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .card__stage {
+        padding: 0.75rem 1rem 1rem;
+        display: grid;
+        place-items: center;
+        min-height: 170px;
+        background:
+          linear-gradient(to bottom, transparent 67%, rgba(13, 17, 23, 0.08) 67.5%, transparent 68%),
+          var(--cream);
+      }
+
+      .card__stage svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        color: var(--ink);
+      }
+
+      .error-msg {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.8rem;
+        color: #b00020;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1>SIGNAL EXPRESS — AUTOGRAPH CANDIDATES</h1>
+        <p class="subtitle">Seeds 1–8 for &ldquo;Rakshit&rdquo; (pen order: letters → i-dot → t-cross → underline)</p>
+      </div>
+      <button type="button" class="replay-all" id="replay-all-btn">Replay All</button>
+    </header>
+
+    <main class="grid" id="candidate-grid"></main>
+
+    <script>
+      const CANDIDATE_COUNT = 8;
+      const DURATIONS_MS = [1100, 180, 260, 420];
+      const grid = document.getElementById('candidate-grid');
+      const cardControllers = [];
+
+      function easeInOutSine(t) {
+        return -(Math.cos(Math.PI * t) - 1) / 2;
+      }
+
+      function animateSvg(svgEl) {
+        if (svgEl._rafId) {
+          cancelAnimationFrame(svgEl._rafId);
+        }
+        const paths = Array.from(svgEl.querySelectorAll('mask path'));
+        paths.sort((a, b) => Number(a.dataset.order || 0) - Number(b.dataset.order || 0));
+
+        for (const p of paths) {
+          p.setAttribute('stroke-dashoffset', '1');
+        }
+
+        let currentIdx = 0;
+        let segStart = performance.now();
+
+        function step(now) {
+          if (currentIdx >= paths.length) {
+            return;
+          }
+          const duration = DURATIONS_MS[currentIdx] ?? 320;
+          const progress = Math.min(1, (now - segStart) / duration);
+          const eased = easeInOutSine(progress);
+          paths[currentIdx].setAttribute('stroke-dashoffset', String(1 - eased));
+
+          if (progress >= 1) {
+            currentIdx += 1;
+            segStart = now;
+          }
+          if (currentIdx < paths.length) {
+            svgEl._rafId = requestAnimationFrame(step);
+          }
+        }
+
+        svgEl._rafId = requestAnimationFrame(step);
+      }
+
+      async function loadCandidate(seed) {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const bar = document.createElement('div');
+        bar.className = 'card__bar';
+
+        const label = document.createElement('span');
+        label.className = 'card__seed';
+        label.textContent = `SEED #${seed}`;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Replay';
+
+        bar.append(label, btn);
+
+        const stage = document.createElement('div');
+        stage.className = 'card__stage';
+
+        card.append(bar, stage);
+        grid.appendChild(card);
+
+        try {
+          const res = await fetch(`../assets/autograph-candidates/seed-${seed}.svg`);
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const svgText = await res.text();
+          const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
+          const svg = doc.querySelector('svg');
+          if (!svg) {
+            throw new Error('Missing <svg> root');
+          }
+          const imported = document.importNode(svg, true);
+          stage.appendChild(imported);
+
+          const trigger = () => animateSvg(imported);
+          btn.addEventListener('click', trigger);
+          cardControllers.push(trigger);
+          trigger();
+        } catch (err) {
+          const errEl = document.createElement('p');
+          errEl.className = 'error-msg';
+          errEl.textContent = `Could not load seed-${seed}.svg (${err.message}). Serve repo over HTTP.`;
+          stage.appendChild(errEl);
+        }
+      }
+
+      document.getElementById('replay-all-btn').addEventListener('click', () => {
+        for (const fn of cardControllers) {
+          fn();
+        }
+      });
+
+      Promise.all(
+        Array.from({ length: CANDIDATE_COUNT }, (_, idx) => loadCandidate(idx + 1)),
+      );
+    </script>
+  </body>
+</html>

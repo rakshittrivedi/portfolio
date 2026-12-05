@@ -497,6 +497,12 @@ Generation prompt: `Interior of a 1970s Indian railway signal cabin at night. La
 
 Generation prompt: `Empty Indian railway station platform at dawn. Warm pink-orange dawn sky, long early-morning shadows on the platform, light mist. No people, no text. Painterly impressionistic style. 16:9.`
 
+### 11.5  Autograph
+
+- **Locked Seed:** `1` (slant `16.8°`)
+- **Generator:** `node scripts/generate-autograph.mjs --seed 1 --out assets/autograph.svg`
+- **Outputs:** `assets/autograph.svg` (masked variable-width ribbon, pen-order reveal) and `assets/autograph-stroke.svg` (plain stroke fallback)
+
 ---
 
 ## 12  Motion Specification
