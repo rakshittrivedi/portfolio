@@ -327,7 +327,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M3-T03
 
-- [ ] **M3-T05** Add dust/rain particles
+- [x] **M3-T05** Add dust/rain particles
 
   Files: `src/components/TransitEngine/particles.ts`
 
