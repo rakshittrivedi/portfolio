@@ -64,46 +64,52 @@ function assertString(value: unknown, field: string): string {
   return value;
 }
 
-function parseNode(raw: unknown, index: number): ArchNode {
+function assertUnitCoordinate(value: unknown, field: string): number {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 1) {
+    throw new Error(`Invalid coordinate "${field}": expected finite number in [0, 1]`);
+  }
+  return value;
+}
+
+function parseNode(raw: unknown, prefix: string): ArchNode {
   if (!isRecord(raw)) {
-    throw new Error(`Invalid ArchNode at index ${index}`);
+    throw new Error(`Invalid ArchNode at ${prefix}`);
   }
-  const id = assertString(raw.id, `nodes[${index}].id`);
-  const label = assertString(raw.label, `nodes[${index}].label`);
-  const detail = assertString(raw.detail, `nodes[${index}].detail`);
-  const kindRaw = assertString(raw.kind, `nodes[${index}].kind`) as ArchNodeKind;
+  const id = assertString(raw.id, `${prefix}.id`);
+  const label = assertString(raw.label, `${prefix}.label`);
+  const detail = assertString(raw.detail, `${prefix}.detail`);
+  const kindRaw = assertString(raw.kind, `${prefix}.kind`) as ArchNodeKind;
   if (!VALID_NODE_KINDS.has(kindRaw)) {
-    throw new Error(`Invalid ArchNode kind "${kindRaw}" at index ${index}`);
+    throw new Error(`Invalid ArchNode kind "${kindRaw}" at ${prefix}`);
   }
-  if (typeof raw.x !== 'number' || typeof raw.y !== 'number') {
-    throw new Error(`Invalid ArchNode coordinates at index ${index}`);
-  }
+  const x = assertUnitCoordinate(raw.x, `${prefix}.x`);
+  const y = assertUnitCoordinate(raw.y, `${prefix}.y`);
   if (raw.concept !== undefined && typeof raw.concept !== 'boolean') {
-    throw new Error(`Invalid ArchNode concept flag at index ${index}`);
+    throw new Error(`Invalid ArchNode concept flag at ${prefix}`);
   }
 
   return {
     id,
     label,
-    x: raw.x,
-    y: raw.y,
+    x,
+    y,
     kind: kindRaw,
     detail,
     ...(raw.concept !== undefined ? { concept: raw.concept } : {}),
   };
 }
 
-function parseEdge(raw: unknown, index: number): ArchEdge {
+function parseEdge(raw: unknown, prefix: string): ArchEdge {
   if (!isRecord(raw)) {
-    throw new Error(`Invalid ArchEdge at index ${index}`);
+    throw new Error(`Invalid ArchEdge at ${prefix}`);
   }
-  const from = assertString(raw.from, `edges[${index}].from`);
-  const to = assertString(raw.to, `edges[${index}].to`);
+  const from = assertString(raw.from, `${prefix}.from`);
+  const to = assertString(raw.to, `${prefix}.to`);
   if (typeof raw.animated !== 'boolean') {
-    throw new Error(`Invalid ArchEdge animated flag at index ${index}`);
+    throw new Error(`Invalid ArchEdge animated flag at ${prefix}`);
   }
   if (raw.label !== undefined && typeof raw.label !== 'string') {
-    throw new Error(`Invalid ArchEdge label at index ${index}`);
+    throw new Error(`Invalid ArchEdge label at ${prefix}`);
   }
 
   return {
@@ -114,12 +120,40 @@ function parseEdge(raw: unknown, index: number): ArchEdge {
   };
 }
 
+function parseGraph(
+  rawNodes: unknown,
+  rawEdges: unknown,
+  scope: string,
+): { nodes: ArchNode[]; edges: ArchEdge[] } {
+  if (!Array.isArray(rawNodes) || !Array.isArray(rawEdges)) {
+    throw new Error(`Invalid ${scope}: nodes and edges must be arrays`);
+  }
+
+  const nodes = rawNodes.map((n, idx) => parseNode(n, `${scope}.nodes[${idx}]`));
+  const nodeIds = new Set<string>();
+  for (const node of nodes) {
+    if (nodeIds.has(node.id)) {
+      throw new Error(`Duplicate node id "${node.id}" in ${scope}`);
+    }
+    nodeIds.add(node.id);
+  }
+
+  const edges = rawEdges.map((e, idx) => parseEdge(e, `${scope}.edges[${idx}]`));
+  for (const edge of edges) {
+    if (!nodeIds.has(edge.from)) {
+      throw new Error(`Dangling edge.from "${edge.from}" in ${scope}`);
+    }
+    if (!nodeIds.has(edge.to)) {
+      throw new Error(`Dangling edge.to "${edge.to}" in ${scope}`);
+    }
+  }
+
+  return { nodes, edges };
+}
+
 export function parseArchData(raw: unknown): ArchData {
   if (!isRecord(raw)) {
     throw new Error('Invalid ArchData: expected object');
-  }
-  if (!Array.isArray(raw.nodes) || !Array.isArray(raw.edges)) {
-    throw new Error('Invalid ArchData: nodes and edges must be arrays');
   }
   if (!isRecord(raw.meta)) {
     throw new Error('Invalid ArchData: missing meta object');
@@ -148,27 +182,28 @@ export function parseArchData(raw: unknown): ArchData {
     }
   }
 
+  const graph = parseGraph(raw.nodes, raw.edges, 'root');
+
   let paradigms: ArchParadigm[] | undefined;
   if (raw.paradigms !== undefined) {
     if (!Array.isArray(raw.paradigms)) {
       throw new Error('Invalid ArchData: paradigms must be an array');
     }
     paradigms = raw.paradigms.map((p, idx) => {
-      if (!isRecord(p) || !Array.isArray(p.nodes) || !Array.isArray(p.edges)) {
+      if (!isRecord(p)) {
         throw new Error(`Invalid ArchParadigm at index ${idx}`);
       }
+      const paradigmGraph = parseGraph(p.nodes, p.edges, `paradigms[${idx}]`);
       return {
         id: assertString(p.id, `paradigms[${idx}].id`),
         label: assertString(p.label, `paradigms[${idx}].label`),
-        nodes: p.nodes.map((n, nIdx) => parseNode(n, nIdx)),
-        edges: p.edges.map((e, eIdx) => parseEdge(e, eIdx)),
+        ...paradigmGraph,
       };
     });
   }
 
   return {
-    nodes: raw.nodes.map((n, idx) => parseNode(n, idx)),
-    edges: raw.edges.map((e, idx) => parseEdge(e, idx)),
+    ...graph,
     meta: {
       title,
       narration,
