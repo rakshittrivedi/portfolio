@@ -151,7 +151,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M0-T01
 
-- [ ] **M1-T06** Add content loader utilities
+- [x] **M1-T06** Add content loader utilities
 
   Files: `src/lib/content.ts`
 

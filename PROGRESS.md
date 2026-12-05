@@ -3,8 +3,8 @@
 ## Status
 - **Current Milestone:** M1 — Design System, Tokens, Motion Scale, Content Loaders, Photo Script
 - **Active Branch:** `m1-design-system`
-- **Last Completed Task ID:** `M1-T05` (Add canvas utility helpers)
-- **Next Task ID:** `M1-T06` (Add content loader utilities)
+- **Last Completed Task ID:** `M1-T06` (Add content loader utilities)
+- **Next Task ID:** `M1-T07` (Create architecture skeleton JSON files)
 
 ## Source of Truth Verified
 - `/requirements.md`
