@@ -1,7 +1,7 @@
 import { cpSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
-import { parseArchData, parseKB } from './src/lib/content';
+import { parseArchData, parseKB } from './src/lib/content.ts';
 
 function validateAllContent(contentDir: string): void {
   const storyPath = path.join(contentDir, 'story.md');
