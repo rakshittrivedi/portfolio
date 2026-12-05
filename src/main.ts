@@ -1,6 +1,8 @@
 import './styles/global.css';
 import './lib/gsap';
+import { mountHUD, type HudHandle } from './components/HUD/HUD';
 import { mountLoader } from './components/Loader/Loader';
+import { initAct1, type Act1Handle } from './scenes/act1';
 import { initPrologue, type PrologueHandle } from './scenes/prologue';
 
 export const SITE_TITLE = 'Signal Express — Rakshit Trivedi';
@@ -43,9 +45,17 @@ export function mountApp(root: HTMLElement | null): (() => void) | undefined {
   root.replaceChildren(main, loaderHost);
 
   let prologue: PrologueHandle | null = null;
+  let act1: Act1Handle | null = null;
+  let hud: HudHandle | null = null;
   const onBoarded = (): void => {
     if (!prologue) {
       prologue = initPrologue(main);
+    }
+    if (!act1) {
+      act1 = initAct1(main);
+    }
+    if (!hud) {
+      hud = mountHUD(root);
     }
   };
 
@@ -55,6 +65,8 @@ export function mountApp(root: HTMLElement | null): (() => void) | undefined {
   return () => {
     loaderHost.removeEventListener('boarded', onBoarded);
     destroyLoader();
+    hud?.destroy();
+    act1?.destroy();
     prologue?.destroy();
   };
 }

@@ -351,7 +351,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M1-T02, M1-T03
 
-- [ ] **M3-T07** Define station waypoints and wire transit engine
+- [x] **M3-T07** Define station waypoints and wire transit engine
 
   Files: `src/data/stations.ts`, `src/scenes/act1.ts`
 
