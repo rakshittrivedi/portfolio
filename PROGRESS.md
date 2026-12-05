@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M2 — Loader + Home Base Billboard + Autograph
+- **Current Milestone:** M2 — Loader + Home Base Billboard + Autograph (Tasks complete; verifying and merging to main)
 - **Active Branch:** `m2-loader-billboard`
-- **Last Completed Task ID:** `M2-T04` (Build Home Base Billboard component)
-- **Next Task ID:** `M2-T05` (Wire Loader → Billboard transition)
+- **Last Completed Task ID:** `M2-T05` (Wire Loader → Billboard transition)
+- **Next Task ID:** `M3-T01` (Build sky-arc canvas layer — waiting for user "continue")
 
 ## Source of Truth Verified
 - `/requirements.md`

@@ -250,7 +250,7 @@ The boarding-ticket loader draws the autograph SVG and reveals the "Board the tr
 
   Depends: M2-T03, M1-T06
 
-- [ ] **M2-T05** Wire Loader → Billboard transition
+- [x] **M2-T05** Wire Loader → Billboard transition
 
   Files: `src/main.ts`, `src/scenes/prologue.ts`
 
