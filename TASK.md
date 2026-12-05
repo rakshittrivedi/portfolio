@@ -103,7 +103,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M0-T01
 
-- [ ] **M1-T02** Create design tokens
+- [x] **M1-T02** Create design tokens
 
   Files: `src/styles/tokens.css`, `src/styles/global.css`
 

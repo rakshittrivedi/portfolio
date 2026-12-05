@@ -1,4 +1,4 @@
-import './styles/typography.css';
+import './styles/global.css';
 
 export const SITE_TITLE = 'Signal Express — Rakshit Trivedi';
 
