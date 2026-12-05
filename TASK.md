@@ -91,7 +91,7 @@ A deployable skeleton: Vite + TypeScript site on Vercel serving correct security
 ### Milestone goal
 Design tokens and typography are live; content loading utilities work; photo build script processes the existing Techmanthan 2026 folder.
 
-- [ ] **M1-T01** Add self-hosted fonts
+- [x] **M1-T01** Add self-hosted fonts
 
   Files: `src/fonts/` (font files), `src/styles/typography.css`
 
@@ -103,7 +103,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M0-T01
 
-- [ ] **M1-T02** Create design tokens
+- [x] **M1-T02** Create design tokens
 
   Files: `src/styles/tokens.css`, `src/styles/global.css`
 
@@ -115,7 +115,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M1-T01
 
-- [ ] **M1-T03** Add GSAP and register plugins
+- [x] **M1-T03** Add GSAP and register plugins
 
   Files: `src/lib/gsap.ts`, `package.json`
 
@@ -127,7 +127,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M0-T01
 
-- [ ] **M1-T04** Add reduced-motion utilities
+- [x] **M1-T04** Add reduced-motion utilities
 
   Files: `src/lib/reduced-motion.ts`
 
@@ -139,7 +139,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M1-T03
 
-- [ ] **M1-T05** Add canvas utility helpers
+- [x] **M1-T05** Add canvas utility helpers
 
   Files: `src/lib/canvas.ts`
 
@@ -151,7 +151,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M0-T01
 
-- [ ] **M1-T06** Add content loader utilities
+- [x] **M1-T06** Add content loader utilities
 
   Files: `src/lib/content.ts`
 
@@ -163,7 +163,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M1-T02
 
-- [ ] **M1-T07** Create architecture skeleton JSON files
+- [x] **M1-T07** Create architecture skeleton JSON files
 
   Files: `content/architectures/neurospeak.json`, `eeg-rl.json`, `stock.json`, `lendiq.json`, `urbaniq.json`, `geoai.json`
 
@@ -175,7 +175,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M1-T06
 
-- [ ] **M1-T08** Implement photo build script
+- [x] **M1-T08** Implement photo build script
 
   Files: `scripts/build-photos.mjs`, `package.json` (add `build:photos` script)
 
@@ -190,10 +190,10 @@ Design tokens and typography are live; content loading utilities work; photo bui
 **M1 Verification Checklist**
 - [ ] Fonts load from localhost in browser network tab
 - [ ] Page background is ink navy
-- [ ] `npm run build:photos` processes Techmanthan 2026 without error
-- [ ] `public/events.json` entry: `{"slug":"techmanthan-2026","name":"Techmanthan","year":"2026",...}`
-- [ ] No GPS tags in output images
-- [ ] All content loaders type-check clean
+- [x] `npm run build:photos` processes Techmanthan 2026 without error
+- [x] `public/events.json` entry: `{"slug":"techmanthan-2026","name":"Techmanthan","year":"2026",...}`
+- [x] No GPS tags in output images
+- [x] All content loaders type-check clean
 
 ---
 
