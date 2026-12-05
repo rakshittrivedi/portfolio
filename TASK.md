@@ -163,7 +163,7 @@ Design tokens and typography are live; content loading utilities work; photo bui
 
   Depends: M1-T02
 
-- [ ] **M1-T07** Create architecture skeleton JSON files
+- [x] **M1-T07** Create architecture skeleton JSON files
 
   Files: `content/architectures/neurospeak.json`, `eeg-rl.json`, `stock.json`, `lendiq.json`, `urbaniq.json`, `geoai.json`
 
