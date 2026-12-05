@@ -100,10 +100,7 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
       return;
     }
 
-    await paintFlood.triggerFlood(stationIndex);
-    if (destroyed || token !== arrivalToken) {
-      return;
-    }
+    void paintFlood.triggerFlood(stationIndex);
 
     const detail = createStationArrivalDetail(STATIONS, stationIndex);
     if (detail && typeof window !== 'undefined') {

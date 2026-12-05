@@ -59,24 +59,24 @@ function drawFloodFrame(
   progress: number,
 ): void {
   const eased = easeOutQuad(progress);
-  const peakWashAlpha = 0.32;
-  const currentAlpha = peakWashAlpha * eased;
 
   ctx.clearRect(0, 0, width, height);
   ctx.save();
 
-  // Seed destination alpha over the horizon & silhouette zone so source-atop tints only revealed region.
-  const maskGrad = ctx.createLinearGradient(0, height * 0.15, 0, height);
-  maskGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-  maskGrad.addColorStop(0.45, 'rgba(255, 255, 255, 0.85)');
-  maskGrad.addColorStop(1, 'rgba(255, 255, 255, 1)');
+  // Seed destination alpha over the horizon & silhouette band with soft transparency
+  // so `source-atop` replaces RGB with pure warm amber without opaque white bleed.
+  const maskGrad = ctx.createLinearGradient(0, height * 0.22, 0, height);
+  maskGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+  maskGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0.16)');
+  maskGrad.addColorStop(1, 'rgba(255, 255, 255, 0.28)');
 
   ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = eased;
   ctx.fillStyle = maskGrad;
   ctx.fillRect(0, 0, width, height);
 
   ctx.globalCompositeOperation = 'source-atop';
-  ctx.globalAlpha = currentAlpha;
+  ctx.globalAlpha = 1;
   ctx.fillStyle = color;
   ctx.fillRect(0, 0, width, height);
 
