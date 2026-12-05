@@ -5,6 +5,7 @@ import { mountParticlesLayer } from '../components/TransitEngine/particles';
 import { mountPulseLayer, type PulseConfig } from '../components/TransitEngine/pulse';
 import { mountSilhouettes } from '../components/TransitEngine/silhouettes';
 import { mountSkyLayer } from '../components/TransitEngine/sky';
+import { mountWindowReflection } from '../components/TransitEngine/window';
 import {
   createStationArrivalDetail,
   findCrossedIndices,
@@ -70,6 +71,7 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
   const paintFlood = mountPaintFloodLayer(stage);
   const particles = mountParticlesLayer(stage);
   const narration = mountNarration(stage);
+  const windowOverlay = mountWindowReflection(stage);
 
   let lastProgress = -1;
   let arrivalToken = 0;
@@ -113,6 +115,7 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
     const clamped = Math.max(0, Math.min(1, progress));
     sky.setProgress(clamped);
     silhouettes.setProgress(clamped);
+    windowOverlay.setProgress(clamped);
 
     const crossed = findCrossedIndices(lastProgress, clamped, stationThresholds);
     const latestStation = crossed[crossed.length - 1];
@@ -164,6 +167,7 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
       destroyed = true;
       arrivalToken++;
       trigger.kill();
+      windowOverlay.destroy();
       narration.destroy();
       particles.destroy();
       paintFlood.destroy();

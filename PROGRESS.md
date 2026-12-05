@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M3 — Transit Engine (In Progress)
+- **Current Milestone:** M3 — Transit Engine (In Progress — running milestone end verification)
 - **Active Branch:** `m3-transit-engine`
-- **Last Completed Task ID:** `M3-T08` (Build narration overlay)
-- **Next Task ID:** `M3-T09` (Add glass-window reflection overlay)
+- **Last Completed Task ID:** `M3-T09` (Add glass-window reflection overlay)
+- **Next Task ID:** `M4-T01` (pending M3 verification, merge, push, and user "continue")
 
 ## Source of Truth Verified
 - `/requirements.md`

@@ -375,7 +375,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 
   Depends: M3-T07, M1-T04
 
-- [ ] **M3-T09** Add glass-window reflection overlay
+- [x] **M3-T09** Add glass-window reflection overlay
 
   Files: `src/components/TransitEngine/window.ts`, `src/components/TransitEngine/window.css`
 
