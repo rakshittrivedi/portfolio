@@ -388,14 +388,14 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
   Depends: M3-T07
 
 **M3 Verification Checklist**
-- [ ] Sky transitions dusk → night across Act I scroll
-- [ ] Three silhouette layers scroll at different speeds
-- [ ] Radar pulse expands and reveals silhouettes
-- [ ] Paint flood covers revealed area in amber on station arrival
-- [ ] Particles drift and disappear when section is off-screen
-- [ ] HUD visible; KM increments; NOW/NEXT update
-- [ ] Two Act I narration lines appear at correct positions
-- [ ] All animations stop when `prefers-reduced-motion` active
+- [x] Sky transitions dusk → night across Act I scroll
+- [x] Three silhouette layers scroll at different speeds
+- [x] Radar pulse expands and reveals silhouettes
+- [x] Paint flood covers revealed area in amber on station arrival
+- [x] Particles drift and disappear when section is off-screen
+- [x] HUD visible; KM increments; NOW/NEXT update
+- [x] Two Act I narration lines appear at correct positions
+- [x] All animations stop when `prefers-reduced-motion` active
 
 ---
 
