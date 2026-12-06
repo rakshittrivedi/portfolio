@@ -1,4 +1,5 @@
 /* Self-hosted font faces — zero external CDN calls */
+@import './typography-r1.css';
 
 @font-face {
   font-family: 'Bebas Neue';

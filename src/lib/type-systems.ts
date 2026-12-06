@@ -34,7 +34,7 @@ export interface TypeSystemSpec {
   };
 }
 
-export const ACTIVE_TYPE_SYSTEM: TypeSystemId = 'intertight-fraunces';
+export const ACTIVE_TYPE_SYSTEM: TypeSystemId = 'barlow-newsreader';
 
 export const TYPE_SYSTEMS: readonly TypeSystemSpec[] = [
   {

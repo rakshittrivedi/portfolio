@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** R1 Revision (Step 3 `/dev/type` ready — waiting for owner's typography system pick)
+- **Current Milestone:** R1 Revision (Step 3 complete — Barlow + Newsreader locked; executing Step 4 & Step 5 behind `VITE_REV=r1`)
 - **Active Branch:** `revision/r1-direction` (branched from tag `m4-baseline` at `6dbcdeb`)
-- **Last Completed Task ID:** `R1-T03` (Reference study `/VISUAL-REVISION.md`; `/dev/type` specimen route built)
-- **Next Task ID:** Apply chosen type system (`01`, `02`, or `03`) via tokens, then Step 4 Language (`content/story-v2.md`)
+- **Last Completed Task ID:** `R1-T04` (Barlow + Newsreader typography locked via tokens)
+- **Next Task ID:** `R1-T05` (Centralize tokens & `VITE_REV=r1` gate)
 
 ## Source of Truth Verified
 - `/requirements.md`

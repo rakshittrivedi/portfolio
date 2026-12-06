@@ -8,6 +8,7 @@ describe('R1-T04 /dev/type typography systems', () => {
       'intertight-fraunces',
       'barlow-newsreader',
     ]);
+    expect(ACTIVE_TYPE_SYSTEM).toBe('barlow-newsreader');
     expect(TYPE_SYSTEMS.some((s) => s.id === ACTIVE_TYPE_SYSTEM)).toBe(true);
     for (const sys of TYPE_SYSTEMS) {
       expect(sys.licence).toContain('OFL');

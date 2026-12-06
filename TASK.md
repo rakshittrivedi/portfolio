@@ -1193,7 +1193,7 @@ Align visuals with the `eightythree-design.de` first-person railway direction, e
 
   Depends: R1-T02
 
-- [ ] **R1-T04** Typography exploration route `/dev/type` and token swap
+- [x] **R1-T04** Typography exploration route `/dev/type` and token swap
 
   Files: `src/dev/type.ts`, `src/styles/typography.css`, `src/styles/tokens.css`, `src/lib/tokens.ts`
 
