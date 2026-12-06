@@ -440,7 +440,7 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
 
   Depends: M4-T01
 
-- [ ] **M4-T04** Implement camera-push system
+- [x] **M4-T04** Implement camera-push system
 
   Files: `src/components/Workshop/camera.ts`
 
