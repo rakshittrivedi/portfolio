@@ -8,15 +8,22 @@ import {
   parseAct1NarrationLines,
 } from '../src/components/TransitEngine/Narration';
 
-describe('M3-T08 Act I narration overlay', () => {
+describe('M3-T08 / R1 Act I narration overlay', () => {
   it('parses both Act I narration lines verbatim from content/story.md', () => {
     const story = readFileSync(path.resolve(process.cwd(), 'content/story.md'), 'utf-8');
     const lines = parseAct1NarrationLines(story);
     expect(lines).toHaveLength(2);
-    expect(lines[0]).toBe('The first thing a night train teaches you is that noise is a language.');
-    expect(lines[1]).toBe(
-      'Somewhere between the poles and the dark, a question forms: what is this trying to tell me?',
+    expect(lines[0]).toBe(
+      "A night train is the only honest way to arrive anywhere. Nothing to prove, nowhere to hide, only the window and whatever you're thinking.",
     );
+    expect(lines[1]).toBe(
+      'Somewhere between one platform and the next, you stop being the person who left.',
+    );
+  });
+
+  it('also supports v1 bullet-line story syntax without regression', () => {
+    const legacy = '- Act I (ride): "Line one." / "Line two."';
+    expect(parseAct1NarrationLines(legacy)).toEqual(['Line one.', 'Line two.']);
   });
 
   it('uses specified fade-in (600ms), minimum hold (2000ms), and fade-out (400ms) durations', () => {

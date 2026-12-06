@@ -25,7 +25,7 @@ describe('M1-T06 content loaders and schema validation', () => {
     );
 
     const loaded = await loadStory();
-    expect(loaded).toContain('Signal Express');
+    expect(loaded).toContain('Neighbourhood Express');
   });
 
   it('loads KB via loadKB() and rejects malformed KB payloads', async () => {

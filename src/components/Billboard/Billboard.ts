@@ -28,8 +28,8 @@ export function parsePrologueParagraphs(markdown: string): string[] {
   }
 
   const afterHeader = markdown.slice(startMatch.index + startMatch[0].length);
-  const taglineIndex = afterHeader.search(/^Tagline:/m);
-  const block = taglineIndex >= 0 ? afterHeader.slice(0, taglineIndex) : afterHeader;
+  const stopIndex = afterHeader.search(/^(?:Tagline:|##\s+)/m);
+  const block = stopIndex >= 0 ? afterHeader.slice(0, stopIndex) : afterHeader;
 
   return block
     .split(/\r?\n\s*\r?\n/)

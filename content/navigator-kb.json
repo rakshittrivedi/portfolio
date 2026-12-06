@@ -2,7 +2,7 @@
   {
     "id": "who",
     "keywords": ["who", "rakshit", "about", "introduce", "yourself", "person"],
-    "answer": "I'm Rakshit Trivedi — a B.Tech Computer Science & Engineering (AI specialization) student at Geetanjali Institute of Technical Studies (GITS), Udaipur, affiliated with RTU. I'm entering my third year. I build things that listen: signals, brainwaves, markets, cities, maps. The question I keep asking is: what is this trying to tell me?"
+    "answer": "I'm Rakshit Trivedi — a B.Tech Computer Science & Engineering (AI specialization) student at Geetanjali Institute of Technical Studies (GITS), Udaipur, affiliated with RTU. I'm entering my third year. I build things that are meant to help: a device that gives a blink a voice, a model that reads a brain, a tool that checks loan chances safely, and a city hospital planner. The question I keep asking is: how do I give more to whatever I'm making?"
   },
   {
     "id": "education",
@@ -83,7 +83,7 @@
   {
     "id": "interests",
     "keywords": ["interests", "hobbies", "outside work", "personal", "spider-man", "mountains", "space", "history", "philosophy"],
-    "answer": "Outside of tech: I'm drawn to space, history, philosophy, and Spider-Man. When the noise gets too loud I head to the mountains."
+    "answer": "Outside of tech: I'm drawn to space, history, philosophy, and Spider-Man. When the world gets loud I head to the mountains."
   },
   {
     "id": "contact",
@@ -92,8 +92,8 @@
   },
   {
     "id": "tagline",
-    "keywords": ["tagline", "signal", "noise", "instrument", "builds"],
-    "answer": "\"I build instruments that find the signal.\" — that's the idea behind everything here."
+    "keywords": ["tagline", "motto", "builder", "neighbourhood", "kind", "builds"],
+    "answer": "\"A friendly neighbourhood builder — Kind. Curious. Unhurried.\" I build things that are meant to help."
   },
   {
     "id": "hackx",

@@ -1,0 +1,52 @@
+{
+  "siteTitle": "Neighbourhood Express — Rakshit Trivedi",
+  "skipLink": "Skip to main content",
+  "hero": {
+    "name": "Rakshit Trivedi",
+    "headline": "A friendly neighbourhood builder.",
+    "tagline": "Kind. Curious. Unhurried."
+  },
+  "loader": {
+    "trainName": "Neighbourhood Express",
+    "stamp": "Boarding Pass",
+    "routeLine": "Train 00101 · Udaipur to Everywhere",
+    "passengerLabel": "Passenger: you",
+    "classLabel": "Class: window seat",
+    "boardButton": "Board the train"
+  },
+  "hud": {
+    "trainLabel": "Neighbourhood Express",
+    "originLabel": "Udaipur",
+    "navigatorAria": "Open route navigator",
+    "skipLabel": "Skip journey",
+    "stationNames": {
+      "nowPrefix": "NOW",
+      "nextPrefix": "NEXT",
+      "kmUnit": "KM",
+      "speedUnit": "KM/H"
+    }
+  },
+  "stations": [
+    { "id": "home-base", "code": "01", "name": "Udaipur Platform", "scrollProgress": 0.0 },
+    { "id": "night-ride", "code": "02", "name": "Moonlit Viaduct", "scrollProgress": 0.35 },
+    { "id": "workshop", "code": "03", "name": "The Workshop", "scrollProgress": 0.72 },
+    { "id": "control-room", "code": "04", "name": "Control Cabin", "scrollProgress": 0.96 }
+  ],
+  "workshop": {
+    "sceneAria": "Act II — The Workshop",
+    "motif": "Every one of these began with a hunch, a tingle at the back of the neck.",
+    "closeLabel": "Close panel",
+    "loadingPrefix": "Loading",
+    "plaques": [
+      {
+        "id": "mentaify",
+        "text": "Mentaify — AI student wellness app · SIH 2025"
+      },
+      {
+        "id": "prashikshan",
+        "text": "Prashikshan — Smart India Hackathon · ~1,000 active users"
+      }
+    ]
+  },
+  "footerFootnote": "Spider-Man is a Marvel character, mentioned here as a personal symbol. No affiliation or endorsement implied."
+}

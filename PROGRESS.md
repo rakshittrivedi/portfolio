@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** R1 Revision (In Progress — Step 4 Language next)
+- **Current Milestone:** R1 Revision (In Progress — Step 5a/b Components behind `VITE_REV=r1`)
 - **Active Branch:** `revision/r1-direction` (branched from tag `m4-baseline` at `6dbcdeb`)
-- **Last Completed Task ID:** `R1-T05` (Centralized design tokens & `VITE_REV=r1` gate)
-- **Next Task ID:** `R1-T06` (Apply `story-v2`, `voice-guide.md`, and updated Navigator KB)
+- **Last Completed Task ID:** `R1-T06` (Approved story-v2, voice-guide.md, chrome.json, KB, and banned-word scan test)
+- **Next Task ID:** `R1-T07` (Component Revision under `VITE_REV=r1`: Loader, HUD rail, plates)
 
 ## Source of Truth Verified
 - `/requirements.md`

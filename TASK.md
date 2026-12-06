@@ -1217,7 +1217,7 @@ Align visuals with the `eightythree-design.de` first-person railway direction, e
 
   Depends: R1-T04
 
-- [ ] **R1-T06** Language & voice guide revision (Neighbourhood Express)
+- [x] **R1-T06** Language & voice guide revision (Neighbourhood Express)
 
   Files: `content/voice-guide.md`, `content/story.md`, `content/navigator-kb.json`, `src/lib/content.ts`, `tests/voice-guide.test.ts`
 

@@ -18,11 +18,17 @@ export interface NarrationTriggerDetail {
  */
 export function parseAct1NarrationLines(markdown: string): string[] {
   const match = /^- Act I \(ride\):\s*(.+)$/m.exec(markdown);
-  if (!match?.[1]) {
-    return [];
+  if (match?.[1]) {
+    return [...match[1].matchAll(/"([^"]+)"/g)]
+      .map((m) => m[1]?.trim() ?? '')
+      .filter((line) => line.length > 0);
   }
-  return [...match[1].matchAll(/"([^"]+)"/g)]
-    .map((m) => m[1]?.trim() ?? '')
+
+  return markdown
+    .split(/\r?\n/)
+    .map((row) => /^\|\s*I\.\s*The Ride\s*\|[^|]+\|\s*(.+?)\s*\|$/i.exec(row)?.[1])
+    .filter((cell): cell is string => Boolean(cell))
+    .map((cell) => cell.replace(/\s*\(flourish[^)]*\)\s*$/i, '').trim())
     .filter((line) => line.length > 0);
 }
 

@@ -50,6 +50,57 @@ export interface KBEntry {
   action?: KBAction;
 }
 
+export interface ChromeStation {
+  id: string;
+  code: string;
+  name: string;
+  scrollProgress: number;
+}
+
+export interface ChromePlaque {
+  id: string;
+  text: string;
+}
+
+export interface ChromeCopy {
+  siteTitle: string;
+  skipLink: string;
+  hero: {
+    name: string;
+    headline: string;
+    tagline: string;
+  };
+  loader: {
+    trainName: string;
+    stamp: string;
+    routeLine: string;
+    passengerLabel: string;
+    classLabel: string;
+    boardButton: string;
+  };
+  hud: {
+    trainLabel: string;
+    originLabel: string;
+    navigatorAria: string;
+    skipLabel: string;
+    stationNames: {
+      nowPrefix: string;
+      nextPrefix: string;
+      kmUnit: string;
+      speedUnit: string;
+    };
+  };
+  stations: ChromeStation[];
+  workshop: {
+    sceneAria: string;
+    motif: string;
+    closeLabel: string;
+    loadingPrefix: string;
+    plaques: ChromePlaque[];
+  };
+  footerFootnote: string;
+}
+
 const VALID_ID_RE = /^[a-z0-9-]+$/;
 const VALID_NODE_KINDS = new Set<ArchNodeKind>(['source', 'process', 'output', 'store']);
 
@@ -276,6 +327,108 @@ export async function loadStory(): Promise<string> {
 export async function loadKB(): Promise<KBEntry[]> {
   const raw = await fetchJson('/content/navigator-kb.json');
   return parseKB(raw);
+}
+
+export function parseChromeCopy(raw: unknown): ChromeCopy {
+  if (!isRecord(raw)) {
+    throw new Error('Invalid chrome copy: expected object');
+  }
+  const siteTitle = assertString(raw.siteTitle, 'chrome.siteTitle');
+  const skipLink = assertString(raw.skipLink, 'chrome.skipLink');
+  const footerFootnote = assertString(raw.footerFootnote, 'chrome.footerFootnote');
+
+  if (
+    !isRecord(raw.hero) ||
+    !isRecord(raw.loader) ||
+    !isRecord(raw.hud) ||
+    !isRecord(raw.workshop)
+  ) {
+    throw new Error('Invalid chrome copy: missing required section objects');
+  }
+  if (!isRecord(raw.hud.stationNames)) {
+    throw new Error('Invalid chrome copy: missing hud.stationNames');
+  }
+  if (!Array.isArray(raw.stations) || !Array.isArray(raw.workshop.plaques)) {
+    throw new Error('Invalid chrome copy: stations and workshop.plaques must be arrays');
+  }
+
+  const stations: ChromeStation[] = raw.stations.map((s, idx) => {
+    if (!isRecord(s)) {
+      throw new Error(`Invalid chrome station at index ${idx}`);
+    }
+    return {
+      id: assertString(s.id, `chrome.stations[${idx}].id`),
+      code: assertString(s.code, `chrome.stations[${idx}].code`),
+      name: assertString(s.name, `chrome.stations[${idx}].name`),
+      scrollProgress: assertUnitCoordinate(
+        s.scrollProgress,
+        `chrome.stations[${idx}].scrollProgress`,
+      ),
+    };
+  });
+
+  const plaques: ChromePlaque[] = raw.workshop.plaques.map((p, idx) => {
+    if (!isRecord(p)) {
+      throw new Error(`Invalid workshop plaque at index ${idx}`);
+    }
+    return {
+      id: assertString(p.id, `chrome.workshop.plaques[${idx}].id`),
+      text: assertString(p.text, `chrome.workshop.plaques[${idx}].text`),
+    };
+  });
+
+  return {
+    siteTitle,
+    skipLink,
+    hero: {
+      name: assertString(raw.hero.name, 'chrome.hero.name'),
+      headline: assertString(raw.hero.headline, 'chrome.hero.headline'),
+      tagline: assertString(raw.hero.tagline, 'chrome.hero.tagline'),
+    },
+    loader: {
+      trainName: assertString(raw.loader.trainName, 'chrome.loader.trainName'),
+      stamp: assertString(raw.loader.stamp, 'chrome.loader.stamp'),
+      routeLine: assertString(raw.loader.routeLine, 'chrome.loader.routeLine'),
+      passengerLabel: assertString(raw.loader.passengerLabel, 'chrome.loader.passengerLabel'),
+      classLabel: assertString(raw.loader.classLabel, 'chrome.loader.classLabel'),
+      boardButton: assertString(raw.loader.boardButton, 'chrome.loader.boardButton'),
+    },
+    hud: {
+      trainLabel: assertString(raw.hud.trainLabel, 'chrome.hud.trainLabel'),
+      originLabel: assertString(raw.hud.originLabel, 'chrome.hud.originLabel'),
+      navigatorAria: assertString(raw.hud.navigatorAria, 'chrome.hud.navigatorAria'),
+      skipLabel: assertString(raw.hud.skipLabel, 'chrome.hud.skipLabel'),
+      stationNames: {
+        nowPrefix: assertString(
+          raw.hud.stationNames.nowPrefix,
+          'chrome.hud.stationNames.nowPrefix',
+        ),
+        nextPrefix: assertString(
+          raw.hud.stationNames.nextPrefix,
+          'chrome.hud.stationNames.nextPrefix',
+        ),
+        kmUnit: assertString(raw.hud.stationNames.kmUnit, 'chrome.hud.stationNames.kmUnit'),
+        speedUnit: assertString(
+          raw.hud.stationNames.speedUnit,
+          'chrome.hud.stationNames.speedUnit',
+        ),
+      },
+    },
+    stations,
+    workshop: {
+      sceneAria: assertString(raw.workshop.sceneAria, 'chrome.workshop.sceneAria'),
+      motif: assertString(raw.workshop.motif, 'chrome.workshop.motif'),
+      closeLabel: assertString(raw.workshop.closeLabel, 'chrome.workshop.closeLabel'),
+      loadingPrefix: assertString(raw.workshop.loadingPrefix, 'chrome.workshop.loadingPrefix'),
+      plaques,
+    },
+    footerFootnote,
+  };
+}
+
+export async function loadChromeCopy(): Promise<ChromeCopy> {
+  const raw = await fetchJson('/content/chrome.json');
+  return parseChromeCopy(raw);
 }
 
 /**

@@ -1,7 +1,7 @@
 import { cpSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
-import { parseArchData, parseKB } from './src/lib/content.ts';
+import { parseArchData, parseChromeCopy, parseKB } from './src/lib/content.ts';
 
 function validateAllContent(contentDir: string): void {
   const storyPath = path.join(contentDir, 'story.md');
@@ -14,6 +14,12 @@ function validateAllContent(contentDir: string): void {
     readFileSync(path.join(contentDir, 'navigator-kb.json'), 'utf-8'),
   ) as unknown;
   parseKB(kbRaw);
+
+  const chromePath = path.join(contentDir, 'chrome.json');
+  if (existsSync(chromePath)) {
+    const chromeRaw = JSON.parse(readFileSync(chromePath, 'utf-8')) as unknown;
+    parseChromeCopy(chromeRaw);
+  }
 
   const archDir = path.join(contentDir, 'architectures');
   if (existsSync(archDir)) {

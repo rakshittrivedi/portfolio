@@ -15,8 +15,15 @@ export const WORKSHOP_FALLBACK_NARRATION = 'The room smells of solder and unfini
  * Extracts the Act II workshop narration line verbatim from content/story.md.
  */
 export function parseAct2NarrationLine(markdown: string): string {
-  const match = /^- Act II arrival:\s*"([^"]+)"/m.exec(markdown);
-  return match?.[1]?.trim() || WORKSHOP_FALLBACK_NARRATION;
+  const bullet = /^- Act II arrival:\s*"([^"]+)"/m.exec(markdown)?.[1]?.trim();
+  if (bullet) {
+    return bullet;
+  }
+  const tableRow = /^\|\s*II\.\s*The Workshop\s*\|[^|]+\|\s*(.+?)\s*\|$/m.exec(markdown)?.[1];
+  if (tableRow) {
+    return tableRow.replace(/\s*\(flourish[^)]*\)\s*$/i, '').trim();
+  }
+  return WORKSHOP_FALLBACK_NARRATION;
 }
 
 function createSvgElement<K extends keyof SVGElementTagNameMap>(
