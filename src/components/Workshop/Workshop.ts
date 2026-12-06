@@ -1,7 +1,10 @@
+import { STATION_ARRIVAL_EVENT, type StationArrivalDetail } from '../HUD/HUD';
 import { loadStory } from '../../lib/content';
 import { gsap, ScrollTrigger } from '../../lib/gsap';
 import { prefersReducedMotion } from '../../lib/reduced-motion';
+import { pushCamera } from './camera';
 import { mountHotspots, type HotspotsHandle } from './hotspots';
+import { mountWorkshopPanel, type WorkshopPanelHandle } from './Panel';
 import { mountPlaques, type PlaquesHandle } from './plaques';
 import './workshop.css';
 
@@ -125,6 +128,32 @@ function createGrainOverlaySvg(): SVGSVGElement {
   return svg;
 }
 
+export function isHotspotActivationKey(key: string): boolean {
+  return key === 'Enter' || key === ' ';
+}
+
+export function createWorkshopHudDetail(
+  name: string,
+  nextName: string | null = 'The Workshop',
+): StationArrivalDetail {
+  return {
+    stationIndex: -1,
+    name,
+    nextName,
+  };
+}
+
+function dispatchHudStation(name: string, nextName: string | null): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+  window.dispatchEvent(
+    new CustomEvent(STATION_ARRIVAL_EVENT, {
+      detail: createWorkshopHudDetail(name, nextName),
+    }),
+  );
+}
+
 export interface WorkshopHandle {
   section: HTMLElement;
   room: HTMLElement;
@@ -132,6 +161,7 @@ export interface WorkshopHandle {
   plaques: PlaquesHandle;
   hotspotsZone: HTMLElement;
   hotspots: HotspotsHandle;
+  panel: WorkshopPanelHandle;
   narrationEl: HTMLParagraphElement;
   destroy: () => void;
 }
@@ -169,6 +199,57 @@ export function mountWorkshop(container: HTMLElement): WorkshopHandle {
   narrationEl.textContent = WORKSHOP_FALLBACK_NARRATION;
 
   section.append(room, grain, narrationEl);
+
+  const panel = mountWorkshopPanel(section, {
+    roomEl: room,
+    onClose: () => {
+      dispatchHudStation('The Workshop', 'Everywhere');
+    },
+  });
+
+  const cleanups: Array<() => void> = [];
+  const activateHotspot = (hotspotEl: HTMLElement): void => {
+    const hotspotId = hotspotEl.dataset.hotspotId ?? '';
+    const hotspotName = hotspotEl.dataset.hotspotName ?? 'Project';
+    panel.element.dataset.hotspotId = hotspotId;
+    panel.setPlaceholder(hotspotName);
+    panel.titleEl.textContent = hotspotName;
+    pushCamera(hotspotEl, room);
+  };
+
+  for (const hotspotEl of hotspots.elements) {
+    const onClick = (): void => {
+      activateHotspot(hotspotEl);
+    };
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (isHotspotActivationKey(event.key)) {
+        event.preventDefault();
+        activateHotspot(hotspotEl);
+      }
+    };
+    hotspotEl.addEventListener('click', onClick);
+    hotspotEl.addEventListener('keydown', onKeyDown);
+    cleanups.push(() => {
+      hotspotEl.removeEventListener('click', onClick);
+      hotspotEl.removeEventListener('keydown', onKeyDown);
+    });
+  }
+
+  const handleCameraArrivedHud = (event: Event): void => {
+    const customEvent = event as CustomEvent<{ hotspotName?: string }>;
+    const name = customEvent.detail?.hotspotName;
+    if (name) {
+      dispatchHudStation(name, 'The Workshop');
+    }
+  };
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('cameraArrived', handleCameraArrivedHud);
+    cleanups.push(() => {
+      window.removeEventListener('cameraArrived', handleCameraArrivedHud);
+    });
+  }
+
   container.appendChild(section);
 
   let active = true;
@@ -207,10 +288,15 @@ export function mountWorkshop(container: HTMLElement): WorkshopHandle {
     plaques,
     hotspotsZone,
     hotspots,
+    panel,
     narrationEl,
     destroy() {
       active = false;
       entryTrigger?.kill();
+      for (const cleanup of cleanups) {
+        cleanup();
+      }
+      panel.destroy();
       hotspots.destroy();
       plaques.destroy();
       gsap.killTweensOf(narrationEl);

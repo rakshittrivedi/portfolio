@@ -464,7 +464,7 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
 
   Depends: M4-T04
 
-- [ ] **M4-T06** Wire hotspot click to camera + panel
+- [x] **M4-T06** Wire hotspot click to camera + panel
 
   Files: `src/components/Workshop/Workshop.ts` (extend)
 

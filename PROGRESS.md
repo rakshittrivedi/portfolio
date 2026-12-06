@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M4 — Workshop (In Progress)
+- **Current Milestone:** M4 — Workshop (In Progress — running milestone end verification)
 - **Active Branch:** `m4-workshop`
-- **Last Completed Task ID:** `M4-T05` (Build architecture panel container)
-- **Next Task ID:** `M4-T06` (Wire hotspot click to camera + panel)
+- **Last Completed Task ID:** `M4-T06` (Wire hotspot click to camera + panel)
+- **Next Task ID:** `M5-T01` (pending M4 verification, merge, push, and user "continue")
 
 ## Source of Truth Verified
 - `/requirements.md`
