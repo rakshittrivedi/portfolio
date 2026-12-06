@@ -416,7 +416,7 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
 
   Depends: M3-T07, M1-T03
 
-- [ ] **M4-T02** Add six hotspot objects
+- [x] **M4-T02** Add six hotspot objects
 
   Files: `src/components/Workshop/hotspots.ts`, `src/components/Workshop/hotspot.css`
 

@@ -1,0 +1,105 @@
+.workshop-hotspot {
+  position: absolute;
+  left: var(--hotspot-x, 50%);
+  top: var(--hotspot-y, 50%);
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 6.75rem;
+  padding: 0.625rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(13, 17, 23, 0.72);
+  backdrop-filter: blur(4px);
+  color: rgba(255, 255, 255, 0.86);
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--dur-fast) var(--ease-out-expo),
+    border-color var(--dur-fast) var(--ease-out-expo),
+    background-color var(--dur-fast) var(--ease-out-expo),
+    transform var(--dur-instant) var(--ease-out-expo);
+}
+
+.workshop-hotspot__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+}
+
+.workshop-hotspot__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-white);
+  transition: color var(--dur-fast) var(--ease-out-expo);
+}
+
+.workshop-hotspot:hover {
+  color: var(--color-station-yellow);
+  border-color: rgba(255, 207, 46, 0.65);
+  background: rgba(13, 17, 23, 0.9);
+}
+
+.workshop-hotspot:hover .workshop-hotspot__label {
+  color: var(--color-station-yellow);
+}
+
+.workshop-hotspot:focus-visible {
+  outline: 2px solid var(--color-station-yellow);
+  outline-offset: 4px;
+  color: var(--color-station-yellow);
+}
+
+.workshop-hotspot:focus-visible .workshop-hotspot__label {
+  color: var(--color-station-yellow);
+}
+
+.workshop-hotspot:active {
+  transform: translate(-50%, -50%) scale(0.97);
+}
+
+@media (max-width: 640px) {
+  .workshop__hotspots-zone {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: end;
+    gap: 0.625rem;
+    padding: 0 0.875rem 1.25rem;
+  }
+
+  .workshop-hotspot {
+    position: static;
+    transform: none;
+    width: 100%;
+    min-width: 0;
+    padding: 0.5rem 0.55rem;
+  }
+
+  .workshop-hotspot:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workshop-hotspot,
+  .workshop-hotspot__label {
+    transition: none;
+  }
+
+  .workshop-hotspot:active {
+    transform: translate(-50%, -50%);
+  }
+
+  @media (max-width: 640px) {
+    .workshop-hotspot:active {
+      transform: none;
+    }
+  }
+}

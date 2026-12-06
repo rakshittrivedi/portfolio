@@ -3,8 +3,8 @@
 ## Status
 - **Current Milestone:** M4 — Workshop (In Progress)
 - **Active Branch:** `m4-workshop`
-- **Last Completed Task ID:** `M4-T01` (Build Workshop room background)
-- **Next Task ID:** `M4-T02` (Add six hotspot objects)
+- **Last Completed Task ID:** `M4-T02` (Add six hotspot objects)
+- **Next Task ID:** `M4-T03` (Add two non-interactive shelf plaques)
 
 ## Source of Truth Verified
 - `/requirements.md`
