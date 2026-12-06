@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M4 — Workshop (Complete; merged to `main`)
-- **Active Branch:** `main` (merged from `m4-workshop`)
-- **Last Completed Task ID:** `M4-T06` (Wire hotspot click to camera + panel)
-- **Next Task ID:** `M5-T01` (waiting for user "continue")
+- **Current Milestone:** R1 Revision (Step 1 Audit complete — waiting for owner approval to start Step 2)
+- **Active Branch:** `revision/r1-direction` (branched from tag `m4-baseline` at `6dbcdeb`)
+- **Last Completed Task ID:** `R1-T02` (Codebase audit `/AUDIT-R1.md`; `R1-T01` baselines in `/qa/baseline-m4/`)
+- **Next Task ID:** `R1-T03` (Reference study `/VISUAL-REVISION.md` — waiting for approval)
 
 ## Source of Truth Verified
 - `/requirements.md`

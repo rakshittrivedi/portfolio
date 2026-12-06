@@ -1149,3 +1149,137 @@ DNS configured at ola.cv. Launch checklist complete. Site live at rakshittrivedi
 - [ ] Security headers present in production response
 - [ ] Owner performs final walkthrough on mobile device
 - [ ] Owner gives written go-ahead
+
+---
+
+## R1 Revision — Direction, Typography, Language & Reference Visuals (`revision/r1-direction`)
+
+### Milestone goal
+Align visuals with the `eightythree-design.de` first-person railway direction, establish a refined type pairing (sans + serif + HUD mono), broaden copy beyond "signal and noise" under the Neighbourhood Express framing, and resolve M4 screenshot layout issues behind `VITE_REV=r1` without altering M4 baseline when unset.
+
+- [x] **R1-T01** Safety baseline tag, branch, and M4 screenshot archive
+
+  Files: `TASK.md`, `PROGRESS.md`, `qa/baseline-m4/*.png`
+
+  Do: Verify clean git tree; create and push tag `m4-baseline` from `main`; create branch `revision/r1-direction`; capture baseline screenshots of all 6 implemented M4 screens (`loader`, `prologue-billboard`, `act1-dusk`, `act1-night`, `act2-workshop`, `act2-panel`) across `390`, `768`, `1280`, and `1920` widths under `/qa/baseline-m4/`; append `R1 Revision` block to `TASK.md` and log in `PROGRESS.md`.
+
+  Accept: Tag `m4-baseline` pushed; branch `revision/r1-direction` active; 24 PNG baselines saved in `/qa/baseline-m4/`.
+
+  Commit: `chore(r1): capture m4 baselines and record revision plan`
+
+  Depends: M4-T06
+
+- [x] **R1-T02** Codebase audit for tokens, copy, and hard-coded bypasses
+
+  Files: `AUDIT-R1.md`
+
+  Do: Audit every module, stylesheet, content file, and hard-coded colour/type/spacing/radius/shadow/motion/copy value bypassing central tokens; document a minimal tokens-first refactor plan behind `VITE_REV=r1`. Stop for owner approval before Step 2.
+
+  Accept: `AUDIT-R1.md` accurately maps all files and bypasses with zero code modifications.
+
+  Commit: `docs(r1): add codebase audit and token centralization plan`
+
+  Depends: R1-T01
+
+- [ ] **R1-T03** Reference visual study of eightythree-design.de
+
+  Files: `VISUAL-REVISION.md`
+
+  Do: Study `https://www.eightythree-design.de/` (and `/reference/eightythree/` if present) on desktop and mobile widths; extract visual, typographic, composition, lighting, camera, pacing, and UI furniture principles; map adopt/adapt/skip decisions alongside Indian-railway distinctions; stop for owner approval before Step 3.
+
+  Accept: `VISUAL-REVISION.md` approved by owner with zero copied assets/copy/code.
+
+  Commit: `docs(r1): add eightythree-design reference study and adaptation map`
+
+  Depends: R1-T02
+
+- [ ] **R1-T04** Typography exploration route `/dev/type` and token swap
+
+  Files: `src/dev/type.ts`, `src/styles/typography.css`, `src/styles/tokens.css`, `src/lib/tokens.ts`
+
+  Do: Build dev-only `/dev/type` route showcasing three self-hosted open-licence type systems (`Bricolage Grotesque + Instrument Serif`, `Inter Tight + Fraunces`, `Barlow + Newsreader`, plus HUD mono) with fluid `clamp()` scales, metric-matched fallbacks (`size-adjust`), and real portfolio specimens; stop for owner pick, then apply chosen system via tokens only.
+
+  Accept: Dev route renders all 3 pairings cleanly on desktop/mobile; selected pairing active solely via tokens.
+
+  Commit: `feat(r1): add /dev/type typography specimen route and tokens`
+
+  Depends: R1-T03
+
+- [ ] **R1-T05** Centralize visual & motion tokens and add `VITE_REV=r1` gate
+
+  Files: `src/lib/revision.ts`, `src/styles/tokens.css`, `src/lib/tokens.ts`
+
+  Do: Add `isR1Enabled()` (`import.meta.env.VITE_REV === 'r1'`); extend `tokens.css` and `src/lib/tokens.ts` with semantic colour, spacing, radii, z-index, elevation shadow, and GSAP/Canvas motion constants so components have zero inline magic values; verify M4 renders unchanged when `VITE_REV` is unset.
+
+  Accept: All tokens centralized; unset `VITE_REV` produces pixel-identical M4 behaviour.
+
+  Commit: `refactor(r1): centralize design tokens and add VITE_REV gate`
+
+  Depends: R1-T04
+
+- [ ] **R1-T06** Language & voice guide revision (Neighbourhood Express)
+
+  Files: `content/voice-guide.md`, `content/story.md`, `content/navigator-kb.json`, `src/lib/content.ts`, `tests/voice-guide.test.ts`
+
+  Do: After owner approves `/content/story-v2.md`, apply copy revisions exclusively via the content layer and KB (Neighbourhood Express, retired signal/noise wording outside the workshop "tingle" motif); author `content/voice-guide.md`; add a build/unit test failing on banned words (`noise`, `signal`, `instrument`) outside allowed workshop files while preserving facts and no-invented-numbers constraints.
+
+  Accept: Approved copy active via content layer; banned-word scan test passes.
+
+  Commit: `feat(content): apply r1 voice guide and neighbourhood express copy`
+
+  Depends: R1-T05
+
+- [ ] **R1-T07** Revisit components behind `VITE_REV=r1` (HUD, Loader, Chrome)
+
+  Files: `src/components/Loader/*`, `src/components/HUD/*`, `src/components/Workshop/plaques.ts`
+
+  Do: Behind `VITE_REV=r1`, source Loader ticket copy from content files ("Neighbourhood Express", "Passenger: you", "Class: window seat"); replace floating HUD card + `"illustrative data"` + dashes with an integrated slim rail showing accurate station names, km, and km/h derived from scroll; restyle shelf plaques as brass/enamel plates.
+
+  Accept: HUD integrated without content overlap, dashes, or "Everywhere"; Loader & plaques updated under `VITE_REV=r1`.
+
+  Commit: `feat(r1): revise loader copy, integrated hud rail, and enamel plaques`
+
+  Depends: R1-T06
+
+- [ ] **R1-T08** Revisit scenes behind `VITE_REV=r1` (Billboard, Transit, Workshop)
+
+  Files: `src/components/Billboard/*`, `src/components/TransitEngine/*`, `src/components/Workshop/*`, `src/scenes/*`
+
+  Do: Behind `VITE_REV=r1`, recompose Home Base as a 2.5D lit hoarding (large portrait layered in front of name, large 2-sentence lead + parallax depth captions, ambient light falloff); upgrade Act I / station transit toward first-person window perspective, atmospheric haze, platform lamps, and camera sway; replace Workshop wireframes with layered painted room props and object hotspots with hover/focus glow + label.
+
+  Accept: Known M4 issues resolved under `VITE_REV=r1`; M4 baseline preserved when unset.
+
+  Commit: `feat(r1): upgrade home base, transit perspective, and workshop visuals`
+
+  Depends: R1-T07
+
+- [ ] **R1-T09** Optional Three.js first-person transit spike (`spike/transit-3d`)
+
+  Files: `spike/transit-3d` branch only
+
+  Do: On isolated unmerged branch `spike/transit-3d`, prototype a minimal Three.js rail-spline transit pass (stylised low-poly world, fog, directional dusk light, instanced props, window camera) and measure mid-range phone fps, bundle delta, and screenshots for owner decision.
+
+  Accept: Comparative report and screenshots delivered; branch kept unmerged.
+
+  Commit: `chore(spike): evaluate optional threejs transit scene`
+
+  Depends: R1-T08
+
+- [ ] **R1-T10** R1 regression verification, baseline diff, and Lighthouse report
+
+  Files: `qa/r1/*`, `PROGRESS.md`, `TASK.md`
+
+  Do: Run all unit tests, Playwright checks, `prefers-reduced-motion`, accessibility checks, Lighthouse mobile before/after, and capture `390/768/1280/1920` screenshots under `VITE_REV=r1`; compare against `/qa/baseline-m4/` explaining every diff; stop for owner sign-off before removing `VITE_REV` flag.
+
+  Accept: Zero regressions; diff report, Lighthouse delta, and screenshots delivered.
+
+  Commit: `test(r1): complete visual regression diff and lighthouse comparison`
+
+  Depends: R1-T08
+
+**R1 Verification Checklist**
+- [ ] `m4-baseline` tag and `/qa/baseline-m4/` screenshots preserved untouched
+- [ ] `AUDIT-R1.md` and `VISUAL-REVISION.md` approved at gates
+- [ ] Unset `VITE_REV` keeps M4 rendering intact
+- [ ] Home Base billboard, integrated HUD, typography, voice, and painted Workshop verified at 390, 768, 1280, 1920
+- [ ] Banned-word content test, reduced-motion, accessibility, and Lighthouse regressions pass
