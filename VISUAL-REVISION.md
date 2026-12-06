@@ -2,6 +2,7 @@
 
 **Reference Studied:** `https://www.eightythree-design.de/` (inspected live at `1280×800` desktop across the full ~`19,240px` scroll journey and `390×844` mobile; `/reference/eightythree/` directory was absent in workspace).
 **Policy:** Principles only. Zero code, markup, assets, copy, or brand elements are copied from the reference.
+**Scope Clarification (Owner Directive):** R1 is a **full visual theme AND full-bleed background/world overhaul** (not just a colour/font reskin). Both the flat M4 brick platform wall (`Prologue`) and sideways gradient silhouette backdrops (`Act I`) will be replaced behind `VITE_REV=r1` with deep obsidian atmospheric perspective scenes, illuminated architectural landmarks/lamps, and first-person depth visuals matching the atmospheric standard of `eightythree-design.de`.
 
 ---
 

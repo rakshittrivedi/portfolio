@@ -1181,7 +1181,7 @@ Align visuals with the `eightythree-design.de` first-person railway direction, e
 
   Depends: R1-T01
 
-- [ ] **R1-T03** Reference visual study of eightythree-design.de
+- [x] **R1-T03** Reference visual study of eightythree-design.de
 
   Files: `VISUAL-REVISION.md`
 
