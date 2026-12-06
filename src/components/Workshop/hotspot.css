@@ -207,3 +207,25 @@
     width: 4.5rem;
   }
 }
+
+@keyframes r1-prop-pulse {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.44;
+    transform: scale(1.03);
+  }
+}
+
+:root[data-rev='r1'] .workshop-hotspot__aura {
+  animation: r1-prop-pulse 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-rev='r1'] .workshop-hotspot__aura {
+    animation: none;
+  }
+}

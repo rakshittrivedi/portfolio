@@ -1,4 +1,5 @@
 import { prefersReducedMotion } from '../../lib/reduced-motion';
+import type { R1WebGLCorridorHandle } from './r1Transit3d';
 import './r1Corridor.css';
 
 interface Rgb {
@@ -13,6 +14,8 @@ const STATION_ACCENTS: readonly Rgb[] = [
   { r: 95, g: 230, b: 255 }, // The Workshop cool cyan dusk (#5fe6ff)
   { r: 45, g: 198, b: 83 }, // Control Cabin emerald lantern (#2dc653)
 ];
+
+const STATION_ACCENTS_HEX = [0xf0c48a, 0xff8a96, 0x5fe6ff, 0x2dc653] as const;
 
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
@@ -293,20 +296,44 @@ export function mountR1Corridor(container: HTMLElement): R1CorridorHandle {
   }
   resize();
 
+  let webglHandle: R1WebGLCorridorHandle | null = null;
+  if (!prefersReducedMotion()) {
+    void import('./r1Transit3d')
+      .then(({ mountR1WebGLCorridor }) => mountR1WebGLCorridor(wrapper))
+      .then((handle) => {
+        if (!handle || destroyed) {
+          handle?.destroy();
+          return;
+        }
+        webglHandle = handle;
+        webglHandle.setProgress(currentProgress);
+      })
+      .catch(() => {
+        // Retain Canvas 2D perspective fallback gracefully if WebGL fails.
+      });
+  }
+
   const setProgress = (progress: number): void => {
     lastProgress = currentProgress;
     currentProgress = Math.max(0, Math.min(1, progress));
     stationPulse = Math.max(0, stationPulse * 0.9);
-    draw(currentProgress);
+    webglHandle?.setProgress(currentProgress);
+    if (!webglHandle) {
+      draw(currentProgress);
+    }
   };
 
   const showStationPlate = (name: string, accentIndex: number): void => {
-    const accent = STATION_ACCENTS[Math.max(0, Math.min(STATION_ACCENTS.length - 1, accentIndex))]!;
+    const clampedIdx = Math.max(0, Math.min(STATION_ACCENTS.length - 1, accentIndex));
+    const accent = STATION_ACCENTS[clampedIdx]!;
     plate.style.setProperty('--station-accent', `rgb(${accent.r}, ${accent.g}, ${accent.b})`);
     plateLabel.textContent = name;
     plate.dataset.visible = 'true';
     stationPulse = 1;
-    draw(currentProgress);
+    webglHandle?.setStationPulse(STATION_ACCENTS_HEX[clampedIdx] ?? 0xf0c48a, 1);
+    if (!webglHandle) {
+      draw(currentProgress);
+    }
 
     if (plateTimer !== null) {
       window.clearTimeout(plateTimer);
@@ -314,7 +341,9 @@ export function mountR1Corridor(container: HTMLElement): R1CorridorHandle {
     plateTimer = window.setTimeout(() => {
       plate.dataset.visible = 'false';
       stationPulse = 0;
-      draw(currentProgress);
+      if (!webglHandle) {
+        draw(currentProgress);
+      }
     }, 2400);
   };
 
@@ -327,6 +356,7 @@ export function mountR1Corridor(container: HTMLElement): R1CorridorHandle {
       if (plateTimer !== null) {
         window.clearTimeout(plateTimer);
       }
+      webglHandle?.destroy();
       observer?.disconnect();
       wrapper.remove();
     },

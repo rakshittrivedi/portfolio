@@ -3,15 +3,16 @@ import { ACTIVE_TYPE_SYSTEM } from './type-systems';
 export type RevisionMode = 'm4' | 'r1';
 
 /**
- * Resolves whether the R1 visual/copy revision is active (`VITE_REV=r1`).
- * Defaults to M4 baseline (`false`) whenever unset.
+ * Resolves the active visual/copy revision.
+ * R1 ("Neighbourhood Express") is the canonical active direction;
+ * pass `VITE_REV=m4` only when comparing against the archived M4 baseline.
  */
 export function getActiveRevision(explicitRev?: string | boolean): RevisionMode {
   const raw =
     explicitRev !== undefined
       ? explicitRev
       : (import.meta as { env?: Record<string, string | boolean | undefined> }).env?.VITE_REV;
-  return raw === 'r1' ? 'r1' : 'm4';
+  return raw === 'm4' ? 'm4' : 'r1';
 }
 
 export function isR1Enabled(explicitRev?: string | boolean): boolean {
@@ -20,7 +21,7 @@ export function isR1Enabled(explicitRev?: string | boolean): boolean {
 
 /**
  * Applies `data-rev="r1"` and active typography token attribute onto `<html />`
- * only when `VITE_REV=r1`. Leaves M4 root untouched otherwise.
+ * when R1 is active. Clears them cleanly when `VITE_REV=m4` is requested.
  */
 export function applyRevisionRootAttributes(
   doc: Document | undefined = typeof document !== 'undefined' ? document : undefined,

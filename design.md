@@ -101,22 +101,28 @@ portfolio/
 
 ## 2  Design Tokens
 
-```css
-/* tokens.css — source of truth */
-:root {
-  /* Palette */
-  --color-ink-navy:       #0d1117;
-  --color-station-yellow: #ffcf2e;
-  --color-led-amber:      #ffaa00;
-  --color-signal-red:     #e63946;
-  --color-signal-green:   #2dc653;
-  --color-ticket-cream:   #f5f0e8;
-  --color-white:          #ffffff;
+R1 establishes the canonical obsidian-and-sodium palette and editorial type scale (`Barlow` display, `Newsreader` body/narration, `JetBrains Mono` HUD/enamel plates). `:root[data-rev='r1']` supplies R1 overrides cleanly while preserving legacy `--color-*` aliases for `ArchDiagram` and `ControlRoom`.
 
-  /* Typography */
-  --font-board: 'Bebas Neue', sans-serif;
-  --font-body:  'DM Sans', sans-serif;
-  --font-mono:  'JetBrains Mono', monospace;
+```css
+/* tokens.css — R1 canonical values alongside legacy aliases */
+:root[data-rev='r1'] {
+  /* R1 Surface & Light Palette */
+  --color-ink-navy:       #07080b;
+  --r1-bg-elevated:       #0d1017;
+  --color-station-yellow: #f0c48a;
+  --color-led-amber:      #ffaa00;
+  --color-signal-red:     #ff8a96;
+  --color-signal-green:   #2dc653;
+  --r1-accent-horizon:    #5fe6ff;
+  --color-ticket-cream:   #f5f0e8;
+  --color-white:          #eef2f4;
+  --color-text-muted:     #a8b0ba;
+
+  /* R1 Typography */
+  --font-display: 'Barlow', sans-serif;
+  --font-board:   'Barlow', sans-serif;
+  --font-body:    'Newsreader', Georgia, serif;
+  --font-mono:    'JetBrains Mono', monospace;
 
   /* Motion scale */
   --dur-instant:   80ms;
@@ -155,21 +161,24 @@ The page is a single continuous scroll. GSAP ScrollTrigger pins each section. Al
 | Act V: Moments | 1800 – 2000vh | Photo wall scroll |
 | Epilogue | 2000 – 2200vh | Dawn sky; cutout reveal; autograph replay |
 
-Station waypoints in Act I (names are journey metaphors, not real stations):
+Station waypoints along the **Neighbourhood Express** journey (aligned with `content/chrome.json` and `R1_STATIONS`):
 
-1. **Udaipur** — Prologue departure
-2. **Noise Junction** — peak interference point
-3. **Signal Pass** — first clarity
-4. **The Workshop** — Act II arrival
-5. **Everywhere** — Epilogue arrival
+1. **01 · Udaipur Platform** — Prologue & Station Hoarding departure
+2. **02 · Moonlit Viaduct** — Mid-ride first-person corridor & Aravalli horizon
+3. **03 · The Workshop** — Act II illuminated workbench & interactive architectures
+4. **04 · Control Cabin** — Act III lever frame, Concourse & closing arrival
 
 ---
 
-## 4  Radar-Pulse System
+## 4  First-Person Corridor & Night-Train Perspective
 
-### 4.1  Concept
+### 4.1  Concept (3D WebGL Corridor + Canvas 2D Fallback)
 
-A circular expanding ring (the "tingle") emanates from a focal point in the canvas. As the leading edge sweeps, it progressively un-masks thin line-art. When a station is reached, a second pass floods colour behind the line-art.
+Rather than side-scrolling flat colour washes, Act I looks **forward through the night-train coach window** down converging rails into obsidian horizon mist:
+
+- **Primary Engine (`r1Transit3d.ts`):** Dynamically lazy-loaded Three.js WebGL scene (`FogExp2`, twin metallic steel rails, instanced wooden/concrete sleepers, broad-gauge Indian OHE traction catenary portals, sculpted masonry viaduct arches & Mewar palace chhatri ridges on the horizon, sodium/rose/cyan/emerald point-light lamp booms, atmospheric embers, velocity-linked camera lean, and pointer-driven interior window head-shift). Zero cost on initial Hero LCP.
+- **Resilient Fallback (`r1Corridor.ts`):** Matching 2D Canvas 1-point perspective renderer activated automatically if WebGL is unavailable or disabled.
+- **Workshop Motif ("the tingle"):** The subtle perceptual "tingle at the back of the neck" waveform survives exclusively inside the Act II Workshop room motif, while Act I keeps uncluttered wide-screen vistas alternating with editorial left-column `Newsreader` italic narration.
 
 ### 4.2  Canvas Rendering Layers (bottom to top)
 
@@ -208,20 +217,19 @@ When scroll position hits a station waypoint the flood begins:
 
 ---
 
-## 5  Billboard System
+## 5  Billboard System (Station Hoarding)
 
 ### 5.1  Layer Composition (Prologue)
 
 | Z | Layer | Asset | Transform |
 |---|-------|-------|-----------|
-| 0 | Platform wall texture | Procedural SVG brick pattern | depth `--depth-bg` |
-| 1 | Hoarding shadow | CSS box-shadow | depth `--depth-mid1` |
-| 2 | Hoarding frame | SVG rectangle with thick stroke | depth `--depth-mid1` |
-| 3 | Name type | DOM `<h1>` Bebas Neue 20vw | depth `--depth-mid2` |
-| 4 | Long-form bio text | DOM paragraphs at DM Sans | depth `--depth-near` (slight) |
-| 5 | Cutout photo | `<img>` transparent PNG | depth `--depth-near` |
-| 6 | Light sweep | CSS pseudo-element, animated gradient | depth `--depth-frame` |
-| 7 | Grain | SVG filter | depth `--depth-frame` |
+| 0 | Station canopy backdrop | Procedural obsidian canopy SVG, volumetric sodium beams & departing lamp bokeh | depth `--depth-bg` |
+| 1 | Hoarding shadow | Layered obsidian glass card & lamp-hood box-shadow | depth `--depth-mid1` |
+| 2 | Behind-head Name type | DOM `<h1>` `Barlow` 700, warm bone translucent stroke behind cutout | depth `--depth-mid1` |
+| 3 | Asymmetric Editorial Bio | Kicker, `Barlow` hero line, large 2-sentence `Newsreader` lead, `01..04` depth cards + `.billboard__sr-only` full text | depth `--depth-mid2` |
+| 4 | Cutout photo & glint | `<img>` transparent PNG masked cleanly at waist, floating in front of name | depth `--depth-near` |
+| 5 | Foreground stanchion & sweep | Out-of-focus platform foreground beam, dust motes, subtle pointer 3D tilt | depth `--depth-near * 1.45` |
+| 6 | Grain | SVG filter | depth `--depth-frame` |
 
 ### 5.2  Parallax Controller
 
@@ -413,23 +421,25 @@ Script logic:
 
 ## 11  ART DIRECTION
 
-### 11.1  Palette
+### 11.1  Palette (R1 Canonical)
 
 | Role | Colour | Hex |
 |------|--------|-----|
-| Background (deep night) | Ink Navy | `#0d1117` |
-| Station signage | Station Yellow | `#ffcf2e` |
-| HUD, LED displays | LED Amber | `#ffaa00` |
-| Danger signals | Signal Red | `#e63946` |
-| Clear signals | Signal Green | `#2dc653` |
+| Background (deep obsidian night) | Obsidian Void | `#07080b` |
+| Elevated surface / glass cards | Slate Night | `#0d1017` |
+| Station signage & primary accent | Warm Sodium Gold | `#f0c48a` |
+| HUD indicators, warnings | LED Amber | `#ffaa00` |
+| Mid-route dusk accent | Rose Twilight | `#ff8a96` |
+| Open corridor horizon accent | Signal Cyan | `#5fe6ff` |
+| Clear / Control Cabin accent | Signal Green | `#2dc653` |
 | Ticket, cream surfaces | Ticket Cream | `#f5f0e8` |
-| Line-art strokes | White | `#ffffff` at 60–80% opacity |
+| Line-art strokes / ink primary | Mist White | `#eef2f4` |
 
 ### 11.2  Lighting
 
-- In-transit: global illumination near-zero; only the pulse ring casts a soft radial light. No ambient fill.
-- On arrival (paint flood): a warm directional light from the upper-left at ~30° implies a painted scene.
-- Prologue billboard: a single overhead light sweep (CSS gradient, 3 s loop, low opacity).
+- Prologue Home Base: obsidian platform canopy washed by warm sodium gooseneck spotlight cones, volumetric light beams, drifting dust motes, and subtle departing tail-lamp bokeh orbs.
+- In-transit (Act I): dynamic Three.js `FogExp2` obsidian atmosphere punctuated by passing sodium platform point lights, moonlight specular catch on converging steel rails, and accent blooms keyed cleanly to each station (`#f0c48a → #ff8a96 → #5fe6ff → #2dc653`).
+- Act II Workshop: overhead warm tungsten pendant cone casting chiaroscuro studio light onto timber benchwork, glowing backlit tools, and subtle moonlight through a clerestory window.
 - Epilogue dawn: sky gradient `#1a0533 → #c06c3a → #f4a261 → #ffd6a0` keyed to scroll.
 
 ### 11.3  Grain

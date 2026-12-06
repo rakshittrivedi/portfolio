@@ -477,3 +477,15 @@
     display: none;
   }
 }
+
+:root[data-rev='r1'] .billboard__stage {
+  transition: transform 0.25s ease-out;
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-rev='r1'] .billboard__stage {
+    transition: none;
+    transform: none !important;
+  }
+}

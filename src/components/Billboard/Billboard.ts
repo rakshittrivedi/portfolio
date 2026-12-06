@@ -116,15 +116,55 @@ function createR1StationBackdropSvg(): SVGSVGElement {
     createSvgEl('stop', { offset: '100%', 'stop-color': '#07080b', 'stop-opacity': '0' }),
   );
 
-  defs.append(skyGrad, lampGlowLeft, lampGlowRight);
+  const beamGrad = createSvgEl('linearGradient', {
+    id: 'r1-lamp-beam',
+    x1: '0%',
+    y1: '0%',
+    x2: '0%',
+    y2: '100%',
+  });
+  beamGrad.append(
+    createSvgEl('stop', { offset: '0%', 'stop-color': '#f4d1a0', 'stop-opacity': '0.24' }),
+    createSvgEl('stop', { offset: '45%', 'stop-color': '#f0c48a', 'stop-opacity': '0.07' }),
+    createSvgEl('stop', { offset: '100%', 'stop-color': '#07080b', 'stop-opacity': '0' }),
+  );
 
-  // Night canvas + dual sodium lamp atmospheric cones
+  const bokehBlur = createSvgEl('filter', { id: 'r1-bokeh-blur' });
+  bokehBlur.appendChild(createSvgEl('feGaussianBlur', { stdDeviation: '9' }));
+
+  defs.append(skyGrad, lampGlowLeft, lampGlowRight, beamGrad, bokehBlur);
+
+  // Night canvas + dual sodium lamp atmospheric cones + diagonal volumetric lamp shafts
   svg.append(
     defs,
     createSvgEl('rect', { width: '1440', height: '900', fill: 'url(#r1-station-sky)' }),
     createSvgEl('rect', { width: '1440', height: '900', fill: 'url(#r1-lamp-glow-left)' }),
     createSvgEl('rect', { width: '1440', height: '900', fill: 'url(#r1-lamp-glow-right)' }),
+    createSvgEl('polygon', {
+      points: '370,74 440,74 620,860 150,860',
+      fill: 'url(#r1-lamp-beam)',
+      opacity: '0.68',
+    }),
+    createSvgEl('polygon', {
+      points: '1020,74 1110,74 1340,860 760,860',
+      fill: 'url(#r1-lamp-beam)',
+      opacity: '0.92',
+    }),
   );
+
+  // Distant receding platform signal & tail-lamp bokeh orbs
+  const bokehGroup = createSvgEl('g', { filter: 'url(#r1-bokeh-blur)', opacity: '0.65' });
+  const bokehDots = [
+    { cx: '835', cy: '418', r: '14', fill: '#f0c48a' },
+    { cx: '910', cy: '446', r: '9', fill: '#ff8a96' },
+    { cx: '1025', cy: '396', r: '12', fill: '#5fe6ff' },
+    { cx: '1155', cy: '430', r: '16', fill: '#f0c48a' },
+    { cx: '260', cy: '465', r: '10', fill: '#ffaa00' },
+  ];
+  for (const b of bokehDots) {
+    bokehGroup.appendChild(createSvgEl('circle', b));
+  }
+  svg.appendChild(bokehGroup);
 
   // Perspective railway canopy girders & horizon platform lines
   const canopyGroup = createSvgEl('g', {
@@ -565,6 +605,22 @@ export function mountBillboard(container: HTMLElement): BillboardHandle {
   const stopTilt = initTiltParallax(depthLayers);
   const stopDrag = initDragParallax(depthLayers);
 
+  let cleanupPerspective: (() => void) | null = null;
+  if (r1 && !prefersReducedMotion() && typeof window !== 'undefined') {
+    const onMove = (e: PointerEvent): void => {
+      const w = window.innerWidth || 1280;
+      const h = window.innerHeight || 720;
+      const nx = (e.clientX / w - 0.5) * 2;
+      const ny = (e.clientY / h - 0.5) * 2;
+      stage.style.transform = `perspective(1200px) rotateY(${(nx * 2.2).toFixed(2)}deg) rotateX(${(-ny * 1.6).toFixed(2)}deg)`;
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    cleanupPerspective = () => {
+      window.removeEventListener('pointermove', onMove);
+      stage.style.transform = '';
+    };
+  }
+
   let glintTween: gsap.core.Tween | null = null;
   const glintEl = portraitLayer.querySelector<HTMLElement>('.billboard__lens-glint');
   if (glintEl && !prefersReducedMotion()) {
@@ -588,6 +644,7 @@ export function mountBillboard(container: HTMLElement): BillboardHandle {
       stopMouse();
       stopTilt();
       stopDrag();
+      cleanupPerspective?.();
       glintTween?.scrollTrigger?.kill();
       glintTween?.kill();
       ScrollTrigger.refresh();
