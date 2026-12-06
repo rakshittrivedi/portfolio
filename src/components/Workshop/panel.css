@@ -110,3 +110,187 @@
     transform: none;
   }
 }
+
+/* ==========================================================================
+   R1 Canonical Panel Chrome & Shared Interactive Control Primitives
+   ========================================================================== */
+:root[data-rev='r1'] .arch-panel {
+  border-color: rgba(240, 196, 138, 0.34);
+  background: radial-gradient(
+    ellipse 80% 45% at 20% 0%,
+    rgba(240, 196, 138, 0.08) 0%,
+    rgba(7, 8, 11, 0.97) 68%
+  );
+  backdrop-filter: blur(18px);
+}
+
+:root[data-rev='r1'] #panel-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--color-white);
+}
+
+.arch-panel__narration {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.45;
+  color: var(--color-station-yellow);
+}
+
+.arch-panel__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 15.5rem);
+  gap: 1rem;
+  align-items: start;
+}
+
+.arch-facts {
+  padding: 0.85rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(240, 196, 138, 0.22);
+  background: rgba(13, 16, 23, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.arch-facts__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-station-yellow);
+}
+
+.arch-facts__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.arch-facts__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.arch-facts__label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.arch-facts__value {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.arch-notice-box {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-station-yellow);
+  background: rgba(255, 170, 0, 0.08);
+  color: var(--color-led-amber);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.arch-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.arch-btn,
+.arch-chip {
+  appearance: none;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 196, 138, 0.36);
+  background: rgba(13, 16, 23, 0.85);
+  color: var(--color-ticket-cream);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out-expo),
+    background-color var(--dur-fast) var(--ease-out-expo),
+    color var(--dur-fast) var(--ease-out-expo);
+}
+
+.arch-btn--primary {
+  border-color: var(--color-station-yellow);
+  background: rgba(240, 196, 138, 0.16);
+  color: var(--color-station-yellow);
+}
+
+.arch-chip[aria-pressed='true'],
+.arch-chip[data-active='true'],
+.arch-btn:hover,
+.arch-chip:hover {
+  border-color: var(--color-station-yellow);
+  background: rgba(240, 196, 138, 0.2);
+  color: var(--color-station-yellow);
+}
+
+.arch-slider-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(238, 242, 244, 0.16);
+  background: rgba(13, 16, 23, 0.75);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-ticket-cream);
+}
+
+.arch-slider-group input[type='range'] {
+  accent-color: var(--color-station-yellow);
+  width: 7.5rem;
+}
+
+.arch-subcard {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(238, 242, 244, 0.14);
+  background: rgba(13, 16, 23, 0.7);
+}
+
+.arch-concept-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-station-yellow);
+  background: rgba(255, 207, 46, 0.12);
+  color: var(--color-station-yellow);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .arch-panel__split {
+    grid-template-columns: 1fr;
+  }
+}

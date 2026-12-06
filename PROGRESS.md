@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** R1 Revision (Awaiting Owner Sign-off before removing `VITE_REV=r1`; optional `R1-T09` `spike/transit-3d` available on request)
-- **Active Branch:** `revision/r1-direction` (branched from tag `m4-baseline` at `6dbcdeb`)
-- **Last Completed Task ID:** `R1-T10` (R1 Playwright visual captures across `390/768/1280/1920`, baseline diff `qa/r1/REPORT.md`, M4 parity check, reduced-motion, accessibility & Lighthouse audit)
-- **Next Task ID:** Owner Sign-off (either request optional unmerged `R1-T09` Three.js spike `spike/transit-3d`, or approve R1 to retire the `VITE_REV` flag)
+- **Current Milestone:** M6 Complete / Moving into M7 (`Control Room Lever Frame`) under Unified R1 Direction
+- **Active Branch:** `revision/r1-direction` (canonical R1 active by default; `VITE_REV=m4` retains M4 baseline)
+- **Last Completed Task ID:** `M6-T04` (Completed R1 visual upgrade + lazy Three.js 3D Night Corridor, M5 `ArchDiagram`/`NeuroSpeak`/`EEG-RL`, and M6 `Stock`/`LendIQ`/`UrbanIQ`/`Geo AI` interactive panels)
+- **Next Task ID:** `M7-T01` (Control Room background & 10 interactive levers in R1 studio design)
 
 ## Source of Truth Verified
 - `/requirements.md`

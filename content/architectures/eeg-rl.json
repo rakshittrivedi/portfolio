@@ -1,9 +1,236 @@
 {
-  "nodes": [],
-  "edges": [],
+  "nodes": [
+    {
+      "id": "resting-eeg",
+      "label": "Resting EEG",
+      "x": 0.06,
+      "y": 0.5,
+      "kind": "source",
+      "detail": "Multi-channel resting-state scalp recordings loaded strictly per participant ID prior to any windowing or normalization."
+    },
+    {
+      "id": "preprocessing",
+      "label": "Preprocessing",
+      "x": 0.28,
+      "y": 0.5,
+      "kind": "process",
+      "detail": "Bandpass filtering, notch suppression, and artifact rejection run inside training fold statistics so test folds never leak."
+    },
+    {
+      "id": "spectral-features",
+      "label": "Spectral Features",
+      "x": 0.52,
+      "y": 0.5,
+      "kind": "process",
+      "detail": "Welch PSD & band-power ratios computed across canonical Delta, Theta, Alpha, Beta, and Gamma frequency bands."
+    },
+    {
+      "id": "classical-model",
+      "label": "Classical ML Model",
+      "x": 0.74,
+      "y": 0.5,
+      "kind": "process",
+      "detail": "Regularized linear and margin baselines evaluated under GroupKFold cross-validation by subject."
+    },
+    {
+      "id": "prediction",
+      "label": "Prediction",
+      "x": 0.94,
+      "y": 0.5,
+      "kind": "output",
+      "detail": "Subject-level screening decision paired with calibration diagnostics rather than cherry-picked accuracy headlines."
+    }
+  ],
+  "edges": [
+    { "from": "resting-eeg", "to": "preprocessing", "animated": true },
+    { "from": "preprocessing", "to": "spectral-features", "animated": true },
+    { "from": "spectral-features", "to": "classical-model", "animated": true },
+    { "from": "classical-model", "to": "prediction", "animated": true }
+  ],
+  "paradigms": [
+    {
+      "id": "classical",
+      "label": "Classical ML",
+      "nodes": [
+        {
+          "id": "resting-eeg",
+          "label": "Resting EEG",
+          "x": 0.06,
+          "y": 0.5,
+          "kind": "source",
+          "detail": "Multi-channel resting-state scalp recordings loaded strictly per participant ID prior to any windowing or normalization."
+        },
+        {
+          "id": "preprocessing",
+          "label": "Preprocessing",
+          "x": 0.28,
+          "y": 0.5,
+          "kind": "process",
+          "detail": "Bandpass filtering, notch suppression, and artifact rejection run inside training fold statistics so test folds never leak."
+        },
+        {
+          "id": "spectral-features",
+          "label": "Spectral Features",
+          "x": 0.52,
+          "y": 0.5,
+          "kind": "process",
+          "detail": "Welch PSD & band-power ratios computed across canonical Delta, Theta, Alpha, Beta, and Gamma frequency bands."
+        },
+        {
+          "id": "classical-model",
+          "label": "Classical ML Model",
+          "x": 0.74,
+          "y": 0.5,
+          "kind": "process",
+          "detail": "Regularized linear and margin baselines evaluated under GroupKFold cross-validation by subject."
+        },
+        {
+          "id": "prediction",
+          "label": "Prediction",
+          "x": 0.94,
+          "y": 0.5,
+          "kind": "output",
+          "detail": "Subject-level screening decision paired with calibration diagnostics rather than cherry-picked accuracy headlines."
+        }
+      ],
+      "edges": [
+        { "from": "resting-eeg", "to": "preprocessing", "animated": true },
+        { "from": "preprocessing", "to": "spectral-features", "animated": true },
+        { "from": "spectral-features", "to": "classical-model", "animated": true },
+        { "from": "classical-model", "to": "prediction", "animated": true }
+      ]
+    },
+    {
+      "id": "deep",
+      "label": "Deep EEG Nets",
+      "nodes": [
+        {
+          "id": "resting-eeg",
+          "label": "Resting EEG",
+          "x": 0.06,
+          "y": 0.5,
+          "kind": "source",
+          "detail": "Multi-channel resting-state scalp recordings loaded strictly per participant ID."
+        },
+        {
+          "id": "preprocessing",
+          "label": "Preprocessing",
+          "x": 0.28,
+          "y": 0.5,
+          "kind": "process",
+          "detail": "Channel-wise standardization fit solely on training subjects before tensor windowing."
+        },
+        {
+          "id": "spectral-features",
+          "label": "Spectral Features",
+          "x": 0.52,
+          "y": 0.5,
+          "kind": "process",
+          "detail": "Time-frequency spectrograms and band-power summary priors."
+        },
+        {
+          "id": "deep-eeg-net",
+          "label": "Deep EEG Net",
+          "x": 0.74,
+          "y": 0.5,
+          "kind": "process",
+          "detail": "Depthwise-separable temporal & spatial convolution layers tuned for multi-channel neurophysiology."
+        },
+        {
+          "id": "prediction",
+          "label": "Prediction",
+          "x": 0.94,
+          "y": 0.5,
+          "kind": "output",
+          "detail": "Aggregated epoch probabilities calibrated across disjoint validation subjects."
+        }
+      ],
+      "edges": [
+        { "from": "resting-eeg", "to": "preprocessing", "animated": true },
+        { "from": "preprocessing", "to": "spectral-features", "animated": true },
+        { "from": "spectral-features", "to": "deep-eeg-net", "animated": true },
+        { "from": "deep-eeg-net", "to": "prediction", "animated": true }
+      ]
+    },
+    {
+      "id": "rl",
+      "label": "RL Agents",
+      "nodes": [
+        {
+          "id": "resting-eeg",
+          "label": "Resting EEG",
+          "x": 0.06,
+          "y": 0.3,
+          "kind": "source",
+          "detail": "Participant-indexed episode stream presented sequentially to an asymmetric decision environment."
+        },
+        {
+          "id": "preprocessing",
+          "label": "Preprocessing",
+          "x": 0.28,
+          "y": 0.3,
+          "kind": "process",
+          "detail": "Cleanly isolated state extraction without cross-subject normalization leakage."
+        },
+        {
+          "id": "spectral-features",
+          "label": "Spectral Features",
+          "x": 0.5,
+          "y": 0.3,
+          "kind": "process",
+          "detail": "Band-power state vector passed to actor-critic and Q-network policies."
+        },
+        {
+          "id": "rl-agent",
+          "label": "RL Agent DQN/PPO/A2C/A3C",
+          "x": 0.74,
+          "y": 0.3,
+          "kind": "process",
+          "detail": "Explores policy trade-offs across DQN, PPO, A2C, and A3C agents."
+        },
+        {
+          "id": "reward",
+          "label": "Cost-Sensitive Reward",
+          "x": 0.74,
+          "y": 0.78,
+          "kind": "process",
+          "detail": "Penalizes false negatives asymmetrically rather than optimizing flat 0-1 accuracy."
+        },
+        {
+          "id": "policy",
+          "label": "Policy",
+          "x": 0.93,
+          "y": 0.3,
+          "kind": "output",
+          "detail": "Learned threshold & action schedule maximizing clinical utility."
+        },
+        {
+          "id": "shap",
+          "label": "Explainability / SHAP",
+          "x": 0.93,
+          "y": 0.78,
+          "kind": "output",
+          "detail": "Feature attribution maps surfacing which channels and frequency bands drove each decision."
+        }
+      ],
+      "edges": [
+        { "from": "resting-eeg", "to": "preprocessing", "animated": true },
+        { "from": "preprocessing", "to": "spectral-features", "animated": true },
+        { "from": "spectral-features", "to": "rl-agent", "animated": true },
+        { "from": "rl-agent", "to": "reward", "animated": true },
+        { "from": "rl-agent", "to": "policy", "animated": true },
+        { "from": "reward", "to": "shap", "animated": true }
+      ]
+    }
+  ],
   "meta": {
     "title": "EEG-RL",
     "narration": "A brain, listening to itself.",
-    "concept": false
+    "concept": false,
+    "disclaimer": "Methodology & engineering pipeline showcase. Subject-disjoint validation only; no fabricated benchmark accuracy scores are reported.",
+    "facts": {
+      "tests": 96,
+      "coverage": "88%"
+    }
   }
 }

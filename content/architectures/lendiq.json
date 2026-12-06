@@ -1,6 +1,54 @@
 {
-  "nodes": [],
-  "edges": [],
+  "nodes": [
+    {
+      "id": "free-text",
+      "label": "Free Text Input",
+      "x": 0.08,
+      "y": 0.5,
+      "kind": "source",
+      "detail": "Applicant describes income, obligations, and credit history in ordinary plain speech."
+    },
+    {
+      "id": "nlp-intake",
+      "label": "NLP Intake",
+      "x": 0.29,
+      "y": 0.5,
+      "kind": "process",
+      "concept": true,
+      "detail": "Concept intake extractor parsing freeform descriptions into structured applicant parameters (C-03 pending confirmation)."
+    },
+    {
+      "id": "structured-fields",
+      "label": "Structured Fields",
+      "x": 0.5,
+      "y": 0.5,
+      "kind": "process",
+      "concept": true,
+      "detail": "Normalized monthly income, existing debt obligations, and self-reported credit tier."
+    },
+    {
+      "id": "rule-engine",
+      "label": "Rule Engine",
+      "x": 0.72,
+      "y": 0.5,
+      "kind": "process",
+      "detail": "Deterministic eligibility checks across income threshold, debt-to-income ratio, and credit score bands."
+    },
+    {
+      "id": "eligibility-result",
+      "label": "Eligibility Result",
+      "x": 0.92,
+      "y": 0.5,
+      "kind": "output",
+      "detail": "Outputs transparent PASS / FAIL per rule without running a hard credit inquiry or touching your CIBIL score."
+    }
+  ],
+  "edges": [
+    { "from": "free-text", "to": "nlp-intake", "animated": true },
+    { "from": "nlp-intake", "to": "structured-fields", "animated": true },
+    { "from": "structured-fields", "to": "rule-engine", "animated": true },
+    { "from": "rule-engine", "to": "eligibility-result", "animated": true }
+  ],
   "meta": {
     "title": "LendIQ",
     "narration": "A refusal that never reaches your record. And the night the sky was falling, when we kept working anyway.",

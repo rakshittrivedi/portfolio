@@ -4,10 +4,25 @@ import { gsap, ScrollTrigger } from '../../lib/gsap';
 import { prefersReducedMotion } from '../../lib/reduced-motion';
 import { isR1Enabled } from '../../lib/revision';
 import { pushCamera } from './camera';
-import { mountHotspots, type HotspotsHandle } from './hotspots';
+import { mountHotspots, type HotspotId, type HotspotsHandle } from './hotspots';
 import { mountWorkshopPanel, type WorkshopPanelHandle } from './Panel';
+import { renderEEGPanel } from './panels/EEGPanel';
+import { renderGeoAIPanel } from './panels/GeoAIPanel';
+import { renderLendIQPanel } from './panels/LendIQPanel';
+import { renderNeuroSpeakPanel, type ProjectPanelSlots } from './panels/NeuroSpeakPanel';
+import { renderStockPanel } from './panels/StockPanel';
+import { renderUrbanIQPanel } from './panels/UrbanIQPanel';
 import { mountPlaques, type PlaquesHandle } from './plaques';
 import './workshop.css';
+
+const PANEL_RENDERERS: Record<HotspotId, (slots: ProjectPanelSlots) => () => void> = {
+  neurospeak: renderNeuroSpeakPanel,
+  'eeg-rl': renderEEGPanel,
+  stock: renderStockPanel,
+  lendiq: renderLendIQPanel,
+  urbaniq: renderUrbanIQPanel,
+  geoai: renderGeoAIPanel,
+};
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 export const WORKSHOP_FALLBACK_NARRATION = 'The room smells of solder and unfinished sentences.';
@@ -99,14 +114,66 @@ function createR1PaintedRoomSvg(): SVGSVGElement {
     createSvgElement('stop', { offset: '100%', 'stop-color': '#17110d' }),
   );
 
-  defs.append(wallGrad, pendantCone, benchWood, benchEdge);
+  const moonShaft = createSvgElement('linearGradient', {
+    id: 'r1-ws-moonshaft',
+    x1: '0%',
+    y1: '0%',
+    x2: '30%',
+    y2: '100%',
+  });
+  moonShaft.append(
+    createSvgElement('stop', { offset: '0%', 'stop-color': '#5fe6ff', 'stop-opacity': '0.13' }),
+    createSvgElement('stop', { offset: '60%', 'stop-color': '#5fe6ff', 'stop-opacity': '0.03' }),
+    createSvgElement('stop', { offset: '100%', 'stop-color': '#07080b', 'stop-opacity': '0' }),
+  );
+
+  defs.append(wallGrad, pendantCone, benchWood, benchEdge, moonShaft);
 
   svg.append(
     defs,
     // Background studio walls
     createSvgElement('rect', { width: '1600', height: '900', fill: 'url(#r1-ws-wall)' }),
+    // Industrial recessed wall masonry bays
+    createSvgElement('rect', {
+      x: '155',
+      y: '110',
+      width: '320',
+      height: '205',
+      rx: '4',
+      fill: 'rgba(255, 255, 255, 0.015)',
+      stroke: 'rgba(240, 196, 138, 0.06)',
+    }),
+    createSvgElement('rect', {
+      x: '1125',
+      y: '110',
+      width: '320',
+      height: '205',
+      rx: '4',
+      fill: 'rgba(255, 255, 255, 0.015)',
+      stroke: 'rgba(240, 196, 138, 0.06)',
+    }),
+    // Upper-left moonlit clerestory skylight window + diagonal cool shaft (clears top HUD bar)
+    createSvgElement('rect', {
+      x: '175',
+      y: '116',
+      width: '210',
+      height: '58',
+      rx: '3',
+      fill: 'rgba(95, 230, 255, 0.08)',
+      stroke: 'rgba(95, 230, 255, 0.25)',
+      'stroke-width': '1.2',
+    }),
+    createSvgElement('polygon', {
+      points: '175,174 385,174 520,606 110,606',
+      fill: 'url(#r1-ws-moonshaft)',
+    }),
     // Atmospheric pendant lamp glow pouring down across shelf and bench
     createSvgElement('rect', { width: '1600', height: '900', fill: 'url(#r1-ws-cone)' }),
+    // Volumetric central lamp cone beam
+    createSvgElement('polygon', {
+      points: '748,64 852,64 1280,686 320,686',
+      fill: 'rgba(240, 196, 138, 0.045)',
+    }),
     // Soft side wall perspective planes
     createSvgElement('path', {
       d: 'M 0 0 L 135 90 L 135 615 L 0 700 Z',
@@ -151,7 +218,7 @@ function createR1PaintedRoomSvg(): SVGSVGElement {
       'stroke-width': '2',
       fill: 'none',
     }),
-    // Acoustic dark tool wall panel behind instruments with subtle oscilloscope motif trace ("the tingle")
+    // Acoustic dark tool wall panel behind instruments + pegboard copper wire spool & caliper silhouettes
     createSvgElement('rect', {
       x: '190',
       y: '335',
@@ -159,14 +226,28 @@ function createR1PaintedRoomSvg(): SVGSVGElement {
       height: '250',
       rx: '6',
       fill: 'rgba(13, 16, 22, 0.72)',
-      stroke: 'rgba(240, 196, 138, 0.12)',
+      stroke: 'rgba(240, 196, 138, 0.14)',
       'stroke-width': '1',
+    }),
+    createSvgElement('circle', {
+      cx: '235',
+      cy: '390',
+      r: '16',
+      fill: 'none',
+      stroke: 'rgba(240, 196, 138, 0.25)',
+      'stroke-width': '3',
+    }),
+    createSvgElement('path', {
+      d: 'M 1365 365 L 1365 425 M 1365 375 L 1382 375 M 1365 396 L 1388 396',
+      stroke: 'rgba(240, 196, 138, 0.28)',
+      'stroke-width': '1.6',
+      fill: 'none',
     }),
     // Decorative tool wires & bench notebook silhouettes
     createSvgElement('path', {
       d: 'M 250 365 Q 310 420 355 390 M 1260 370 Q 1315 430 1370 385',
       fill: 'none',
-      stroke: 'rgba(95, 230, 255, 0.16)',
+      stroke: 'rgba(95, 230, 255, 0.2)',
       'stroke-width': '1.4',
     }),
     // Timber studio workbench top bevel + front apron
@@ -390,20 +471,37 @@ export function mountWorkshop(container: HTMLElement): WorkshopHandle {
 
   section.append(room, grain, narrationEl);
 
+  let cleanupActivePanel: (() => void) | null = null;
   const panel = mountWorkshopPanel(section, {
     roomEl: room,
     onClose: () => {
+      cleanupActivePanel?.();
+      cleanupActivePanel = null;
       dispatchHudStation('The Workshop', r1 ? 'Control Cabin' : 'Everywhere');
     },
   });
 
   const cleanups: Array<() => void> = [];
   const activateHotspot = (hotspotEl: HTMLElement): void => {
-    const hotspotId = hotspotEl.dataset.hotspotId ?? '';
+    const hotspotId = (hotspotEl.dataset.hotspotId ?? '') as HotspotId;
     const hotspotName = hotspotEl.dataset.hotspotName ?? 'Project';
     panel.element.dataset.hotspotId = hotspotId;
-    panel.setPlaceholder(hotspotName);
     panel.titleEl.textContent = hotspotName;
+
+    cleanupActivePanel?.();
+    cleanupActivePanel = null;
+
+    const renderer = PANEL_RENDERERS[hotspotId];
+    if (renderer) {
+      cleanupActivePanel = renderer({
+        noticeEl: panel.noticeEl,
+        diagramEl: panel.diagramEl,
+        controlsEl: panel.controlsEl,
+      });
+    } else {
+      panel.setPlaceholder(hotspotName);
+    }
+
     pushCamera(hotspotEl, room);
   };
 

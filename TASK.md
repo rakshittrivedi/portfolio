@@ -492,7 +492,7 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
 ### Milestone goal
 NeuroSpeak and EEG-RL architecture panels are fully interactive with animated signal flow. The shared `ArchDiagram` component is complete and tested.
 
-- [ ] **M5-T01** Build shared ArchDiagram SVG component
+- [x] **M5-T01** Build shared ArchDiagram SVG component
 
   Files: `src/components/ArchDiagram/ArchDiagram.ts`, `src/components/ArchDiagram/archdiagram.css`
 
@@ -504,7 +504,7 @@ NeuroSpeak and EEG-RL architecture panels are fully interactive with animated si
 
   Depends: M4-T05, M1-T03, M1-T06
 
-- [ ] **M5-T02** Populate NeuroSpeak architecture data
+- [x] **M5-T02** Populate NeuroSpeak architecture data
 
   Files: `content/architectures/neurospeak.json`
 
@@ -516,7 +516,7 @@ NeuroSpeak and EEG-RL architecture panels are fully interactive with animated si
 
   Depends: M5-T01
 
-- [ ] **M5-T03** Build NeuroSpeak interactive controls
+- [x] **M5-T03** Build NeuroSpeak interactive controls
 
   Files: `src/components/Workshop/panels/NeuroSpeakPanel.ts`
 
@@ -528,7 +528,7 @@ NeuroSpeak and EEG-RL architecture panels are fully interactive with animated si
 
   Depends: M5-T02
 
-- [ ] **M5-T04** Populate EEG-RL architecture data
+- [x] **M5-T04** Populate EEG-RL architecture data
 
   Files: `content/architectures/eeg-rl.json`
 
@@ -540,7 +540,7 @@ NeuroSpeak and EEG-RL architecture panels are fully interactive with animated si
 
   Depends: M5-T01
 
-- [ ] **M5-T05** Build EEG-RL interactive panel
+- [x] **M5-T05** Build EEG-RL interactive panel
 
   Files: `src/components/Workshop/panels/EEGPanel.ts`
 
@@ -553,16 +553,16 @@ NeuroSpeak and EEG-RL architecture panels are fully interactive with animated si
   Depends: M5-T04
 
 **M5 Verification Checklist**
-- [ ] ArchDiagram renders nodes and edges from JSON
-- [ ] Flow animation runs and pauses correctly
-- [ ] Concept badge shows on concept nodes
-- [ ] Node click shows detail panel
-- [ ] NeuroSpeak: Trigger Blink animates signal path
-- [ ] NeuroSpeak: noise slider changes node
-- [ ] NeuroSpeak: facts (₹5,500, 2 prototypes, 3rd place) visible
-- [ ] EEG-RL: paradigm switch redraws diagram
-- [ ] EEG-RL: no score numbers anywhere
-- [ ] EEG-RL: disclaimer box visible and prominent
+- [x] ArchDiagram renders nodes and edges from JSON
+- [x] Flow animation runs and pauses correctly
+- [x] Concept badge shows on concept nodes
+- [x] Node click shows detail panel
+- [x] NeuroSpeak: Trigger Blink animates signal path
+- [x] NeuroSpeak: noise slider changes node
+- [x] NeuroSpeak: facts (₹5,500, 2 prototypes, 3rd place) visible
+- [x] EEG-RL: paradigm switch redraws diagram
+- [x] EEG-RL: no score numbers anywhere
+- [x] EEG-RL: disclaimer box visible and prominent
 
 ---
 
@@ -571,7 +571,7 @@ NeuroSpeak and EEG-RL architecture panels are fully interactive with animated si
 ### Milestone goal
 The four partial architectures are interactive with concept-labelled demos. All concept labels are present and all TO CONFIRM items are noted as TODOs.
 
-- [ ] **M6-T01** Populate Stock Return Predictor data and panel
+- [x] **M6-T01** Populate Stock Return Predictor data and panel
 
   Files: `content/architectures/stock.json`, `src/components/Workshop/panels/StockPanel.ts`
 
@@ -583,7 +583,7 @@ The four partial architectures are interactive with concept-labelled demos. All 
 
   Depends: M5-T01
 
-- [ ] **M6-T02** Populate LendIQ data and panel
+- [x] **M6-T02** Populate LendIQ data and panel
 
   Files: `content/architectures/lendiq.json`, `src/components/Workshop/panels/LendIQPanel.ts`
 
@@ -595,7 +595,7 @@ The four partial architectures are interactive with concept-labelled demos. All 
 
   Depends: M5-T01
 
-- [ ] **M6-T03** Populate UrbanIQ data and panel
+- [x] **M6-T03** Populate UrbanIQ data and panel
 
   Files: `content/architectures/urbaniq.json`, `src/components/Workshop/panels/UrbanIQPanel.ts`
 
@@ -607,7 +607,7 @@ The four partial architectures are interactive with concept-labelled demos. All 
 
   Depends: M5-T01
 
-- [ ] **M6-T04** Populate Geo AI data and panel
+- [x] **M6-T04** Populate Geo AI data and panel
 
   Files: `content/architectures/geoai.json`, `src/components/Workshop/panels/GeoAIPanel.ts`
 
@@ -620,15 +620,15 @@ The four partial architectures are interactive with concept-labelled demos. All 
   Depends: M5-T01
 
 **M6 Verification Checklist**
-- [ ] Stock: "NumPy no scikit-learn" note visible
-- [ ] Stock: chart labelled "concept / illustrative data"
-- [ ] LendIQ: sliders drive PASS/FAIL badges (not probabilities)
-- [ ] LendIQ: CIBIL protection text visible
-- [ ] LendIQ: hackathon achievement text correct
-- [ ] UrbanIQ: zones within 3 km dim on filter run
-- [ ] UrbanIQ: scores labelled "concept"
-- [ ] Geo AI: anomaly type selection updates diagram
-- [ ] All four panels have TODO comments for unconfirmed items
+- [x] Stock: "NumPy no scikit-learn" note visible
+- [x] Stock: chart labelled "concept / illustrative data"
+- [x] LendIQ: sliders drive PASS/FAIL badges (not probabilities)
+- [x] LendIQ: CIBIL protection text visible
+- [x] LendIQ: hackathon achievement text correct
+- [x] UrbanIQ: zones within 3 km dim on filter run
+- [x] UrbanIQ: scores labelled "concept"
+- [x] Geo AI: anomaly type selection updates diagram
+- [x] All four panels have TODO comments for unconfirmed items
 
 ---
 

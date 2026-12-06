@@ -1,0 +1,249 @@
+.arch-diagram {
+  position: relative;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(240, 196, 138, 0.22);
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 35%,
+    rgba(240, 196, 138, 0.05) 0%,
+    rgba(7, 8, 11, 0.92) 78%
+  );
+  padding: 0.75rem;
+  overflow: hidden;
+}
+
+.arch-diagram__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.arch-diagram__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.arch-diagram__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.arch-diagram__legend-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+}
+
+.arch-diagram__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 196, 138, 0.38);
+  background: rgba(13, 16, 23, 0.85);
+  color: var(--color-ticket-cream);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.arch-diagram__switch[aria-pressed='true'] {
+  border-color: var(--color-signal-green);
+  color: var(--color-signal-green);
+}
+
+.arch-diagram__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 220px;
+}
+
+.arch-diagram__edge-path {
+  fill: none;
+  stroke: rgba(238, 242, 244, 0.28);
+  stroke-width: 1.75;
+  transition:
+    stroke 0.25s ease,
+    stroke-width 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.arch-diagram__edge-path[data-highlighted='true'] {
+  stroke: var(--color-station-yellow);
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 6px rgba(240, 196, 138, 0.7));
+}
+
+.arch-diagram__edge-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: rgba(238, 242, 244, 0.65);
+  text-anchor: middle;
+}
+
+.arch-diagram__flow-dot {
+  fill: var(--color-station-yellow);
+  filter: drop-shadow(0 0 5px var(--color-station-yellow));
+}
+
+.arch-diagram__node {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.arch-diagram__node-rect {
+  fill: rgba(13, 16, 23, 0.94);
+  stroke: var(--node-accent, var(--color-station-yellow));
+  stroke-width: 1.6;
+  rx: 8;
+  transition:
+    stroke-width 0.2s ease,
+    filter 0.2s ease,
+    fill 0.2s ease;
+}
+
+.arch-diagram__node:hover .arch-diagram__node-rect,
+.arch-diagram__node:focus-visible .arch-diagram__node-rect,
+.arch-diagram__node[data-active='true'] .arch-diagram__node-rect {
+  stroke-width: 2.6;
+  fill: rgba(22, 27, 38, 0.98);
+  filter: drop-shadow(0 0 10px var(--node-accent, var(--color-station-yellow)));
+}
+
+.arch-diagram__node[data-cascade='true'] .arch-diagram__node-rect {
+  stroke: var(--color-station-yellow);
+  stroke-width: 3;
+  fill: rgba(240, 196, 138, 0.16);
+  filter: drop-shadow(0 0 14px rgba(240, 196, 138, 0.85));
+}
+
+.arch-diagram__node:focus-visible {
+  outline: none;
+}
+
+.arch-diagram__node-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  fill: var(--color-white);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.arch-diagram__concept-pill {
+  fill: rgba(255, 207, 46, 0.18);
+  stroke: var(--color-station-yellow);
+  stroke-width: 1;
+}
+
+.arch-diagram__concept-text {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  fill: var(--color-station-yellow);
+  text-anchor: middle;
+  letter-spacing: 0.08em;
+}
+
+.arch-diagram__tooltip {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  max-width: 18rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(240, 196, 138, 0.45);
+  background: rgba(7, 8, 11, 0.96);
+  color: var(--color-ticket-cream);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.arch-diagram__tooltip[data-visible='true'] {
+  opacity: 1;
+}
+
+.arch-diagram__detail {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(240, 196, 138, 0.35);
+  background: rgba(13, 16, 23, 0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  animation: arch-detail-in 0.28s var(--ease-out-expo);
+}
+
+.arch-diagram__detail[hidden] {
+  display: none;
+}
+
+.arch-diagram__detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.arch-diagram__detail-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-station-yellow);
+}
+
+.arch-diagram__detail-close {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: var(--color-white);
+  border-radius: 0.3rem;
+  padding: 0.15rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.arch-diagram__detail-body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--color-ticket-cream);
+}
+
+@keyframes arch-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-diagram__detail {
+    animation: none;
+  }
+}

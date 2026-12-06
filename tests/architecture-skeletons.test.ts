@@ -30,8 +30,8 @@ describe('M1-T07 architecture skeleton JSON files', () => {
       expect(parsed.meta.title.length).toBeGreaterThan(0);
       expect(parsed.meta.narration.length).toBeGreaterThan(0);
       expect(parsed.meta.concept).toBe(entry.concept);
-      expect(parsed.nodes).toEqual([]);
-      expect(parsed.edges).toEqual([]);
+      expect(parsed.nodes.length).toBeGreaterThanOrEqual(4);
+      expect(parsed.edges.length).toBeGreaterThanOrEqual(3);
     }
   });
 

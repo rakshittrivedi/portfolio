@@ -1,6 +1,44 @@
 {
-  "nodes": [],
-  "edges": [],
+  "nodes": [
+    {
+      "id": "imagery-records",
+      "label": "Imagery / Records",
+      "x": 0.1,
+      "y": 0.5,
+      "kind": "source",
+      "concept": true,
+      "detail": "Concept input pairing overhead orthophoto imagery with historical paper/digitized land records (C-07/C-08 pending)."
+    },
+    {
+      "id": "parcel-mapping",
+      "label": "AI Parcel Mapping",
+      "x": 0.36,
+      "y": 0.5,
+      "kind": "process",
+      "detail": "Edge and boundary segmentation model delineating visual parcel contours against cadastral sheets."
+    },
+    {
+      "id": "parcel-polygons",
+      "label": "Parcel Polygons",
+      "x": 0.65,
+      "y": 0.5,
+      "kind": "output",
+      "detail": "Structured polygon geometry prepared for topological comparison against official records."
+    },
+    {
+      "id": "anomaly-detector",
+      "label": "Anomaly Detector",
+      "x": 0.91,
+      "y": 0.5,
+      "kind": "process",
+      "detail": "Flags three discrepancy classes: Boundary Mismatch, Size/Shape Mismatch, and New Construction / Land-Use Change."
+    }
+  ],
+  "edges": [
+    { "from": "imagery-records", "to": "parcel-mapping", "animated": true },
+    { "from": "parcel-mapping", "to": "parcel-polygons", "animated": true },
+    { "from": "parcel-polygons", "to": "anomaly-detector", "animated": true }
+  ],
   "meta": {
     "title": "Geo AI",
     "narration": "The land remembers what the paperwork forgot.",

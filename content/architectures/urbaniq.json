@@ -1,6 +1,44 @@
 {
-  "nodes": [],
-  "edges": [],
+  "nodes": [
+    {
+      "id": "candidate-zones",
+      "label": "Candidate City Zones",
+      "x": 0.1,
+      "y": 0.5,
+      "kind": "source",
+      "detail": "Uniform spatial hex grid partitioning urban neighborhoods for clinic placement evaluation."
+    },
+    {
+      "id": "coverage-filter",
+      "label": "3km Coverage Filter",
+      "x": 0.36,
+      "y": 0.5,
+      "kind": "process",
+      "detail": "Spatial buffer masking zones already served within 3 km of an existing public hospital."
+    },
+    {
+      "id": "weighted-scorer",
+      "label": "Weighted Scorer",
+      "x": 0.65,
+      "y": 0.5,
+      "kind": "process",
+      "concept": true,
+      "detail": "Concept multi-factor ranking engine combining illustrative accessibility & demand sliders (C-05/C-06 pending)."
+    },
+    {
+      "id": "recommended-site",
+      "label": "Recommended Site",
+      "x": 0.91,
+      "y": 0.5,
+      "kind": "output",
+      "detail": "Ranked candidate hexagons highlighting underserved urban pockets first."
+    }
+  ],
+  "edges": [
+    { "from": "candidate-zones", "to": "coverage-filter", "animated": true },
+    { "from": "coverage-filter", "to": "weighted-scorer", "animated": true },
+    { "from": "weighted-scorer", "to": "recommended-site", "animated": true }
+  ],
   "meta": {
     "title": "UrbanIQ",
     "narration": "A city decides where to build its mercy.",

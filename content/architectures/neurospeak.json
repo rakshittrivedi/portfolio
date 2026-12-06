@@ -1,9 +1,94 @@
 {
-  "nodes": [],
-  "edges": [],
+  "nodes": [
+    {
+      "id": "eog-electrodes",
+      "label": "EOG Electrodes",
+      "x": 0.08,
+      "y": 0.25,
+      "kind": "source",
+      "detail": "Surface Ag/AgCl sensors seated near the temple and orbital ridge capture microvolt corneo-retinal potential shifts on every intentional blink."
+    },
+    {
+      "id": "conditioning",
+      "label": "Signal Conditioning",
+      "x": 0.34,
+      "y": 0.25,
+      "kind": "process",
+      "detail": "Instrumentation amplification + bandpass filtering (0.5–15 Hz) suppresses 50 Hz mains hum and motion drift before sampling."
+    },
+    {
+      "id": "touch-sensor",
+      "label": "Touch Sensor",
+      "x": 0.34,
+      "y": 0.78,
+      "kind": "source",
+      "detail": "Alternate capacitive switch input so patients with residual finger movement can navigate prompts directly without ocular fatigue."
+    },
+    {
+      "id": "esp32",
+      "label": "ESP32 Blink Detection",
+      "x": 0.62,
+      "y": 0.48,
+      "kind": "process",
+      "detail": "On-device microcontroller threshold & cadence state machine distinguishes natural blinks from deliberate single/double-blink commands."
+    },
+    {
+      "id": "voice-alert",
+      "label": "Voice / Alert Output",
+      "x": 0.9,
+      "y": 0.25,
+      "kind": "output",
+      "detail": "Local synthesized speech prompt and urgent bedside piezo chime spoken in under 300 ms so communication works offline."
+    },
+    {
+      "id": "caregiver-dashboard",
+      "label": "Caregiver Dashboard",
+      "x": 0.9,
+      "y": 0.78,
+      "kind": "store",
+      "detail": "Lightweight telemetry log tracking battery status, request history, and alert acknowledgements over local Wi-Fi."
+    }
+  ],
+  "edges": [
+    {
+      "from": "eog-electrodes",
+      "to": "conditioning",
+      "animated": true,
+      "label": "µV EOG"
+    },
+    {
+      "from": "conditioning",
+      "to": "esp32",
+      "animated": true,
+      "label": "ADC 250 Hz"
+    },
+    {
+      "from": "touch-sensor",
+      "to": "esp32",
+      "animated": true,
+      "label": "alt switch"
+    },
+    {
+      "from": "esp32",
+      "to": "voice-alert",
+      "animated": true,
+      "label": "speak"
+    },
+    {
+      "from": "esp32",
+      "to": "caregiver-dashboard",
+      "animated": true,
+      "label": "event log"
+    }
+  ],
   "meta": {
     "title": "NeuroSpeak",
     "narration": "A blink is a very small sentence.",
-    "concept": false
+    "concept": false,
+    "facts": {
+      "cost": "< ₹5,500 vs ₹1 lakh+ market",
+      "prototypes": 2,
+      "award": "3rd place hackathon"
+    }
   }
 }

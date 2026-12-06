@@ -1,6 +1,63 @@
 {
-  "nodes": [],
-  "edges": [],
+  "nodes": [
+    {
+      "id": "equity-prices",
+      "label": "Indian Equity Prices",
+      "x": 0.08,
+      "y": 0.5,
+      "kind": "source",
+      "detail": "Historical OHLCV daily bar series across selected NSE tickers pulled for backtesting research."
+    },
+    {
+      "id": "data-cleaning",
+      "label": "Data Cleaning",
+      "x": 0.27,
+      "y": 0.5,
+      "kind": "process",
+      "detail": "Adjusts splits/corporate actions and forward-fills missing session prints chronologically."
+    },
+    {
+      "id": "feature-engineering",
+      "label": "Feature Engineering",
+      "x": 0.46,
+      "y": 0.5,
+      "kind": "process",
+      "concept": true,
+      "detail": "Concept placeholder: lag returns, rolling volatility windows, and momentum indicators (C-01/C-02 pending confirmation)."
+    },
+    {
+      "id": "numpy-model",
+      "label": "Written from scratch in NumPy — no scikit-learn",
+      "x": 0.65,
+      "y": 0.5,
+      "kind": "process",
+      "detail": "Custom gradient descent & matrix algebra built directly in pure NumPy without scikit-learn abstractions."
+    },
+    {
+      "id": "backtesting-engine",
+      "label": "Backtesting Engine",
+      "x": 0.82,
+      "y": 0.26,
+      "kind": "process",
+      "detail": "Strict walk-forward slice replay enforcing zero lookahead bias across holding periods."
+    },
+    {
+      "id": "charts-memes",
+      "label": "Charts + Memes",
+      "x": 0.92,
+      "y": 0.74,
+      "kind": "output",
+      "concept": true,
+      "detail": "Diagnostic equity plots paired with plainspoken market notes for human interpretability."
+    }
+  ],
+  "edges": [
+    { "from": "equity-prices", "to": "data-cleaning", "animated": true },
+    { "from": "data-cleaning", "to": "feature-engineering", "animated": true },
+    { "from": "feature-engineering", "to": "numpy-model", "animated": true },
+    { "from": "numpy-model", "to": "backtesting-engine", "animated": true },
+    { "from": "backtesting-engine", "to": "charts-memes", "animated": true }
+  ],
   "meta": {
     "title": "Stock Return Predictor",
     "narration": "A crowd with a pulse and no manners.",
