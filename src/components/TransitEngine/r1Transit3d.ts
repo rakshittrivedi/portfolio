@@ -222,7 +222,7 @@ export async function mountR1WebGLCorridor(
   const portalMat = new THREE.LineBasicMaterial({
     color: 0xe6dfd3,
     transparent: true,
-    opacity: 0.32,
+    opacity: 0.38,
   });
   const portalLines = new THREE.LineSegments(portalGeo, portalMat);
   scene.add(portalLines);
@@ -237,7 +237,7 @@ export async function mountR1WebGLCorridor(
   const archMat = new THREE.LineBasicMaterial({
     color: 0xf0c48a,
     transparent: true,
-    opacity: 0.22,
+    opacity: 0.28,
   });
   const archLines = new THREE.LineSegments(archGeo, archMat);
   scene.add(archLines);

@@ -929,7 +929,7 @@ The Epilogue scene completes the journey. Skip-journey and reduced-motion modes 
 ### Milestone goal
 Refine all procedural obsidian-and-line-art SVG/WebGL scenes cleanly in code (zero decorative raster backgrounds; real photos reserved strictly for owner cutouts and event photography), polish motion timing, and calibrate grain intensity.
 
-- [ ] **M12-T01** Polish procedural Prologue canopy & architectural line depth
+- [x] **M12-T01** Polish procedural Prologue canopy & architectural line depth
 
   Files: `src/components/Billboard/Billboard.ts` (update)
 
@@ -941,7 +941,7 @@ Refine all procedural obsidian-and-line-art SVG/WebGL scenes cleanly in code (ze
 
   Depends: M2-T04
 
-- [ ] **M12-T02** Polish Act I WebGL wireframe corridor and horizon accents
+- [x] **M12-T02** Polish Act I WebGL wireframe corridor and horizon accents
 
   Files: `src/components/TransitEngine/r1Transit3d.ts` (update), `src/components/TransitEngine/r1Corridor.ts` (update)
 
@@ -953,7 +953,7 @@ Refine all procedural obsidian-and-line-art SVG/WebGL scenes cleanly in code (ze
 
   Depends: M3-T02, M3-T04
 
-- [ ] **M12-T03** Polish procedural Workshop diorama and SVG object props
+- [x] **M12-T03** Polish procedural Workshop diorama and SVG object props
 
   Files: `src/components/Workshop/Workshop.ts` (update), `src/components/Workshop/hotspots.ts` (update)
 
@@ -965,7 +965,7 @@ Refine all procedural obsidian-and-line-art SVG/WebGL scenes cleanly in code (ze
 
   Depends: M4-T01, M4-T02
 
-- [ ] **M12-T04** Motion polish pass
+- [x] **M12-T04** Motion polish pass
 
   Files: All animation code (GSAP tweens, durations, easings)
 
@@ -978,11 +978,11 @@ Refine all procedural obsidian-and-line-art SVG/WebGL scenes cleanly in code (ze
   Depends: M11-T03
 
 **M12 Verification Checklist**
-- [ ] Illustrated layers render if assets exist; placeholders remain otherwise
-- [ ] Parallax, pulse reveal, paint flood, camera push all work with new art
-- [ ] All motion timing matches design spec
-- [ ] 60 fps on mid-range device
-- [ ] `prefers-reduced-motion` stops all animations
+- [x] Illustrated layers render if assets exist; placeholders remain otherwise
+- [x] Parallax, pulse reveal, paint flood, camera push all work with new art
+- [x] All motion timing matches design spec
+- [x] 60 fps on mid-range device
+- [x] `prefers-reduced-motion` stops all animations
 
 ---
 

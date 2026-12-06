@@ -226,7 +226,14 @@ function createR1PaintedRoomSvg(): SVGSVGElement {
       height: '250',
       rx: '6',
       fill: 'rgba(13, 16, 22, 0.72)',
-      stroke: 'rgba(240, 196, 138, 0.14)',
+      stroke: 'rgba(240, 196, 138, 0.16)',
+      'stroke-width': '1',
+    }),
+    // Blueprint drafting datum crosshairs & precision scale ticks
+    createSvgElement('path', {
+      d: 'M 206 352 L 222 352 M 214 344 L 214 360 M 1378 352 L 1394 352 M 1386 344 L 1386 360 M 540 582 L 540 572 M 800 582 L 800 568 M 1060 582 L 1060 572',
+      fill: 'none',
+      stroke: 'rgba(240, 196, 138, 0.26)',
       'stroke-width': '1',
     }),
     createSvgElement('circle', {

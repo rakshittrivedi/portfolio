@@ -169,7 +169,7 @@ function createR1StationBackdropSvg(): SVGSVGElement {
   // Perspective railway canopy girders & horizon platform lines
   const canopyGroup = createSvgEl('g', {
     fill: 'none',
-    stroke: 'rgba(236, 228, 212, 0.08)',
+    stroke: 'rgba(236, 228, 212, 0.11)',
     'stroke-width': '1',
   });
   const girders = [
@@ -181,20 +181,31 @@ function createR1StationBackdropSvg(): SVGSVGElement {
     'M 120 720 L 1360 720',
     'M 210 190 Q 720 120 1260 190',
     'M 280 265 Q 720 210 1180 265',
+    'M 120 148 L 360 226 M 360 226 L 600 302 M 840 165 L 1160 260',
   ];
   for (const d of girders) {
     canopyGroup.appendChild(createSvgEl('path', { d }));
+  }
+
+  // Far platform steel rails converging toward the sodium vanishing point
+  const railsGroup = createSvgEl('g', {
+    fill: 'none',
+    stroke: 'rgba(240, 196, 138, 0.14)',
+    'stroke-width': '1.1',
+  });
+  for (const d of ['M 540 900 L 980 432', 'M 690 900 L 998 432', 'M 580 780 L 760 780']) {
+    railsGroup.appendChild(createSvgEl('path', { d }));
   }
 
   // Subtle Mewar arch silhouette & station clock tower outline on horizon
   const silhouette = createSvgEl('path', {
     d: 'M 0 580 L 140 580 L 160 548 C 185 520 215 520 240 548 L 260 580 L 1160 580 L 1190 540 L 1220 510 L 1250 540 L 1280 580 L 1440 580 L 1440 900 L 0 900 Z',
     fill: 'rgba(10, 12, 18, 0.72)',
-    stroke: 'rgba(240, 196, 138, 0.1)',
+    stroke: 'rgba(240, 196, 138, 0.12)',
     'stroke-width': '1',
   });
 
-  svg.append(canopyGroup, silhouette);
+  svg.append(canopyGroup, railsGroup, silhouette);
   return svg;
 }
 

@@ -158,9 +158,9 @@ export function mountR1Corridor(container: HTMLElement): R1CorridorHandle {
 
     // Moonlit Viaduct arches during mid ride (0.28..0.64)
     if (progress > 0.22 && progress < 0.68) {
-      const archOpacity = Math.sin(((progress - 0.22) / 0.46) * Math.PI) * 0.42;
+      const archOpacity = Math.sin(((progress - 0.22) / 0.46) * Math.PI) * 0.48;
       ctx.strokeStyle = `rgba(${accentCss}, ${archOpacity.toFixed(3)})`;
-      ctx.lineWidth = 1.25;
+      ctx.lineWidth = 1.4;
       const count = 9;
       for (let i = 0; i < count; i++) {
         const ax = (i / count) * w + ((progress * -220) % (w / count));
