@@ -1,3 +1,14 @@
 name = "signal-express-navigator"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
+
+[vars]
+AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+
+[ai]
+binding = "AI"
+
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "rate-limit-kv-placeholder"
+preview_id = "rate-limit-kv-preview-placeholder"

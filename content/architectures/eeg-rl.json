@@ -227,7 +227,7 @@
     "title": "EEG-RL",
     "narration": "A brain, listening to itself.",
     "concept": false,
-    "disclaimer": "Methodology & engineering pipeline showcase. Subject-disjoint validation only; no fabricated benchmark accuracy scores are reported.",
+    "disclaimer": "Benchmarked on synthetic data only — not clinically validated. Built for a freelance client whose identity is not disclosed. Subject-disjoint validation only; zero fabricated accuracy scores.",
     "facts": {
       "tests": 96,
       "coverage": "88%"
