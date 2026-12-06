@@ -136,3 +136,43 @@
     opacity: 1;
   }
 }
+
+/* R1 Direction: Brushed brass / cream enamel shelf plates */
+:root[data-rev='r1'] .workshop-plaque {
+  position: relative;
+  padding: 0.45rem 1.15rem;
+  border-radius: 0.2rem;
+  background: linear-gradient(180deg, #ede2cc 0%, #d4be96 100%);
+  color: #181410;
+  border: 1px solid rgba(240, 196, 138, 0.72);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(70, 48, 22, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+:root[data-rev='r1'] .workshop-plaque::before,
+:root[data-rev='r1'] .workshop-plaque::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 35% 35%, #8f6f3e 0%, #403018 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+:root[data-rev='r1'] .workshop-plaque::before {
+  left: 0.38rem;
+}
+
+:root[data-rev='r1'] .workshop-plaque::after {
+  right: 0.38rem;
+}

@@ -144,3 +144,41 @@
   cursor: default;
   pointer-events: none;
 }
+
+/* R1 Direction Overrides (scoped to [data-rev="r1"]) */
+:root[data-rev='r1'] .loader-overlay {
+  background-color: var(--r1-bg-obsidian, #07080b);
+  background-image: radial-gradient(
+    ellipse 55% 45% at 50% 42%,
+    rgba(240, 196, 138, 0.08) 0%,
+    rgba(7, 8, 11, 0) 70%
+  );
+}
+
+:root[data-rev='r1'] .boarding-ticket {
+  border-color: rgba(240, 196, 138, 0.3);
+  border-radius: var(--radius-md, 0.5rem);
+}
+
+:root[data-rev='r1'] .boarding-ticket__band {
+  background-color: var(--r1-accent-gold, #f0c48a);
+}
+
+:root[data-rev='r1'] .boarding-ticket__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 3.4vw, 1.95rem);
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+
+:root[data-rev='r1'] .boarding-ticket__board-btn {
+  border-radius: var(--radius-xs, 0.25rem);
+  background-color: var(--r1-bg-obsidian, #07080b);
+  color: var(--r1-accent-gold, #f0c48a);
+}
+
+:root[data-rev='r1'] .boarding-ticket__board-btn:hover:not(:disabled) {
+  background-color: var(--r1-accent-gold, #f0c48a);
+  color: var(--r1-bg-obsidian, #07080b);
+}

@@ -1229,7 +1229,7 @@ Align visuals with the `eightythree-design.de` first-person railway direction, e
 
   Depends: R1-T05
 
-- [ ] **R1-T07** Revisit components behind `VITE_REV=r1` (HUD, Loader, Chrome)
+- [x] **R1-T07** Revisit components behind `VITE_REV=r1` (HUD, Loader, Chrome)
 
   Files: `src/components/Loader/*`, `src/components/HUD/*`, `src/components/Workshop/plaques.ts`
 

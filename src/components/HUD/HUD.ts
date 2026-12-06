@@ -1,3 +1,5 @@
+import chromeJson from '../../../content/chrome.json';
+import { isR1Enabled } from '../../lib/revision';
 import './hud.css';
 
 export const HUD_PLACEHOLDER = '── ';
@@ -6,11 +8,20 @@ export const NAVIGATOR_OPEN_EVENT = 'navigatorOpen';
 
 const KM_PER_VIEWPORT = 12.5;
 const MAX_DISPLAY_KMH = 160;
+const R1_TOTAL_ROUTE_KM = 40.0;
 
 export interface StationArrivalDetail {
   stationIndex: number;
   name: string;
   nextName: string | null;
+}
+
+export interface R1TelemetryState {
+  activeIndex: number;
+  currentName: string;
+  nextName: string | null;
+  km: number;
+  progress: number;
 }
 
 /**
@@ -32,6 +43,39 @@ export function computeSpeedKmh(deltaScrollPx: number, dtMs: number): number {
   const pxPerSecond = Math.abs(deltaScrollPx) / (dtMs / 1000);
   const scaled = (pxPerSecond / 1200) * 110;
   return Math.round(Math.min(MAX_DISPLAY_KMH, scaled));
+}
+
+/**
+ * Computes R1 real scroll-driven station telemetry without dashes or placeholder wording.
+ */
+export function resolveR1Telemetry(
+  scrollY: number,
+  docHeight: number,
+  viewportHeight: number,
+  stations: ReadonlyArray<{ name: string; scrollProgress: number }> = chromeJson.stations,
+): R1TelemetryState {
+  const maxScroll = Math.max(1, docHeight - Math.max(320, viewportHeight));
+  const progress = Math.max(0, Math.min(1, scrollY / maxScroll));
+  const km = Number((progress * R1_TOTAL_ROUTE_KM).toFixed(1));
+
+  let activeIndex = 0;
+  for (let i = 0; i < stations.length; i++) {
+    const st = stations[i];
+    if (st && progress >= st.scrollProgress) {
+      activeIndex = i;
+    }
+  }
+
+  const currentStation = stations[activeIndex];
+  const nextStation = stations[activeIndex + 1];
+
+  return {
+    activeIndex,
+    currentName: currentStation?.name ?? 'Udaipur Platform',
+    nextName: nextStation?.name ?? null,
+    km,
+    progress,
+  };
 }
 
 /**
@@ -95,10 +139,239 @@ function createCompassSvg(): SVGSVGElement {
   return svg;
 }
 
+function mountR1Hud(container: HTMLElement): HudHandle {
+  const chrome = document.createElement('header');
+  chrome.className = 'r1-chrome';
+  chrome.setAttribute('aria-label', 'Route telemetry bar');
+
+  const brand = document.createElement('div');
+  brand.className = 'r1-chrome__brand';
+  const mark = document.createElement('span');
+  mark.className = 'r1-chrome__mark';
+  mark.textContent = 'RT';
+  const brandLabel = document.createElement('span');
+  brandLabel.className = 'r1-chrome__brand-label';
+  brandLabel.textContent = chromeJson.hud.trainLabel;
+  brand.append(mark, brandLabel);
+
+  const bar = document.createElement('div');
+  bar.className = 'r1-chrome__bar';
+
+  const statusWrap = document.createElement('div');
+  statusWrap.className = 'r1-chrome__status';
+  const dot = document.createElement('span');
+  dot.className = 'r1-chrome__dot';
+  dot.setAttribute('aria-hidden', 'true');
+
+  const stationEl = document.createElement('span');
+  stationEl.className = 'r1-chrome__station';
+
+  const sepNext = document.createElement('span');
+  sepNext.className = 'r1-chrome__sep r1-chrome__sep--next';
+  sepNext.textContent = '→';
+
+  const nextEl = document.createElement('span');
+  nextEl.className = 'r1-chrome__next';
+  statusWrap.append(dot, stationEl, sepNext, nextEl);
+
+  const counters = document.createElement('div');
+  counters.className = 'r1-chrome__counters';
+  const kmEl = document.createElement('span');
+  const kmhEl = document.createElement('span');
+  counters.append(kmEl, kmhEl);
+
+  const actions = document.createElement('div');
+  actions.className = 'r1-chrome__actions';
+
+  const navBtn = document.createElement('button');
+  navBtn.type = 'button';
+  navBtn.className = 'r1-chrome__btn r1-chrome__btn--nav';
+  navBtn.setAttribute('aria-label', chromeJson.hud.navigatorAria);
+  navBtn.setAttribute('title', chromeJson.hud.navigatorAria);
+  navBtn.appendChild(createCompassSvg());
+
+  const skipBtn = document.createElement('button');
+  skipBtn.type = 'button';
+  skipBtn.className = 'r1-chrome__btn';
+  skipBtn.textContent = `${chromeJson.hud.skipLabel} ↓`;
+
+  actions.append(navBtn, skipBtn);
+  bar.append(statusWrap, counters, actions);
+  chrome.append(brand, bar);
+
+  // Bottom horizontal station progress rail
+  const rail = document.createElement('nav');
+  rail.className = 'r1-rail';
+  rail.setAttribute('aria-label', 'Route stations');
+
+  const track = document.createElement('div');
+  track.className = 'r1-rail__track';
+
+  const line = document.createElement('div');
+  line.className = 'r1-rail__line';
+  const fill = document.createElement('div');
+  fill.className = 'r1-rail__fill';
+  line.appendChild(fill);
+  track.appendChild(line);
+
+  const stopEls = chromeJson.stations.map((st, idx) => {
+    const item = document.createElement('div');
+    item.className = 'r1-rail__stop';
+    item.dataset.stationIndex = String(idx);
+
+    const node = document.createElement('span');
+    node.className = 'r1-rail__node';
+    node.setAttribute('aria-hidden', 'true');
+
+    const label = document.createElement('span');
+    label.className = 'r1-rail__label';
+    label.textContent = `${st.code} ${st.name}`;
+
+    item.append(node, label);
+    track.appendChild(item);
+    return item;
+  });
+
+  rail.appendChild(track);
+  container.append(chrome, rail);
+
+  let manualOverride: { name: string; nextName: string | null } | null = null;
+  let lastScrollY = typeof window !== 'undefined' ? window.scrollY : 0;
+  let lastTimestamp = typeof performance !== 'undefined' ? performance.now() : 0;
+  let smoothedKmh = 0;
+  let rafId: number | null = null;
+
+  const renderState = (km: number, kmh: number): void => {
+    const docHeight =
+      typeof document !== 'undefined' ? document.documentElement.scrollHeight : 1000;
+    const viewportH = typeof window !== 'undefined' ? window.innerHeight || 720 : 720;
+    const scrollY = typeof window !== 'undefined' ? window.scrollY : 0;
+    const resolved = resolveR1Telemetry(scrollY, docHeight, viewportH);
+
+    const activeName = manualOverride?.name ?? resolved.currentName;
+    const nextName = manualOverride !== null ? manualOverride.nextName : resolved.nextName;
+
+    if (stationEl.textContent !== activeName) {
+      stationEl.textContent = activeName;
+    }
+
+    const nextDisplay = nextName ?? '';
+    nextEl.textContent = nextDisplay;
+    sepNext.style.display = nextDisplay ? '' : 'none';
+    nextEl.style.display = nextDisplay ? '' : 'none';
+
+    const kmText = `${formatKmValue(km)} ${chromeJson.hud.stationNames.kmUnit}`;
+    if (kmEl.textContent !== kmText) {
+      kmEl.textContent = kmText;
+    }
+    const kmhText = `${formatKmhValue(kmh)} ${chromeJson.hud.stationNames.speedUnit}`;
+    if (kmhEl.textContent !== kmhText) {
+      kmhEl.textContent = kmhText;
+    }
+
+    fill.style.width = `${(resolved.progress * 100).toFixed(1)}%`;
+    for (let i = 0; i < stopEls.length; i++) {
+      const stop = stopEls[i];
+      if (!stop) continue;
+      stop.dataset.active = String(i === resolved.activeIndex);
+      stop.dataset.passed = String(i < resolved.activeIndex);
+    }
+  };
+
+  const setStation = (name: string, nextName: string | null): void => {
+    manualOverride = { name, nextName };
+    renderState(
+      resolveR1Telemetry(
+        window.scrollY,
+        document.documentElement.scrollHeight,
+        window.innerHeight || 720,
+      ).km,
+      smoothedKmh,
+    );
+  };
+
+  const handleStationArrival = (event: Event): void => {
+    const detail = (event as CustomEvent<StationArrivalDetail>).detail;
+    if (detail) {
+      setStation(detail.name, detail.nextName);
+    }
+  };
+
+  const handleNavClick = (): void => {
+    window.dispatchEvent(new CustomEvent(NAVIGATOR_OPEN_EVENT));
+  };
+
+  const handleSkipClick = (): void => {
+    const workshopEl = document.querySelector<HTMLElement>('#act-2');
+    workshopEl?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const tick = (now: number): void => {
+    rafId = null;
+    const scrollY = window.scrollY;
+    const viewportH = window.innerHeight || 720;
+    const docHeight = document.documentElement.scrollHeight;
+    const dtMs = Math.max(1, now - lastTimestamp);
+    const deltaY = scrollY - lastScrollY;
+
+    if (Math.abs(deltaY) > 2) {
+      manualOverride = null;
+    }
+
+    const resolved = resolveR1Telemetry(scrollY, docHeight, viewportH);
+    const instantKmh = computeSpeedKmh(deltaY, dtMs);
+    smoothedKmh = deltaY === 0 ? smoothedKmh * 0.72 : smoothedKmh * 0.55 + instantKmh * 0.45;
+    const settled = deltaY === 0 && smoothedKmh < 0.8;
+
+    renderState(resolved.km, settled ? 0 : smoothedKmh);
+
+    lastScrollY = scrollY;
+    lastTimestamp = now;
+    if (!settled) {
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  const scheduleTick = (): void => {
+    if (rafId === null) {
+      lastTimestamp = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  window.addEventListener(STATION_ARRIVAL_EVENT, handleStationArrival);
+  window.addEventListener('scroll', scheduleTick, { passive: true });
+  navBtn.addEventListener('click', handleNavClick);
+  skipBtn.addEventListener('click', handleSkipClick);
+  renderState(0, 0);
+
+  return {
+    element: chrome,
+    navigatorButton: navBtn,
+    setStation,
+    destroy() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      window.removeEventListener(STATION_ARRIVAL_EVENT, handleStationArrival);
+      window.removeEventListener('scroll', scheduleTick);
+      navBtn.removeEventListener('click', handleNavClick);
+      skipBtn.removeEventListener('click', handleSkipClick);
+      chrome.remove();
+      rail.remove();
+    },
+  };
+}
+
 /**
- * Mounts the fixed top-right Signal Express LED HUD overlay.
+ * Mounts the Signal Express HUD (M4 card by default; slim R1 telemetry rail when VITE_REV=r1).
  */
 export function mountHUD(container: HTMLElement): HudHandle {
+  if (isR1Enabled()) {
+    return mountR1Hud(container);
+  }
+
   const aside = document.createElement('aside');
   aside.className = 'signal-hud';
   aside.setAttribute('aria-label', 'Route telemetry indicator');

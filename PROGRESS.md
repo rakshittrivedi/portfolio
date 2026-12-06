@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** R1 Revision (In Progress — Step 5a/b Components behind `VITE_REV=r1`)
+- **Current Milestone:** R1 Revision (In Progress — Step 5c Scenes behind `VITE_REV=r1`)
 - **Active Branch:** `revision/r1-direction` (branched from tag `m4-baseline` at `6dbcdeb`)
-- **Last Completed Task ID:** `R1-T06` (Approved story-v2, voice-guide.md, chrome.json, KB, and banned-word scan test)
-- **Next Task ID:** `R1-T07` (Component Revision under `VITE_REV=r1`: Loader, HUD rail, plates)
+- **Last Completed Task ID:** `R1-T07` (Loader ticket copy, integrated HUD telemetry rail, and brass/enamel plaques under `VITE_REV=r1`)
+- **Next Task ID:** `R1-T08` (Scene overhaul under `VITE_REV=r1`: Billboard 2.5D hoarding, Transit first-person perspective, Workshop painted room & hotspots)
 
 ## Source of Truth Verified
 - `/requirements.md`

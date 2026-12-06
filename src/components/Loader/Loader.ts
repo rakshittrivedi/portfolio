@@ -1,6 +1,8 @@
+import chromeJson from '../../../content/chrome.json';
 import rawAutographSvg from '../../../assets/autograph.svg?raw';
 import { gsap } from '../../lib/gsap';
 import { safeDuration } from '../../lib/reduced-motion';
+import { isR1Enabled } from '../../lib/revision';
 import { DURATIONS_MS } from '../../lib/tokens';
 import './loader.css';
 
@@ -85,14 +87,15 @@ export function mountLoader(container: HTMLElement, options: LoaderOptions = {})
   const band = document.createElement('header');
   band.className = 'boarding-ticket__band';
 
+  const r1 = isR1Enabled();
   const title = document.createElement('h1');
   title.id = 'loader-ticket-title';
   title.className = 'boarding-ticket__title';
-  title.textContent = 'SIGNAL EXPRESS';
+  title.textContent = r1 ? chromeJson.loader.trainName : 'SIGNAL EXPRESS';
 
   const stamp = document.createElement('span');
   stamp.className = 'boarding-ticket__stamp';
-  stamp.textContent = 'Boarding Pass';
+  stamp.textContent = r1 ? chromeJson.loader.stamp : 'Boarding Pass';
 
   band.append(title, stamp);
 
@@ -101,14 +104,14 @@ export function mountLoader(container: HTMLElement, options: LoaderOptions = {})
 
   const route = document.createElement('p');
   route.className = 'boarding-ticket__route';
-  route.textContent = 'Train 00101 · Udaipur → Everywhere';
+  route.textContent = r1 ? chromeJson.loader.routeLine : 'Train 00101 · Udaipur → Everywhere';
 
   const meta = document.createElement('div');
   meta.className = 'boarding-ticket__meta';
   const passenger = document.createElement('span');
-  passenger.textContent = 'RAKSHIT TRIVEDI';
+  passenger.textContent = r1 ? chromeJson.loader.passengerLabel : 'RAKSHIT TRIVEDI';
   const coach = document.createElement('span');
-  coach.textContent = 'SIGNAL CLASS · 01';
+  coach.textContent = r1 ? chromeJson.loader.classLabel : 'SIGNAL CLASS · 01';
   meta.append(passenger, coach);
 
   const autographWrap = document.createElement('div');
@@ -124,7 +127,7 @@ export function mountLoader(container: HTMLElement, options: LoaderOptions = {})
   const boardBtn = document.createElement('button');
   boardBtn.type = 'button';
   boardBtn.className = 'boarding-ticket__board-btn';
-  boardBtn.textContent = 'Board the train';
+  boardBtn.textContent = r1 ? chromeJson.loader.boardButton : 'Board the train';
   boardBtn.disabled = true;
 
   actions.appendChild(boardBtn);

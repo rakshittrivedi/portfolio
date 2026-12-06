@@ -1,3 +1,6 @@
+import chromeJson from '../../../content/chrome.json';
+import { isR1Enabled } from '../../lib/revision';
+
 export interface ShelfPlaque {
   id: string;
   text: string;
@@ -20,10 +23,12 @@ export interface PlaquesHandle {
 }
 
 /**
- * Mounts the two non-interactive Ticket Cream shelf plaques on the Workshop shelf.
+ * Mounts the two non-interactive shelf plaques (cream cards in M4, brass/enamel plates in R1).
  */
 export function mountPlaques(container: HTMLElement): PlaquesHandle {
-  const elements = SHELF_PLAQUES.map((plaque) => {
+  const sourcePlaques = isR1Enabled() ? chromeJson.workshop.plaques : SHELF_PLAQUES;
+
+  const elements = sourcePlaques.map((plaque) => {
     const el = document.createElement('div');
     el.className = 'workshop-plaque';
     el.dataset.plaqueId = plaque.id;
