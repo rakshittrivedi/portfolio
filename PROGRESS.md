@@ -3,8 +3,8 @@
 ## Status
 - **Current Milestone:** M4 — Workshop (In Progress)
 - **Active Branch:** `m4-workshop`
-- **Last Completed Task ID:** `M4-T04` (Implement camera-push system)
-- **Next Task ID:** `M4-T05` (Build architecture panel container)
+- **Last Completed Task ID:** `M4-T05` (Build architecture panel container)
+- **Next Task ID:** `M4-T06` (Wire hotspot click to camera + panel)
 
 ## Source of Truth Verified
 - `/requirements.md`

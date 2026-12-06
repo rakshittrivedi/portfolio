@@ -452,7 +452,7 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
 
   Depends: M4-T01, M1-T03
 
-- [ ] **M4-T05** Build architecture panel container
+- [x] **M4-T05** Build architecture panel container
 
   Files: `src/components/Workshop/Panel.ts`, `src/components/Workshop/panel.css`
 
