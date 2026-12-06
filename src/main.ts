@@ -1,8 +1,11 @@
 import './styles/global.css';
 import './lib/gsap';
 import chromeJson from '../content/chrome.json';
+import { mountConcourse, type ConcourseHandle } from './components/Concourse/Concourse';
+import { mountControlRoom, type ControlRoomHandle } from './components/ControlRoom/ControlRoom';
 import { mountHUD, type HudHandle } from './components/HUD/HUD';
 import { mountLoader } from './components/Loader/Loader';
+import { mountMoments, type MomentsHandle } from './components/Moments/Moments';
 import { mountWorkshop, type WorkshopHandle } from './components/Workshop/Workshop';
 import { applyRevisionRootAttributes, isR1Enabled } from './lib/revision';
 import { isDevTypeRoute } from './lib/type-systems';
@@ -55,6 +58,9 @@ export function mountApp(root: HTMLElement | null): (() => void) | undefined {
   let prologue: PrologueHandle | null = null;
   let act1: Act1Handle | null = null;
   let workshop: WorkshopHandle | null = null;
+  let controlRoom: ControlRoomHandle | null = null;
+  let concourse: ConcourseHandle | null = null;
+  let moments: MomentsHandle | null = null;
   let hud: HudHandle | null = null;
   const onBoarded = (): void => {
     if (!prologue) {
@@ -65,6 +71,15 @@ export function mountApp(root: HTMLElement | null): (() => void) | undefined {
     }
     if (!workshop) {
       workshop = mountWorkshop(main);
+    }
+    if (!controlRoom) {
+      controlRoom = mountControlRoom(main);
+    }
+    if (!concourse) {
+      concourse = mountConcourse(main);
+    }
+    if (!moments) {
+      moments = mountMoments(main);
     }
     if (!hud) {
       hud = mountHUD(root);
@@ -78,6 +93,9 @@ export function mountApp(root: HTMLElement | null): (() => void) | undefined {
     loaderHost.removeEventListener('boarded', onBoarded);
     destroyLoader();
     hud?.destroy();
+    moments?.destroy();
+    concourse?.destroy();
+    controlRoom?.destroy();
     workshop?.destroy();
     act1?.destroy();
     prologue?.destroy();

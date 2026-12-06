@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M6 Complete / Moving into M7 (`Control Room Lever Frame`) under Unified R1 Direction
+- **Current Milestone:** M9 Complete / Moving into M10 (`Navigator Worker + UI + Turnstile`) & M11 (`Epilogue + Skip-Journey + Sound + Footer`)
 - **Active Branch:** `revision/r1-direction` (canonical R1 active by default; `VITE_REV=m4` retains M4 baseline)
-- **Last Completed Task ID:** `M6-T04` (Completed R1 visual upgrade + lazy Three.js 3D Night Corridor, M5 `ArchDiagram`/`NeuroSpeak`/`EEG-RL`, and M6 `Stock`/`LendIQ`/`UrbanIQ`/`Geo AI` interactive panels)
-- **Next Task ID:** `M7-T01` (Control Room background & 10 interactive levers in R1 studio design)
+- **Last Completed Task ID:** `M9-T02` (Implemented M7 Control Room 10 levers & sliding project union drawer, M8 Concourse 4 expandable stalls, and M9 Moments gallery + accessible `<dialog>` Lightbox)
+- **Next Task ID:** `M10-T01` (Navigator chat drawer, Turnstile integration, Cloudflare Worker chat + KV rate limiting + KB retrieval fallback)
 
 ## Source of Truth Verified
 - `/requirements.md`

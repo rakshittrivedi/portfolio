@@ -637,7 +637,7 @@ The four partial architectures are interactive with concept-labelled demos. All 
 ### Milestone goal
 Act III renders the signal cabin with ten labelled levers. Pulling a lever lights a track segment and opens a project list panel.
 
-- [ ] **M7-T01** Build Control Room background
+- [x] **M7-T01** Build Control Room background
 
   Files: `src/components/ControlRoom/ControlRoom.ts`, `src/components/ControlRoom/controlroom.css`
 
@@ -649,7 +649,7 @@ Act III renders the signal cabin with ten labelled levers. Pulling a lever light
 
   Depends: M3-T07, M1-T03
 
-- [ ] **M7-T02** Build lever component
+- [x] **M7-T02** Build lever component
 
   Files: `src/components/ControlRoom/Lever.ts`, `src/components/ControlRoom/lever.css`
 
@@ -661,7 +661,7 @@ Act III renders the signal cabin with ten labelled levers. Pulling a lever light
 
   Depends: M7-T01
 
-- [ ] **M7-T03** Add all ten levers and project list panel
+- [x] **M7-T03** Add all ten levers and project list panel
 
   Files: `src/components/ControlRoom/ControlRoom.ts` (extend), `src/components/ControlRoom/ProjectPanel.ts`
 
@@ -674,13 +674,13 @@ Act III renders the signal cabin with ten labelled levers. Pulling a lever light
   Depends: M7-T02
 
 **M7 Verification Checklist**
-- [ ] Ten levers visible with correct labels and colour bands
-- [ ] Lever pull animates to down state; glow appears
-- [ ] ML lever opens panel with NeuroSpeak, EEG-RL, Stock, LendIQ cards
-- [ ] Multiple levers show union of projects
-- [ ] Escape closes project panel
-- [ ] `aria-pressed` reflects lever state
-- [ ] Narration line visible on section entry
+- [x] Ten levers visible with correct labels and colour bands
+- [x] Lever pull animates to down state; glow appears
+- [x] ML lever opens panel with NeuroSpeak, EEG-RL, Stock, LendIQ cards
+- [x] Multiple levers show union of projects
+- [x] Escape closes project panel
+- [x] `aria-pressed` reflects lever state
+- [x] Narration line visible on section entry
 
 ---
 
@@ -689,7 +689,7 @@ Act III renders the signal cabin with ten labelled levers. Pulling a lever light
 ### Milestone goal
 Act IV shows four stalls. Three have confirmed content; the fourth is a placeholder pending owner input.
 
-- [ ] **M8-T01** Build Concourse background and narration
+- [x] **M8-T01** Build Concourse background and narration
 
   Files: `src/components/Concourse/Concourse.ts`, `src/components/Concourse/concourse.css`
 
@@ -701,7 +701,7 @@ Act IV shows four stalls. Three have confirmed content; the fourth is a placehol
 
   Depends: M3-T07
 
-- [ ] **M8-T02** Build four stalls
+- [x] **M8-T02** Build four stalls
 
   Files: `src/components/Concourse/Stall.ts`, `src/components/Concourse/stall.css`
 
@@ -714,11 +714,11 @@ Act IV shows four stalls. Three have confirmed content; the fourth is a placehol
   Depends: M8-T01
 
 **M8 Verification Checklist**
-- [ ] Four stalls visible
-- [ ] Loudspeaker, Reading Room, Notice Board stalls show correct confirmed content
-- [ ] Notice Board: GDG, Ambassador, Infyntrek roles all present
-- [ ] "And a good deal more" stall shows placeholder
-- [ ] Expand/collapse works with mouse and keyboard
+- [x] Four stalls visible
+- [x] Loudspeaker, Reading Room, Notice Board stalls show correct confirmed content
+- [x] Notice Board: GDG, Ambassador, Infyntrek roles all present
+- [x] "And a good deal more" stall shows placeholder
+- [x] Expand/collapse works with mouse and keyboard
 
 ---
 
@@ -727,7 +727,7 @@ Act IV shows four stalls. Three have confirmed content; the fourth is a placehol
 ### Milestone goal
 Act V renders event photos from `public/events.json` as a station-hoarding photo wall.
 
-- [ ] **M9-T01** Build Moments photo wall
+- [x] **M9-T01** Build Moments photo wall
 
   Files: `src/components/Moments/Moments.ts`, `src/components/Moments/moments.css`
 
@@ -739,7 +739,7 @@ Act V renders event photos from `public/events.json` as a station-hoarding photo
 
   Depends: M1-T08
 
-- [ ] **M9-T02** Add lightbox navigation
+- [x] **M9-T02** Add lightbox navigation
 
   Files: `src/components/Moments/Lightbox.ts`, `src/components/Moments/lightbox.css`
 
@@ -752,12 +752,12 @@ Act V renders event photos from `public/events.json` as a station-hoarding photo
   Depends: M9-T01
 
 **M9 Verification Checklist**
-- [ ] Techmanthan 2026 event card visible with correct caption
-- [ ] Clicking card opens lightbox with 4 photos
-- [ ] Left/Right arrows navigate in lightbox
-- [ ] Escape closes lightbox
-- [ ] Swipe gestures work on touch device
-- [ ] Alt text present on all images
+- [x] Techmanthan 2026 event card visible with correct caption
+- [x] Clicking card opens lightbox with 4 photos
+- [x] Left/Right arrows navigate in lightbox
+- [x] Escape closes lightbox
+- [x] Swipe gestures work on touch device
+- [x] Alt text present on all images
 
 ---
 
