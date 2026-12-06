@@ -477,13 +477,13 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
   Depends: M4-T05, M4-T02, M3-T06
 
 **M4 Verification Checklist**
-- [ ] Workshop room visible at correct scroll position
-- [ ] Six hotspots visible with labels; hover highlights; focus ring visible
-- [ ] Two shelf plaques visible and non-interactive
-- [ ] Clicking NeuroSpeak hotspot pushes camera and opens panel
-- [ ] Escape closes panel and returns camera
-- [ ] Panel is not focusable when closed
-- [ ] Tab focus trapped inside open panel
+- [x] Workshop room visible at correct scroll position
+- [x] Six hotspots visible with labels; hover highlights; focus ring visible
+- [x] Two shelf plaques visible and non-interactive
+- [x] Clicking NeuroSpeak hotspot pushes camera and opens panel
+- [x] Escape closes panel and returns camera
+- [x] Panel is not focusable when closed
+- [x] Tab focus trapped inside open panel
 
 ---
 
