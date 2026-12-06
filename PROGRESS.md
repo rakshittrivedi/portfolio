@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M3 — Transit Engine (Complete; ready to merge to `main`)
-- **Active Branch:** `m3-transit-engine`
-- **Last Completed Task ID:** `M3-T09` (Add glass-window reflection overlay)
-- **Next Task ID:** `M4-T01` (waiting for user "continue")
+- **Current Milestone:** M4 — Workshop (In Progress)
+- **Active Branch:** `m4-workshop`
+- **Last Completed Task ID:** `M4-T01` (Build Workshop room background)
+- **Next Task ID:** `M4-T02` (Add six hotspot objects)
 
 ## Source of Truth Verified
 - `/requirements.md`

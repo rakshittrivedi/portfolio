@@ -404,7 +404,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 ### Milestone goal
 Act II renders a single painted workshop room with six labelled hotspots. Clicking any hotspot pushes the camera in and opens a placeholder panel; Escape closes it.
 
-- [ ] **M4-T01** Build Workshop room background
+- [x] **M4-T01** Build Workshop room background
 
   Files: `src/components/Workshop/Workshop.ts`, `src/components/Workshop/workshop.css`
 
