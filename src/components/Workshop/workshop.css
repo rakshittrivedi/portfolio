@@ -197,7 +197,7 @@
 :root[data-rev='r1'] .workshop__motif {
   position: absolute;
   right: clamp(1.25rem, 3vw, 2.5rem);
-  bottom: clamp(3.75rem, 7vh, 4.75rem);
+  bottom: clamp(4.75rem, 8.5vh, 5.75rem);
   z-index: 3;
   font-family: var(--font-mono);
   font-size: 0.65rem;

@@ -325,7 +325,8 @@ function createPortraitNode(): HTMLElement {
     img.alt = 'Rakshit Trivedi';
     img.width = 400;
     img.height = 600;
-    img.decoding = 'async';
+    img.decoding = 'sync';
+    img.loading = 'eager';
     img.addEventListener(
       'error',
       () => {
@@ -466,25 +467,60 @@ export function mountBillboard(container: HTMLElement): BillboardHandle {
         leadEl.className = 'billboard__bio-lead';
         leadEl.textContent = lead;
 
-        const captionsWrap = document.createElement('div');
-        captionsWrap.className = 'billboard__captions';
+        const captionsDeck = document.createElement('div');
+        captionsDeck.className = 'billboard__captions';
 
         const captionTexts = [rest, ...otherParas].filter((t) => t.length > 0);
-        const offsets = [0, 1.35, 0.55, 1.85];
-        captionTexts.forEach((text, idx) => {
-          const card = document.createElement('p');
-          card.className = 'billboard__caption-card';
-          card.dataset.captionDepth = String((idx % 3) + 1);
-          card.style.setProperty('--caption-offset', `${offsets[idx % offsets.length] ?? 0}rem`);
-          card.textContent = text;
-          captionsWrap.appendChild(card);
+        const navRow = document.createElement('div');
+        navRow.className = 'billboard__caption-tabs';
+        navRow.setAttribute('role', 'tablist');
+        navRow.setAttribute('aria-label', 'Story notes');
+
+        const activeCard = document.createElement('p');
+        activeCard.className = 'billboard__caption-card';
+
+        const tabButtons: HTMLButtonElement[] = [];
+        const selectBeat = (index: number): void => {
+          const text = captionTexts[index] ?? '';
+          activeCard.textContent = text;
+          activeCard.dataset.captionDepth = String((index % 3) + 1);
+          tabButtons.forEach((btn, idx) => {
+            btn.setAttribute('aria-selected', String(idx === index));
+            btn.dataset.active = String(idx === index);
+          });
+        };
+
+        captionTexts.forEach((_, idx) => {
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = 'billboard__caption-tab';
+          tab.setAttribute('role', 'tab');
+          tab.textContent = `0${idx + 1}`;
+          tab.setAttribute('aria-label', `Story note ${idx + 1}`);
+          tab.addEventListener('click', () => {
+            selectBeat(idx);
+          });
+          tabButtons.push(tab);
+          navRow.appendChild(tab);
         });
+
+        selectBeat(0);
+        captionsDeck.append(navRow, activeCard);
+
+        // Keep full plain-text paragraphs in DOM for skip mode & assistive tech.
+        const fullTextRegion = document.createElement('div');
+        fullTextRegion.className = 'billboard__sr-only';
+        for (const pText of otherParas) {
+          const p = document.createElement('p');
+          p.textContent = pText;
+          fullTextRegion.appendChild(p);
+        }
 
         const promptEl = document.createElement('p');
         promptEl.className = 'billboard__scroll-hint';
         promptEl.textContent = chromeJson.hero.tagline;
 
-        bioLayer.replaceChildren(kicker, headline, leadEl, captionsWrap, promptEl);
+        bioLayer.replaceChildren(kicker, headline, leadEl, captionsDeck, promptEl, fullTextRegion);
         return;
       }
 

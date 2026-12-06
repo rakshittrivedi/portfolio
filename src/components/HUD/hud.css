@@ -385,6 +385,14 @@
     display: block;
     white-space: nowrap;
   }
+
+  .r1-rail__stop[data-station-index='0'] .r1-rail__label {
+    align-self: flex-start;
+  }
+
+  .r1-rail__stop[data-station-index='3'] .r1-rail__label {
+    align-self: flex-end;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
