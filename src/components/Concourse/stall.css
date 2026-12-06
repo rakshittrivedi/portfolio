@@ -1,0 +1,141 @@
+.concourse-stall {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(240, 196, 138, 0.24);
+  background: linear-gradient(155deg, rgba(16, 20, 29, 0.88) 0%, rgba(9, 11, 16, 0.94) 100%);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(240, 196, 138, 0.14);
+  overflow: hidden;
+  transition:
+    border-color var(--dur-fast) var(--ease-out-expo),
+    box-shadow var(--dur-fast) var(--ease-out-expo);
+}
+
+.concourse-stall:hover,
+.concourse-stall[data-expanded='true'] {
+  border-color: rgba(240, 196, 138, 0.55);
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.72),
+    0 0 24px rgba(240, 196, 138, 0.12);
+}
+
+.concourse-stall__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  text-align: left;
+  cursor: pointer;
+}
+
+.concourse-stall__trigger:focus-visible {
+  outline: 2px solid var(--color-station-yellow);
+  outline-offset: -2px;
+}
+
+.concourse-stall__lead {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.concourse-stall__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  color: var(--color-station-yellow);
+}
+
+.concourse-stall__kicker {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.concourse-stall__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.48rem);
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.concourse-stall__chevron {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-station-yellow);
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.concourse-stall[data-expanded='true'] .concourse-stall__chevron {
+  transform: rotate(45deg);
+}
+
+.concourse-stall__body {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0 1.35rem;
+  transition:
+    max-height 0.35s var(--ease-out-expo),
+    opacity 0.3s ease,
+    padding-bottom 0.3s ease;
+}
+
+.concourse-stall[data-expanded='true'] .concourse-stall__body {
+  max-height: 22rem;
+  opacity: 1;
+  padding-bottom: 1.25rem;
+}
+
+.concourse-stall__copy {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--color-ticket-cream);
+}
+
+.concourse-stall__pins {
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.concourse-stall__pin {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.4rem;
+  border-left: 2px solid var(--color-station-yellow);
+  background: rgba(240, 196, 138, 0.08);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: var(--color-ticket-cream);
+}
+
+.concourse-stall__body .todo-placeholder {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concourse-stall,
+  .concourse-stall__chevron,
+  .concourse-stall__body {
+    transition: none;
+  }
+}
