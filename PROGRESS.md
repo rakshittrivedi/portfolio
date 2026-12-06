@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** R1 Revision (In Progress — Step 6 Verification & Visual Diff under `VITE_REV=r1`)
+- **Current Milestone:** R1 Revision (Awaiting Owner Sign-off before removing `VITE_REV=r1`; optional `R1-T09` `spike/transit-3d` available on request)
 - **Active Branch:** `revision/r1-direction` (branched from tag `m4-baseline` at `6dbcdeb`)
-- **Last Completed Task ID:** `R1-T08` (Scene overhaul under `VITE_REV=r1`: 2.5D obsidian lit hoarding, first-person railway perspective, painted workshop & glowing object hotspots)
-- **Next Task ID:** `R1-T10` (R1 visual diff across 390/768/1280/1920, M4 preservation verification, reduced-motion, and Lighthouse audit)
+- **Last Completed Task ID:** `R1-T10` (R1 Playwright visual captures across `390/768/1280/1920`, baseline diff `qa/r1/REPORT.md`, M4 parity check, reduced-motion, accessibility & Lighthouse audit)
+- **Next Task ID:** Owner Sign-off (either request optional unmerged `R1-T09` Three.js spike `spike/transit-3d`, or approve R1 to retire the `VITE_REV` flag)
 
 ## Source of Truth Verified
 - `/requirements.md`

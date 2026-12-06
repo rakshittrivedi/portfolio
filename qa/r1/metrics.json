@@ -1,0 +1,168 @@
+{
+  "baseUrl": "http://127.0.0.1:4175/",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "viewports": {
+    "390": {
+      "rootMeta": {
+        "rev": "r1",
+        "typeSystem": "barlow-newsreader",
+        "title": "Neighbourhood Express — Rakshit Trivedi",
+        "loaderTrain": "Neighbourhood Express",
+        "loaderRoute": "Train 00101 · Udaipur to Everywhere",
+        "overflowX": false
+      },
+      "billboardMetrics": {
+        "chromeBottom": 79,
+        "bioTop": 524,
+        "bioBottom": 680,
+        "railTop": 792,
+        "hudHasDashes": false,
+        "hudHasEverywhere": false,
+        "hudHasIllustrative": false,
+        "kicker": "01 · Udaipur Platform",
+        "headline": "A friendly neighbourhood builder.",
+        "portraitLoaded": false,
+        "overflowX": false
+      },
+      "act1Metrics": {
+        "hudStation": "Moonlit Viaduct",
+        "narrationIndex": "-1",
+        "hasCorridorCanvas": true
+      },
+      "panelMetrics": {
+        "panelOpen": true,
+        "panelTitle": "NeuroSpeak",
+        "a11ySummary": {
+          "lang": "en",
+          "h1Count": 1,
+          "navButtonsWithLabel": true,
+          "imgsWithAlt": true
+        }
+      },
+      "panelClosedOnEscape": true
+    },
+    "768": {
+      "rootMeta": {
+        "rev": "r1",
+        "typeSystem": "barlow-newsreader",
+        "title": "Neighbourhood Express — Rakshit Trivedi",
+        "loaderTrain": "Neighbourhood Express",
+        "loaderRoute": "Train 00101 · Udaipur to Everywhere",
+        "overflowX": false
+      },
+      "billboardMetrics": {
+        "chromeBottom": 95,
+        "bioTop": 634,
+        "bioBottom": 761,
+        "railTop": 972,
+        "hudHasDashes": false,
+        "hudHasEverywhere": false,
+        "hudHasIllustrative": false,
+        "kicker": "01 · Udaipur Platform",
+        "headline": "A friendly neighbourhood builder.",
+        "portraitLoaded": false,
+        "overflowX": false
+      },
+      "act1Metrics": {
+        "hudStation": "Moonlit Viaduct",
+        "narrationIndex": "",
+        "hasCorridorCanvas": true
+      },
+      "panelMetrics": {
+        "panelOpen": true,
+        "panelTitle": "NeuroSpeak",
+        "a11ySummary": {
+          "lang": "en",
+          "h1Count": 1,
+          "navButtonsWithLabel": true,
+          "imgsWithAlt": true
+        }
+      },
+      "panelClosedOnEscape": true
+    },
+    "1280": {
+      "rootMeta": {
+        "rev": "r1",
+        "typeSystem": "barlow-newsreader",
+        "title": "Neighbourhood Express — Rakshit Trivedi",
+        "loaderTrain": "Neighbourhood Express",
+        "loaderRoute": "Train 00101 · Udaipur to Everywhere",
+        "overflowX": false
+      },
+      "billboardMetrics": {
+        "chromeBottom": 71,
+        "bioTop": 364,
+        "bioBottom": 556,
+        "railTop": 748,
+        "hudHasDashes": false,
+        "hudHasEverywhere": false,
+        "hudHasIllustrative": false,
+        "kicker": "01 · Udaipur Platform",
+        "headline": "A friendly neighbourhood builder.",
+        "portraitLoaded": false,
+        "overflowX": false
+      },
+      "act1Metrics": {
+        "hudStation": "Moonlit Viaduct",
+        "narrationIndex": "",
+        "hasCorridorCanvas": true
+      },
+      "panelMetrics": {
+        "panelOpen": true,
+        "panelTitle": "NeuroSpeak",
+        "a11ySummary": {
+          "lang": "en",
+          "h1Count": 1,
+          "navButtonsWithLabel": true,
+          "imgsWithAlt": true
+        }
+      },
+      "panelClosedOnEscape": true
+    },
+    "1920": {
+      "rootMeta": {
+        "rev": "r1",
+        "typeSystem": "barlow-newsreader",
+        "title": "Neighbourhood Express — Rakshit Trivedi",
+        "loaderTrain": "Neighbourhood Express",
+        "loaderRoute": "Train 00101 · Udaipur to Everywhere",
+        "overflowX": false
+      },
+      "billboardMetrics": {
+        "chromeBottom": 71,
+        "bioTop": 499,
+        "bioBottom": 713,
+        "railTop": 1028,
+        "hudHasDashes": false,
+        "hudHasEverywhere": false,
+        "hudHasIllustrative": false,
+        "kicker": "01 · Udaipur Platform",
+        "headline": "A friendly neighbourhood builder.",
+        "portraitLoaded": false,
+        "overflowX": false
+      },
+      "act1Metrics": {
+        "hudStation": "Moonlit Viaduct",
+        "narrationIndex": "",
+        "hasCorridorCanvas": true
+      },
+      "panelMetrics": {
+        "panelOpen": true,
+        "panelTitle": "NeuroSpeak",
+        "a11ySummary": {
+          "lang": "en",
+          "h1Count": 1,
+          "navButtonsWithLabel": true,
+          "imgsWithAlt": true
+        }
+      },
+      "panelClosedOnEscape": true
+    }
+  },
+  "reducedMotion": {
+    "matchesReducedMotion": true,
+    "workshopNarrationOpacity": "1"
+  }
+}

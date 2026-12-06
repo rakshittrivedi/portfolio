@@ -1265,7 +1265,7 @@ Align visuals with the `eightythree-design.de` first-person railway direction, e
 
   Depends: R1-T08
 
-- [ ] **R1-T10** R1 regression verification, baseline diff, and Lighthouse report
+- [x] **R1-T10** R1 regression verification, baseline diff, and Lighthouse report
 
   Files: `qa/r1/*`, `PROGRESS.md`, `TASK.md`
 
@@ -1278,8 +1278,8 @@ Align visuals with the `eightythree-design.de` first-person railway direction, e
   Depends: R1-T08
 
 **R1 Verification Checklist**
-- [ ] `m4-baseline` tag and `/qa/baseline-m4/` screenshots preserved untouched
-- [ ] `AUDIT-R1.md` and `VISUAL-REVISION.md` approved at gates
-- [ ] Unset `VITE_REV` keeps M4 rendering intact
-- [ ] Home Base billboard, integrated HUD, typography, voice, and painted Workshop verified at 390, 768, 1280, 1920
-- [ ] Banned-word content test, reduced-motion, accessibility, and Lighthouse regressions pass
+- [x] `m4-baseline` tag and `/qa/baseline-m4/` screenshots preserved untouched
+- [x] `AUDIT-R1.md` and `VISUAL-REVISION.md` approved at gates
+- [x] Unset `VITE_REV` keeps M4 rendering intact
+- [x] Home Base billboard, integrated HUD, typography, voice, and painted Workshop verified at 390, 768, 1280, 1920
+- [x] Banned-word content test, reduced-motion, accessibility, and Lighthouse regressions pass
