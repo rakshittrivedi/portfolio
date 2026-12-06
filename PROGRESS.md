@@ -3,8 +3,8 @@
 ## Status
 - **Current Milestone:** M4 — Workshop (In Progress)
 - **Active Branch:** `m4-workshop`
-- **Last Completed Task ID:** `M4-T02` (Add six hotspot objects)
-- **Next Task ID:** `M4-T03` (Add two non-interactive shelf plaques)
+- **Last Completed Task ID:** `M4-T03` (Add two non-interactive shelf plaques)
+- **Next Task ID:** `M4-T04` (Implement camera-push system)
 
 ## Source of Truth Verified
 - `/requirements.md`

@@ -428,7 +428,7 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
 
   Depends: M4-T01
 
-- [ ] **M4-T03** Add two non-interactive shelf plaques
+- [x] **M4-T03** Add two non-interactive shelf plaques
 
   Files: `src/components/Workshop/plaques.ts`
 

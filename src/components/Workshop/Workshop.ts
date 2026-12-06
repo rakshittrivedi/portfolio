@@ -2,6 +2,7 @@ import { loadStory } from '../../lib/content';
 import { gsap, ScrollTrigger } from '../../lib/gsap';
 import { prefersReducedMotion } from '../../lib/reduced-motion';
 import { mountHotspots, type HotspotsHandle } from './hotspots';
+import { mountPlaques, type PlaquesHandle } from './plaques';
 import './workshop.css';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -128,6 +129,7 @@ export interface WorkshopHandle {
   section: HTMLElement;
   room: HTMLElement;
   shelfZone: HTMLElement;
+  plaques: PlaquesHandle;
   hotspotsZone: HTMLElement;
   hotspots: HotspotsHandle;
   narrationEl: HTMLParagraphElement;
@@ -152,6 +154,7 @@ export function mountWorkshop(container: HTMLElement): WorkshopHandle {
 
   const shelfZone = document.createElement('div');
   shelfZone.className = 'workshop__shelf-zone';
+  const plaques = mountPlaques(shelfZone);
 
   const hotspotsZone = document.createElement('div');
   hotspotsZone.className = 'workshop__hotspots-zone';
@@ -201,6 +204,7 @@ export function mountWorkshop(container: HTMLElement): WorkshopHandle {
     section,
     room,
     shelfZone,
+    plaques,
     hotspotsZone,
     hotspots,
     narrationEl,
@@ -208,6 +212,7 @@ export function mountWorkshop(container: HTMLElement): WorkshopHandle {
       active = false;
       entryTrigger?.kill();
       hotspots.destroy();
+      plaques.destroy();
       gsap.killTweensOf(narrationEl);
       gsap.killTweensOf(room);
       section.remove();
