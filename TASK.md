@@ -991,7 +991,7 @@ Refine all procedural obsidian-and-line-art SVG/WebGL scenes cleanly in code (ze
 ### Milestone goal
 Performance targets met. Accessibility score ≥ 90. Security headers correct. CSP hashes updated. Cross-browser QA passed.
 
-- [ ] **M13-T01** Performance audit and optimizations
+- [x] **M13-T01** Performance audit and optimizations
 
   Files: All
 
@@ -1003,7 +1003,7 @@ Performance targets met. Accessibility score ≥ 90. Security headers correct. C
 
   Depends: M12-T04
 
-- [ ] **M13-T02** Accessibility audit
+- [x] **M13-T02** Accessibility audit
 
   Files: All
 
@@ -1015,7 +1015,7 @@ Performance targets met. Accessibility score ≥ 90. Security headers correct. C
 
   Depends: M11-T03
 
-- [ ] **M13-T03** Security audit
+- [x] **M13-T03** Security audit
 
   Files: All
 
@@ -1063,7 +1063,7 @@ Performance targets met. Accessibility score ≥ 90. Security headers correct. C
 
   Depends: M13-T01
 
-- [ ] **M13-T07** SEO meta tags and Open Graph
+- [x] **M13-T07** SEO meta tags and Open Graph
 
   Files: `index.html`
 
@@ -1088,13 +1088,13 @@ Performance targets met. Accessibility score ≥ 90. Security headers correct. C
   Depends: M13-T03
 
 **M13 Verification Checklist**
-- [ ] Lighthouse mobile LCP ≤ 2.5s
-- [ ] Lighthouse Accessibility ≥ 90
-- [ ] `npm audit --audit-level=moderate` passes
+- [x] Lighthouse mobile LCP ≤ 2.5s
+- [x] Lighthouse Accessibility ≥ 90
+- [x] `npm audit --audit-level=moderate` passes
 - [ ] CSP headers with correct hashes in production
 - [ ] Cross-browser QA passed (Chrome, Safari, Firefox, 4 breakpoints)
 - [ ] Low-end mobile device test passed
-- [ ] SEO meta tags and Open Graph present
+- [x] SEO meta tags and Open Graph present
 
 ---
 

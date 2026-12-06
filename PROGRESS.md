@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M11 Complete / Moving into M12 (Code-First Line-Art Polish) & M13 (Hardening, Performance, Security & SEO)
+- **Current Milestone:** M13 Complete (Local QA, Lighthouse 100/100/100/92, Security Audit, SEO & 4-Breakpoint Chrome QA) — Ready for M14 Launch / Deploy & Remaining Cross-Browser Verification
 - **Active Branch:** `revision/r1-direction` (canonical R1 active by default; `VITE_REV=m4` retains M4 baseline)
-- **Last Completed Task ID:** `M11-T05` (Built M10 Navigator UI drawer + Turnstile + Cloudflare Worker `/chat` + Workers AI Tier 1 + KV rate limit + KB Tier 3 fallback, and M11 Epilogue dawn platform + Skip-Journey semantic mode + auto reduced-motion + Sound guard + Ticket-cream Footer)
-- **Next Task ID:** `M12-T01` (Code-first obsidian line-art & motion polish pass followed by M13 hardening)
+- **Last Completed Task ID:** `M13-T07` (SEO meta tags, Open Graph, canonical URL, Person JSON-LD; plus `M12-T01`..`M12-T04` code-first line-art polish, `M13-T01`..`M13-T03`, and `4`-breakpoint Chromium QA sweep)
+- **Next Task ID:** `M14-T01` (Launch readiness sign-off, Safari/Firefox cross-browser check, Cloudflare Worker & Vercel production deploy)
 
 ## Source of Truth Verified
 - `/requirements.md`

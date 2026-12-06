@@ -62,7 +62,7 @@ The following interactive demos contain data labelled "illustrative data" or "co
 - [ ] **L-02** No Marvel artwork, logos, or costume imagery anywhere in the site
 - [ ] **L-03** No roll numbers, student IDs, or other private identifiers in any output file, KB, or deployed asset
 - [ ] **L-04** EEG-RL client identity not mentioned anywhere
-- [ ] **L-05** EEG-RL mandatory disclaimer present on the panel: "Benchmarked on synthetic data only — not clinically validated. Built for a freelance client whose identity is not disclosed."
+- [x] **L-05** EEG-RL mandatory disclaimer present on the panel: "Benchmarked on synthetic data only — not clinically validated. Built for a freelance client whose identity is not disclosed."
 - [ ] **L-06** All demo values carry "illustrative data" or "concept" labels
 - [ ] **L-07** Event photo consent — owner has confirmed people in photos are fine to publish (confirmed in brief; tick when photos are uploaded and reviewed)
 
@@ -70,17 +70,17 @@ The following interactive demos contain data labelled "illustrative data" or "co
 
 ## Section 5 — Technical QA
 
-- [ ] **Q-01** Lighthouse mobile score: LCP ≤ 2.5 s (slow-4G, Moto G Power simulation)
-- [ ] **Q-02** Lighthouse Accessibility score ≥ 90
-- [ ] **Q-03** `npm audit --audit-level=moderate` passes with zero findings
+- [x] **Q-01** Lighthouse mobile score: LCP ≤ 2.5 s (slow-4G, Moto G Power simulation)
+- [x] **Q-02** Lighthouse Accessibility score ≥ 90
+- [x] **Q-03** `npm audit --audit-level=moderate` passes with zero findings
 - [ ] **Q-04** Cross-browser visual QA: Chrome, Safari, Firefox at 390, 768, 1280, 1920 px widths
-- [ ] **Q-05** `prefers-reduced-motion` mode: plain list renders with zero animations
-- [ ] **Q-06** "Skip the journey" button present and functional from page load
+- [x] **Q-05** `prefers-reduced-motion` mode: plain list renders with zero animations
+- [x] **Q-06** "Skip the journey" button present and functional from page load
 - [ ] **Q-07** Skip link (first focusable element) works in all tested browsers
 - [ ] **Q-08** All hotspots and levers keyboard-operable (Tab, Enter/Space, Escape)
-- [ ] **Q-09** Navigator Turnstile validation tested (block forged tokens)
+- [x] **Q-09** Navigator Turnstile validation tested (block forged tokens)
 - [ ] **Q-10** Navigator Tier 3 fallback tested by exhausting quota in staging environment
-- [ ] **Q-11** Rate limiting tested: 21st request in 1 minute returns HTTP 429
+- [x] **Q-11** Rate limiting tested: 21st request in 1 minute returns HTTP 429
 - [ ] **Q-12** EXIF/GPS strip confirmed: `exiftool public/events/**/*.webp` returns no GPS tags
 - [ ] **Q-13** CSP headers verified with Mozilla Observatory (target: A or higher)
 - [ ] **Q-14** HSTS header present in production response
