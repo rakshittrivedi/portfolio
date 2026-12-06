@@ -3,6 +3,7 @@ import './lib/gsap';
 import { mountHUD, type HudHandle } from './components/HUD/HUD';
 import { mountLoader } from './components/Loader/Loader';
 import { mountWorkshop, type WorkshopHandle } from './components/Workshop/Workshop';
+import { isDevTypeRoute } from './lib/type-systems';
 import { initAct1, type Act1Handle } from './scenes/act1';
 import { initPrologue, type PrologueHandle } from './scenes/prologue';
 
@@ -78,5 +79,13 @@ export function mountApp(root: HTMLElement | null): (() => void) | undefined {
 }
 
 if (typeof document !== 'undefined') {
-  mountApp(document.querySelector<HTMLElement>('#app'));
+  const rootEl = document.querySelector<HTMLElement>('#app');
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : undefined;
+  if (rootEl && isDevTypeRoute(import.meta.env.DEV, pathname)) {
+    void import('./dev/type').then(({ mountDevTypeRoute }) => {
+      mountDevTypeRoute(rootEl);
+    });
+  } else {
+    mountApp(rootEl);
+  }
 }

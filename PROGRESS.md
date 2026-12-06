@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** R1 Revision (Step 2 Reference Study complete — waiting for owner approval to start Step 3)
+- **Current Milestone:** R1 Revision (Step 3 `/dev/type` ready — waiting for owner's typography system pick)
 - **Active Branch:** `revision/r1-direction` (branched from tag `m4-baseline` at `6dbcdeb`)
-- **Last Completed Task ID:** `R1-T02` (Codebase audit `/AUDIT-R1.md`; `VISUAL-REVISION.md` ready for review)
-- **Next Task ID:** `R1-T04` (`/dev/type` typography exploration — waiting for approval)
+- **Last Completed Task ID:** `R1-T03` (Reference study `/VISUAL-REVISION.md`; `/dev/type` specimen route built)
+- **Next Task ID:** Apply chosen type system (`01`, `02`, or `03`) via tokens, then Step 4 Language (`content/story-v2.md`)
 
 ## Source of Truth Verified
 - `/requirements.md`
