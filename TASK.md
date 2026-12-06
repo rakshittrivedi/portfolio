@@ -404,7 +404,7 @@ Scrolling through Act I feels like a moving night train: radar pulses reveal lin
 ### Milestone goal
 Act II renders a single painted workshop room with six labelled hotspots. Clicking any hotspot pushes the camera in and opens a placeholder panel; Escape closes it.
 
-- [ ] **M4-T01** Build Workshop room background
+- [x] **M4-T01** Build Workshop room background
 
   Files: `src/components/Workshop/Workshop.ts`, `src/components/Workshop/workshop.css`
 
@@ -416,7 +416,7 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
 
   Depends: M3-T07, M1-T03
 
-- [ ] **M4-T02** Add six hotspot objects
+- [x] **M4-T02** Add six hotspot objects
 
   Files: `src/components/Workshop/hotspots.ts`, `src/components/Workshop/hotspot.css`
 
@@ -428,7 +428,7 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
 
   Depends: M4-T01
 
-- [ ] **M4-T03** Add two non-interactive shelf plaques
+- [x] **M4-T03** Add two non-interactive shelf plaques
 
   Files: `src/components/Workshop/plaques.ts`
 
@@ -440,7 +440,7 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
 
   Depends: M4-T01
 
-- [ ] **M4-T04** Implement camera-push system
+- [x] **M4-T04** Implement camera-push system
 
   Files: `src/components/Workshop/camera.ts`
 
@@ -452,7 +452,7 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
 
   Depends: M4-T01, M1-T03
 
-- [ ] **M4-T05** Build architecture panel container
+- [x] **M4-T05** Build architecture panel container
 
   Files: `src/components/Workshop/Panel.ts`, `src/components/Workshop/panel.css`
 
@@ -464,7 +464,7 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
 
   Depends: M4-T04
 
-- [ ] **M4-T06** Wire hotspot click to camera + panel
+- [x] **M4-T06** Wire hotspot click to camera + panel
 
   Files: `src/components/Workshop/Workshop.ts` (extend)
 
@@ -477,13 +477,13 @@ Act II renders a single painted workshop room with six labelled hotspots. Clicki
   Depends: M4-T05, M4-T02, M3-T06
 
 **M4 Verification Checklist**
-- [ ] Workshop room visible at correct scroll position
-- [ ] Six hotspots visible with labels; hover highlights; focus ring visible
-- [ ] Two shelf plaques visible and non-interactive
-- [ ] Clicking NeuroSpeak hotspot pushes camera and opens panel
-- [ ] Escape closes panel and returns camera
-- [ ] Panel is not focusable when closed
-- [ ] Tab focus trapped inside open panel
+- [x] Workshop room visible at correct scroll position
+- [x] Six hotspots visible with labels; hover highlights; focus ring visible
+- [x] Two shelf plaques visible and non-interactive
+- [x] Clicking NeuroSpeak hotspot pushes camera and opens panel
+- [x] Escape closes panel and returns camera
+- [x] Panel is not focusable when closed
+- [x] Tab focus trapped inside open panel
 
 ---
 

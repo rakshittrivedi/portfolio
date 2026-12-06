@@ -100,6 +100,7 @@ export function mountPaintFloodLayer(container: HTMLElement): PaintFloodHandle {
   let paused = false;
   let rafId: number | null = null;
   let pendingResolve: (() => void) | null = null;
+  let settledStationIndex: number | null = null;
 
   const cancelRunningAnimation = (): void => {
     if (rafId !== null) {
@@ -114,6 +115,7 @@ export function mountPaintFloodLayer(container: HTMLElement): PaintFloodHandle {
   };
 
   const clearFlood = (): void => {
+    settledStationIndex = null;
     const width = wrapper.clientWidth;
     const height = wrapper.clientHeight;
     if (width <= 0 || height <= 0) {
@@ -121,6 +123,21 @@ export function mountPaintFloodLayer(container: HTMLElement): PaintFloodHandle {
     }
     dpiCanvas.ctx.clearRect(0, 0, width, height);
   };
+
+  const handleResize = (): void => {
+    if (settledStationIndex === null || paused) {
+      return;
+    }
+    const width = wrapper.clientWidth;
+    const height = wrapper.clientHeight;
+    if (width > 0 && height > 0) {
+      drawFloodFrame(dpiCanvas.ctx, width, height, getFloodColorForStation(settledStationIndex), 1);
+    }
+  };
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('resize', handleResize);
+  }
 
   const stopObserver = pauseOffScreen(
     dpiCanvas.canvas,
@@ -144,20 +161,24 @@ export function mountPaintFloodLayer(container: HTMLElement): PaintFloodHandle {
     }
 
     if (prefersReducedMotion()) {
+      settledStationIndex = stationIndex;
       drawFloodFrame(dpiCanvas.ctx, width, height, color, 1);
       return Promise.resolve();
     }
 
+    settledStationIndex = stationIndex;
     return new Promise<void>((resolve) => {
       pendingResolve = resolve;
       const startTime = performance.now();
 
       const step = (now: number): void => {
+        const curWidth = wrapper.clientWidth || width;
+        const curHeight = wrapper.clientHeight || height;
         const elapsed = now - startTime;
         const t = Math.max(0, Math.min(1, elapsed / FLOOD_DURATION_MS));
 
         if (!paused) {
-          drawFloodFrame(dpiCanvas.ctx, width, height, color, t);
+          drawFloodFrame(dpiCanvas.ctx, curWidth, curHeight, color, t);
         }
 
         if (t >= 1) {
@@ -181,6 +202,9 @@ export function mountPaintFloodLayer(container: HTMLElement): PaintFloodHandle {
     clearFlood,
     destroy() {
       cancelRunningAnimation();
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('resize', handleResize);
+      }
       stopObserver();
       dpiCanvas.destroy();
       wrapper.remove();

@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M3 — Transit Engine (Complete; ready to merge to `main`)
-- **Active Branch:** `m3-transit-engine`
-- **Last Completed Task ID:** `M3-T09` (Add glass-window reflection overlay)
-- **Next Task ID:** `M4-T01` (waiting for user "continue")
+- **Current Milestone:** M4 — Workshop (Complete; merged to `main`)
+- **Active Branch:** `main` (merged from `m4-workshop`)
+- **Last Completed Task ID:** `M4-T06` (Wire hotspot click to camera + panel)
+- **Next Task ID:** `M5-T01` (waiting for user "continue")
 
 ## Source of Truth Verified
 - `/requirements.md`
@@ -27,6 +27,7 @@
 - Built M2 Loader (`src/components/Loader/Loader.ts`), parallax controller (`src/lib/parallax.ts`), Home Base Billboard (`src/components/Billboard/Billboard.ts`), and Prologue scene (`src/scenes/prologue.ts`) with first-element skip link (`a.skip-link` -> `#main-content`).
 
 - Built M3 Transit Engine & HUD (`src/components/TransitEngine/` sky, silhouettes, pulse, paintFlood, particles, Narration, window; `src/components/HUD/HUD.ts`; `src/data/stations.ts`; `src/scenes/act1.ts`), wired after `"boarded"` alongside Prologue.
+- Built M4 Workshop (`src/components/Workshop/` room background + grain + entry narration, 6 hotspots with monochrome SVG icons, 2 non-interactive shelf plaques, camera push/pull, accessible dialog panel with Tab focus trap and Escape close), wired after Act I in `src/main.ts`.
 
 ## Open Blockers & Missing Assets
 1. **RESOLVED (`autograph`):** Seed `1` autograph locked and generated in `assets/autograph.svg` and `assets/autograph-stroke.svg` (`design.md § 11.5`); `Loader.ts` updated to animate `.autograph-mask-path` strokes cleanly.

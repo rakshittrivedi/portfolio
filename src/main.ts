@@ -2,6 +2,7 @@ import './styles/global.css';
 import './lib/gsap';
 import { mountHUD, type HudHandle } from './components/HUD/HUD';
 import { mountLoader } from './components/Loader/Loader';
+import { mountWorkshop, type WorkshopHandle } from './components/Workshop/Workshop';
 import { initAct1, type Act1Handle } from './scenes/act1';
 import { initPrologue, type PrologueHandle } from './scenes/prologue';
 
@@ -46,6 +47,7 @@ export function mountApp(root: HTMLElement | null): (() => void) | undefined {
 
   let prologue: PrologueHandle | null = null;
   let act1: Act1Handle | null = null;
+  let workshop: WorkshopHandle | null = null;
   let hud: HudHandle | null = null;
   const onBoarded = (): void => {
     if (!prologue) {
@@ -53,6 +55,9 @@ export function mountApp(root: HTMLElement | null): (() => void) | undefined {
     }
     if (!act1) {
       act1 = initAct1(main);
+    }
+    if (!workshop) {
+      workshop = mountWorkshop(main);
     }
     if (!hud) {
       hud = mountHUD(root);
@@ -66,6 +71,7 @@ export function mountApp(root: HTMLElement | null): (() => void) | undefined {
     loaderHost.removeEventListener('boarded', onBoarded);
     destroyLoader();
     hud?.destroy();
+    workshop?.destroy();
     act1?.destroy();
     prologue?.destroy();
   };
