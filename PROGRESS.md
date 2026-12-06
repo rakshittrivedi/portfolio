@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** R1 Revision (Step 3 complete — Barlow + Newsreader locked; executing Step 4 & Step 5 behind `VITE_REV=r1`)
+- **Current Milestone:** R1 Revision (In Progress — Step 4 Language next)
 - **Active Branch:** `revision/r1-direction` (branched from tag `m4-baseline` at `6dbcdeb`)
-- **Last Completed Task ID:** `R1-T04` (Barlow + Newsreader typography locked via tokens)
-- **Next Task ID:** `R1-T05` (Centralize tokens & `VITE_REV=r1` gate)
+- **Last Completed Task ID:** `R1-T05` (Centralized design tokens & `VITE_REV=r1` gate)
+- **Next Task ID:** `R1-T06` (Apply `story-v2`, `voice-guide.md`, and updated Navigator KB)
 
 ## Source of Truth Verified
 - `/requirements.md`

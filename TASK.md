@@ -1205,7 +1205,7 @@ Align visuals with the `eightythree-design.de` first-person railway direction, e
 
   Depends: R1-T03
 
-- [ ] **R1-T05** Centralize visual & motion tokens and add `VITE_REV=r1` gate
+- [x] **R1-T05** Centralize visual & motion tokens and add `VITE_REV=r1` gate
 
   Files: `src/lib/revision.ts`, `src/styles/tokens.css`, `src/lib/tokens.ts`
 

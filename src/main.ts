@@ -3,6 +3,7 @@ import './lib/gsap';
 import { mountHUD, type HudHandle } from './components/HUD/HUD';
 import { mountLoader } from './components/Loader/Loader';
 import { mountWorkshop, type WorkshopHandle } from './components/Workshop/Workshop';
+import { applyRevisionRootAttributes } from './lib/revision';
 import { isDevTypeRoute } from './lib/type-systems';
 import { initAct1, type Act1Handle } from './scenes/act1';
 import { initPrologue, type PrologueHandle } from './scenes/prologue';
@@ -34,6 +35,7 @@ export function mountApp(root: HTMLElement | null): (() => void) | undefined {
     return undefined;
   }
 
+  applyRevisionRootAttributes();
   ensureSkipLink(root);
 
   const main = document.createElement('main');
