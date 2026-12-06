@@ -1,5 +1,6 @@
 import chromeJson from '../../../content/chrome.json';
 import { isR1Enabled } from '../../lib/revision';
+import { mountSoundToggle } from '../Sound/Sound';
 import './hud.css';
 
 export const HUD_PLACEHOLDER = '── ';
@@ -183,6 +184,8 @@ function mountR1Hud(container: HTMLElement): HudHandle {
   const actions = document.createElement('div');
   actions.className = 'r1-chrome__actions';
 
+  const soundHandle = mountSoundToggle(actions);
+
   const navBtn = document.createElement('button');
   navBtn.type = 'button';
   navBtn.className = 'r1-chrome__btn r1-chrome__btn--nav';
@@ -193,7 +196,8 @@ function mountR1Hud(container: HTMLElement): HudHandle {
   const skipBtn = document.createElement('button');
   skipBtn.type = 'button';
   skipBtn.className = 'r1-chrome__btn';
-  skipBtn.textContent = `${chromeJson.hud.skipLabel} ↓`;
+  skipBtn.setAttribute('aria-label', 'Jump to The Workshop');
+  skipBtn.textContent = 'Workshop ↓';
 
   actions.append(navBtn, skipBtn);
   bar.append(statusWrap, counters, actions);
@@ -350,6 +354,7 @@ function mountR1Hud(container: HTMLElement): HudHandle {
     navigatorButton: navBtn,
     setStation,
     destroy() {
+      soundHandle?.destroy();
       if (rafId !== null) {
         cancelAnimationFrame(rafId);
         rafId = null;

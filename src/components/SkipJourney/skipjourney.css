@@ -1,0 +1,143 @@
+.skip-journey-btn {
+  position: fixed;
+  bottom: 3.5rem;
+  right: 1.35rem;
+  z-index: 130;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 196, 138, 0.28);
+  background: rgba(7, 8, 11, 0.82);
+  backdrop-filter: blur(10px);
+  color: rgba(245, 240, 232, 0.78);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.skip-journey-btn:hover,
+.skip-journey-btn:focus-visible {
+  border-color: var(--color-station-yellow);
+  color: var(--color-station-yellow);
+  outline: 2px solid var(--color-station-yellow);
+  outline-offset: 2px;
+}
+
+.skip-journey {
+  min-height: 100vh;
+  padding: clamp(4.25rem, 8vh, 5.5rem) clamp(1.25rem, 5vw, 4rem) 4rem;
+  background: #07080b;
+  color: var(--color-ticket-cream);
+}
+
+.skip-journey__container {
+  max-width: 52rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.skip-journey__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(240, 196, 138, 0.25);
+}
+
+.skip-journey__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.skip-journey__subtitle {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-station-yellow);
+}
+
+.skip-journey__return {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-station-yellow);
+  background: rgba(240, 196, 138, 0.14);
+  color: var(--color-station-yellow);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.skip-journey__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skip-journey__section h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--color-station-yellow);
+}
+
+.skip-journey__section p,
+.skip-journey__section li {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: var(--color-ticket-cream);
+}
+
+.skip-journey__details {
+  padding: 0.85rem 1rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(240, 196, 138, 0.24);
+  background: rgba(13, 16, 23, 0.88);
+}
+
+.skip-journey__details summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.skip-journey__photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.skip-journey__photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(240, 196, 138, 0.3);
+}
+
+@media (max-width: 767px) {
+  .skip-journey-btn {
+    top: auto;
+    bottom: 3.75rem;
+  }
+}

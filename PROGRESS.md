@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M9 Complete / Moving into M10 (`Navigator Worker + UI + Turnstile`) & M11 (`Epilogue + Skip-Journey + Sound + Footer`)
+- **Current Milestone:** M11 Complete / Moving into M12 (Code-First Line-Art Polish) & M13 (Hardening, Performance, Security & SEO)
 - **Active Branch:** `revision/r1-direction` (canonical R1 active by default; `VITE_REV=m4` retains M4 baseline)
-- **Last Completed Task ID:** `M9-T02` (Implemented M7 Control Room 10 levers & sliding project union drawer, M8 Concourse 4 expandable stalls, and M9 Moments gallery + accessible `<dialog>` Lightbox)
-- **Next Task ID:** `M10-T01` (Navigator chat drawer, Turnstile integration, Cloudflare Worker chat + KV rate limiting + KB retrieval fallback)
+- **Last Completed Task ID:** `M11-T05` (Built M10 Navigator UI drawer + Turnstile + Cloudflare Worker `/chat` + Workers AI Tier 1 + KV rate limit + KB Tier 3 fallback, and M11 Epilogue dawn platform + Skip-Journey semantic mode + auto reduced-motion + Sound guard + Ticket-cream Footer)
+- **Next Task ID:** `M12-T01` (Code-first obsidian line-art & motion polish pass followed by M13 hardening)
 
 ## Source of Truth Verified
 - `/requirements.md`

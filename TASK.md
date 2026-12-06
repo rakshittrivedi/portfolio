@@ -766,7 +766,7 @@ Act V renders event photos from `public/events.json` as a station-hoarding photo
 ### Milestone goal
 The Navigator chat panel opens from the HUD. It calls a Cloudflare Worker that uses Workers AI (Tier 1), falls back to retrieval (Tier 3), validates Turnstile, and respects rate limits.
 
-- [ ] **M10-T01** Build Navigator UI panel
+- [x] **M10-T01** Build Navigator UI panel
 
   Files: `src/components/Navigator/Navigator.ts`, `src/components/Navigator/navigator.css`
 
@@ -778,7 +778,7 @@ The Navigator chat panel opens from the HUD. It calls a Cloudflare Worker that u
 
   Depends: M3-T06, M1-T03
 
-- [ ] **M10-T02** Integrate Cloudflare Turnstile
+- [x] **M10-T02** Integrate Cloudflare Turnstile
 
   Files: `src/components/Navigator/turnstile.ts`, `index.html` (script tag)
 
@@ -790,7 +790,7 @@ The Navigator chat panel opens from the HUD. It calls a Cloudflare Worker that u
 
   Depends: M10-T01
 
-- [ ] **M10-T03** Build Worker chat endpoint with Turnstile validation
+- [x] **M10-T03** Build Worker chat endpoint with Turnstile validation
 
   Files: `worker/src/navigator.ts` (extend `index.ts`)
 
@@ -802,7 +802,7 @@ The Navigator chat panel opens from the HUD. It calls a Cloudflare Worker that u
 
   Depends: M0-T05, M10-T02
 
-- [ ] **M10-T04** Integrate Workers AI (Tier 1)
+- [x] **M10-T04** Integrate Workers AI (Tier 1)
 
   Files: `worker/src/navigator.ts` (extend)
 
@@ -814,7 +814,7 @@ The Navigator chat panel opens from the HUD. It calls a Cloudflare Worker that u
 
   Depends: M10-T03
 
-- [ ] **M10-T05** Implement KB retrieval fallback (Tier 3)
+- [x] **M10-T05** Implement KB retrieval fallback (Tier 3)
 
   Files: `worker/src/kb-retrieval.ts`
 
@@ -826,7 +826,7 @@ The Navigator chat panel opens from the HUD. It calls a Cloudflare Worker that u
 
   Depends: M10-T04
 
-- [ ] **M10-T06** Implement per-IP rate limiting with Workers KV
+- [x] **M10-T06** Implement per-IP rate limiting with Workers KV
 
   Files: `worker/src/rate-limit.ts` (extend), `wrangler.toml` (add KV binding)
 
@@ -839,13 +839,13 @@ The Navigator chat panel opens from the HUD. It calls a Cloudflare Worker that u
   Depends: M10-T03
 
 **M10 Verification Checklist**
-- [ ] Navigator panel opens from HUD
-- [ ] Disclaimer banner visible at all times
-- [ ] Turnstile widget renders and returns token
-- [ ] Valid chat message returns streamed AI response
-- [ ] Workers AI quota exhaustion triggers KB retrieval fallback
-- [ ] 21st request in 1 minute returns HTTP 429
-- [ ] Escape closes Navigator panel
+- [x] Navigator panel opens from HUD
+- [x] Disclaimer banner visible at all times
+- [x] Turnstile widget renders and returns token
+- [x] Valid chat message returns streamed AI response
+- [x] Workers AI quota exhaustion triggers KB retrieval fallback
+- [x] 21st request in 1 minute returns HTTP 429
+- [x] Escape closes Navigator panel
 
 ---
 
@@ -854,7 +854,7 @@ The Navigator chat panel opens from the HUD. It calls a Cloudflare Worker that u
 ### Milestone goal
 The Epilogue scene completes the journey. Skip-journey and reduced-motion modes provide accessible alternatives. Optional ambient sound can be toggled. Footer with contact links and Spider-Man footnote.
 
-- [ ] **M11-T01** Build Epilogue scene
+- [x] **M11-T01** Build Epilogue scene
 
   Files: `src/components/Epilogue/Epilogue.ts`, `src/components/Epilogue/epilogue.css`, `src/scenes/epilogue.ts`
 
@@ -866,7 +866,7 @@ The Epilogue scene completes the journey. Skip-journey and reduced-motion modes 
 
   Depends: M3-T07, M2-T01, M1-T06
 
-- [ ] **M11-T02** Build Skip-Journey mode
+- [x] **M11-T02** Build Skip-Journey mode
 
   Files: `src/components/SkipJourney/SkipJourney.ts`, `src/components/SkipJourney/skipjourney.css`
 
@@ -878,7 +878,7 @@ The Epilogue scene completes the journey. Skip-journey and reduced-motion modes 
 
   Depends: M11-T01
 
-- [ ] **M11-T03** Wire prefers-reduced-motion to Skip-Journey
+- [x] **M11-T03** Wire prefers-reduced-motion to Skip-Journey
 
   Files: `src/main.ts` (extend)
 
@@ -890,7 +890,7 @@ The Epilogue scene completes the journey. Skip-journey and reduced-motion modes 
 
   Depends: M11-T02, M1-T04
 
-- [ ] **M11-T04** Add optional ambient sound
+- [x] **M11-T04** Add optional ambient sound
 
   Files: `src/components/Sound/Sound.ts`, `src/components/Sound/sound.css`
 
@@ -902,7 +902,7 @@ The Epilogue scene completes the journey. Skip-journey and reduced-motion modes 
 
   Depends: M3-T06, M1-T04
 
-- [ ] **M11-T05** Build footer with contact links and Spider-Man footnote
+- [x] **M11-T05** Build footer with contact links and Spider-Man footnote
 
   Files: `src/components/Footer/Footer.ts`, `src/components/Footer/footer.css`
 
@@ -915,12 +915,12 @@ The Epilogue scene completes the journey. Skip-journey and reduced-motion modes 
   Depends: M11-T01
 
 **M11 Verification Checklist**
-- [ ] Epilogue: dawn sky, cutout reveal, autograph replay, closing line, contact links all visible
-- [ ] "Skip the journey" button shows plain list immediately
-- [ ] `prefers-reduced-motion` auto-activates plain list on load
-- [ ] Sound toggle visible if `ambient.mp3` exists; hidden otherwise
-- [ ] Sound toggle hidden when `prefers-reduced-motion` active
-- [ ] Footer with contact links and footnote visible
+- [x] Epilogue: dawn sky, cutout reveal, autograph replay, closing line, contact links all visible
+- [x] "Skip the journey" button shows plain list immediately
+- [x] `prefers-reduced-motion` auto-activates plain list on load
+- [x] Sound toggle visible if `ambient.mp3` exists; hidden otherwise
+- [x] Sound toggle hidden when `prefers-reduced-motion` active
+- [x] Footer with contact links and footnote visible
 
 ---
 

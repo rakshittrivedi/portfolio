@@ -1,0 +1,17 @@
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 196, 138, 0.36);
+  background: rgba(13, 16, 23, 0.85);
+  color: var(--color-ticket-cream);
+  cursor: pointer;
+}
+
+.sound-toggle[aria-pressed='true'] {
+  border-color: var(--color-station-yellow);
+  color: var(--color-station-yellow);
+}
