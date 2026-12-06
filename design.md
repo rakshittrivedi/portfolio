@@ -309,23 +309,24 @@ Rendering: SVG-based. Nodes are `<g>` elements with `<rect>` + `<text>`; edges a
 
 ---
 
-## 8  Lever-Frame Component (Act III)
+## 8  Lever-Frame Component (Act III) & Station Concourse / Moments
 
 ```ts
 interface Lever {
   id: string;
   label: string;              // display name
   skill: string;              // canonical skill ID matching KB entries
+  category: 'ml-rl' | 'signal-nlp' | 'embedded-geo' | 'web-research';
   relatedProjectIds: string[];
   state: 'up' | 'down';
 }
 ```
 
-- SVG lever rendered per item; `state=down` applies a rotation transform of `−35 deg` from the pivot point.
-- An illuminated track segment (SVG `<path>` with glow filter) becomes visible when `state=down`.
-- Project list panel slides in from the right at `--dur-slow`.
-- Multiple levers may be pulled simultaneously; the project panel shows the union of their related projects.
-- Keyboard: Tab between levers, Enter/Space toggles, Escape closes all panels.
+- SVG lever rendered per item in `#act-3`; `state=down` applies a rotation transform of `−35 deg` from the brass pivot point over `500 ms` (`--ease-spring`).
+- An illuminated interlocking track segment (SVG `<path>` with `drop-shadow` glow) becomes visible when `state=down`.
+- Sliding union project panel opens from the right at `--dur-slow`; multiple pulled levers display the deduplicated union of related Workshop projects; Escape closes and resets levers.
+- **Act IV Concourse (`#concourse`):** Vaulted iron-and-glass hall backdrop with 4 expandable `<article>` stalls in a `2×2` grid (`Public Speaking`, `Research & Writing`, `Community & Roles`, and owner-confirmed placeholder stall).
+- **Act V Moments (`#moments`):** Responsive `1 / 2 / 3`-column station hoarding gallery sourced from `public/events.json` (`<picture>` AVIF/WebP pairs framed in `--color-station-yellow`), opening a full-screen `<dialog>` Lightbox with Arrow keys, thumbnail strip, Escape close, focus trap, and touch swipe gestures.
 
 ---
 
