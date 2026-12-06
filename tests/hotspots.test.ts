@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { WORKSHOP_HOTSPOTS } from '../src/components/Workshop/hotspots';
+import { getHotspotVisualMode, WORKSHOP_HOTSPOTS } from '../src/components/Workshop/hotspots';
 
-describe('M4-T02 Workshop hotspot objects', () => {
+describe('M4-T02 / R1 Workshop hotspot objects', () => {
   it('defines all six project hotspots matching architecture JSON IDs and icon paths', () => {
     expect(WORKSHOP_HOTSPOTS.map((h) => h.id)).toEqual([
       'neurospeak',
@@ -25,5 +25,10 @@ describe('M4-T02 Workshop hotspot objects', () => {
       expect(spot.paths.length).toBeLessThanOrEqual(3);
       expect(spot.targetScale).toBeGreaterThan(1);
     }
+  });
+
+  it('selects wireframe icons in M4 and illustrated SVG props in R1', () => {
+    expect(getHotspotVisualMode(false)).toBe('icon');
+    expect(getHotspotVisualMode(true)).toBe('r1-prop');
   });
 });

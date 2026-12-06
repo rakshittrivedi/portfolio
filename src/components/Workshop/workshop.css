@@ -176,3 +176,44 @@
 :root[data-rev='r1'] .workshop-plaque::after {
   right: 0.38rem;
 }
+
+/* R1 Direction: Painted dark tungsten workshop scene, serif narration & motif */
+:root[data-rev='r1'] .workshop {
+  background-color: var(--color-ink-navy);
+}
+
+:root[data-rev='r1'] .workshop__room {
+  background: radial-gradient(ellipse 68% 58% at 50% 24%, rgba(240, 196, 138, 0.12), #07080b 75%);
+}
+
+:root[data-rev='r1'] .workshop__narration {
+  top: clamp(4.75rem, 9.5vh, 6rem);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  color: var(--color-ticket-cream);
+}
+
+:root[data-rev='r1'] .workshop__motif {
+  position: absolute;
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: clamp(3.75rem, 7vh, 4.75rem);
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(240, 196, 138, 0.45);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  :root[data-rev='r1'] .workshop__narration {
+    top: 4.5rem;
+    font-size: 0.98rem;
+  }
+
+  :root[data-rev='r1'] .workshop__motif {
+    display: none;
+  }
+}

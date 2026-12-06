@@ -1,3 +1,4 @@
+import chromeJson from '../../content/chrome.json';
 import type { StationArrivalDetail } from '../components/HUD/HUD';
 import type { PulseConfig } from '../components/TransitEngine/pulse';
 
@@ -77,6 +78,57 @@ export const NARRATION_WAYPOINTS: readonly NarrationWaypoint[] = [
     exitProgress: 0.72,
   },
 ];
+
+export const R1_STATIONS: readonly Station[] = [
+  {
+    id: chromeJson.stations[0]?.id ?? 'udaipur-platform',
+    name: chromeJson.stations[0]?.name ?? 'Udaipur Platform',
+    scrollProgress: 0.14,
+    pulseConfig: {
+      originX: 0.56,
+      originY: 0.54,
+      ...DEFAULT_PULSE_BASE,
+    },
+  },
+  {
+    id: chromeJson.stations[1]?.id ?? 'moonlit-viaduct',
+    name: chromeJson.stations[1]?.name ?? 'Moonlit Viaduct',
+    scrollProgress: 0.42,
+    pulseConfig: {
+      originX: 0.56,
+      originY: 0.54,
+      ...DEFAULT_PULSE_BASE,
+    },
+  },
+  {
+    id: chromeJson.stations[2]?.id ?? 'the-workshop',
+    name: chromeJson.stations[2]?.name ?? 'The Workshop',
+    scrollProgress: 0.7,
+    pulseConfig: {
+      originX: 0.56,
+      originY: 0.54,
+      ...DEFAULT_PULSE_BASE,
+    },
+  },
+  {
+    id: chromeJson.stations[3]?.id ?? 'control-cabin',
+    name: chromeJson.stations[3]?.name ?? 'Control Cabin',
+    scrollProgress: 0.94,
+    pulseConfig: {
+      originX: 0.56,
+      originY: 0.54,
+      ...DEFAULT_PULSE_BASE,
+      maxRadius: 1800,
+    },
+  },
+];
+
+/**
+ * Returns the Act I station sequence matching the active revision flag.
+ */
+export function getStationsForRevision(r1Enabled: boolean): readonly Station[] {
+  return r1Enabled ? R1_STATIONS : STATIONS;
+}
 
 /**
  * Builds the `stationArrival` event payload for a given station index.

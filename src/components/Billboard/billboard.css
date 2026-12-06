@@ -210,3 +210,221 @@
     opacity: 0;
   }
 }
+
+/* ==========================================================================
+   R1 Direction Override — 2.5D Obsidian Station Hoarding Composition
+   ========================================================================== */
+:root[data-rev='r1'] .billboard {
+  background-color: var(--color-ink-navy);
+  padding: clamp(5.25rem, 9vh, 6.25rem) clamp(1.25rem, 3.5vw, 3rem) clamp(4.25rem, 8vh, 5.25rem);
+}
+
+:root[data-rev='r1'] .billboard__station-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:root[data-rev='r1'] .billboard__hoarding {
+  inset: clamp(4.25rem, 7.5vh, 5rem) clamp(1rem, 3vw, 2.5rem) clamp(3.5rem, 6.5vh, 4.25rem);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(ellipse 46% 62% at 75% 18%, rgba(240, 196, 138, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 48% 54% at 24% 12%, rgba(240, 196, 138, 0.1) 0%, transparent 62%),
+    linear-gradient(
+      148deg,
+      rgba(13, 16, 23, 0.88) 0%,
+      rgba(7, 8, 11, 0.94) 68%,
+      rgba(11, 14, 20, 0.92) 100%
+    );
+  box-shadow:
+    0 32px 84px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(240, 196, 138, 0.16),
+    inset 0 0 96px rgba(0, 0, 0, 0.72);
+}
+
+:root[data-rev='r1'] .billboard__stage {
+  position: relative;
+  width: min(100%, 84rem);
+  min-height: min(76vh, 640px);
+  padding: clamp(1.5rem, 3.5vw, 3.25rem) clamp(1.25rem, 3.5vw, 3.25rem) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.95fr);
+  grid-template-rows: 1fr;
+  gap: 2rem;
+  align-items: end;
+}
+
+/* Editorial copy stacks cleanly in column 1 */
+:root[data-rev='r1'] .billboard__bio {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  z-index: 4;
+  gap: 0.95rem;
+  padding-bottom: clamp(1.25rem, 3vh, 2.25rem);
+  max-width: 62ch;
+}
+
+:root[data-rev='r1'] .billboard__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-station-yellow);
+}
+
+:root[data-rev='r1'] .billboard__kicker::before {
+  content: '';
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--color-station-yellow);
+  box-shadow: 0 0 10px var(--color-station-yellow);
+}
+
+:root[data-rev='r1'] .billboard__headline {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 4.1vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--color-white);
+  text-wrap: balance;
+}
+
+:root[data-rev='r1'] .billboard__bio-lead {
+  font-family: var(--font-body);
+  font-size: clamp(1.06rem, 1.5vw, 1.32rem);
+  line-height: 1.5;
+  color: var(--color-ticket-cream);
+  max-width: 52ch;
+}
+
+:root[data-rev='r1'] .billboard__captions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+:root[data-rev='r1'] .billboard__caption-card {
+  margin-left: var(--caption-offset, 0rem);
+  padding: 0.65rem 0.95rem;
+  border-left: 1px solid rgba(240, 196, 138, 0.32);
+  background: rgba(16, 20, 28, 0.56);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  max-width: 54ch;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-rev='r1'] .billboard__scroll-hint {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(240, 196, 138, 0.72);
+}
+
+/* Column 2: Oversized Name BEHIND the foreground Cutout Portrait */
+:root[data-rev='r1'] .billboard__title-wrap {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  justify-self: stretch;
+  z-index: 2;
+  text-align: center;
+  padding-bottom: clamp(4rem, 10vh, 7.5rem);
+  pointer-events: none;
+}
+
+:root[data-rev='r1'] .billboard__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.6rem, 7.8vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: rgba(244, 239, 230, 0.2);
+  -webkit-text-stroke: 1px rgba(240, 196, 138, 0.35);
+  text-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
+}
+
+:root[data-rev='r1'] .billboard__portrait {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  justify-self: center;
+  z-index: 4;
+  width: min(100%, 440px);
+  overflow: visible;
+}
+
+:root[data-rev='r1'] .billboard__portrait-img {
+  width: 100%;
+  max-height: min(68vh, 590px);
+  object-fit: contain;
+  object-position: bottom center;
+  mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.85) 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.85) 86%, transparent 100%);
+  filter: drop-shadow(0 22px 48px rgba(0, 0, 0, 0.88)) contrast(1.04);
+}
+
+:root[data-rev='r1'] .billboard__fg-silhouette {
+  position: absolute;
+  right: clamp(0.5rem, 2vw, 1.5rem);
+  bottom: clamp(3rem, 6vh, 4rem);
+  width: clamp(18px, 2vw, 34px);
+  height: 46vh;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(16, 20, 28, 0.92), rgba(7, 8, 11, 0.98));
+  border-left: 1px solid rgba(240, 196, 138, 0.2);
+  filter: blur(2.5px);
+  opacity: 0.72;
+}
+
+@media (max-width: 960px) {
+  :root[data-rev='r1'] .billboard__stage {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 1.25rem 0.75rem 0.5rem;
+    gap: 1.5rem;
+  }
+
+  :root[data-rev='r1'] .billboard__title-wrap,
+  :root[data-rev='r1'] .billboard__portrait,
+  :root[data-rev='r1'] .billboard__bio {
+    grid-column: 1;
+  }
+
+  :root[data-rev='r1'] .billboard__title-wrap {
+    grid-row: 1;
+    padding-bottom: 1.5rem;
+  }
+
+  :root[data-rev='r1'] .billboard__portrait {
+    grid-row: 1;
+    max-width: 270px;
+  }
+
+  :root[data-rev='r1'] .billboard__bio {
+    grid-row: 2;
+  }
+
+  :root[data-rev='r1'] .billboard__caption-card {
+    margin-left: 0;
+  }
+
+  :root[data-rev='r1'] .billboard__fg-silhouette {
+    display: none;
+  }
+}

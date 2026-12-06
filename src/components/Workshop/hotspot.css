@@ -103,3 +103,107 @@
     }
   }
 }
+
+/* ==========================================================================
+   R1 Direction Override — Illustrated Workbench Objects & Glow-on-Focus Labels
+   ========================================================================== */
+:root[data-rev='r1'] .workshop-hotspot {
+  min-width: 7.5rem;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  backdrop-filter: none;
+  gap: 0.35rem;
+}
+
+:root[data-rev='r1'] .workshop-hotspot__aura {
+  position: absolute;
+  inset: -14% -8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(240, 196, 138, 0.28) 0%,
+    rgba(95, 230, 255, 0.08) 48%,
+    transparent 72%
+  );
+  opacity: 0.25;
+  transform: scale(0.92);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-out-expo),
+    transform var(--dur-fast) var(--ease-out-expo);
+}
+
+:root[data-rev='r1'] .workshop-hotspot__prop {
+  position: relative;
+  z-index: 1;
+  width: clamp(5.25rem, 8.2vw, 7.25rem);
+  height: auto;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.85));
+  transition:
+    transform var(--dur-fast) var(--ease-out-expo),
+    filter var(--dur-fast) var(--ease-out-expo);
+}
+
+:root[data-rev='r1'] .workshop-hotspot__label {
+  position: relative;
+  z-index: 2;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(11, 14, 20, 0.88);
+  border: 1px solid rgba(240, 196, 138, 0.42);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ticket-cream);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out-expo),
+    transform var(--dur-fast) var(--ease-out-expo),
+    color var(--dur-fast) var(--ease-out-expo);
+}
+
+:root[data-rev='r1'] .workshop-hotspot:hover,
+:root[data-rev='r1'] .workshop-hotspot:focus-visible {
+  background: transparent;
+  border-color: transparent;
+}
+
+:root[data-rev='r1'] .workshop-hotspot:hover .workshop-hotspot__aura,
+:root[data-rev='r1'] .workshop-hotspot:focus-visible .workshop-hotspot__aura {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+:root[data-rev='r1'] .workshop-hotspot:hover .workshop-hotspot__prop,
+:root[data-rev='r1'] .workshop-hotspot:focus-visible .workshop-hotspot__prop {
+  transform: translateY(-4px) scale(1.05);
+  filter: drop-shadow(0 12px 26px rgba(240, 196, 138, 0.35));
+}
+
+:root[data-rev='r1'] .workshop-hotspot:hover .workshop-hotspot__label,
+:root[data-rev='r1'] .workshop-hotspot:focus-visible .workshop-hotspot__label {
+  opacity: 1;
+  transform: translateY(0);
+  color: var(--color-station-yellow);
+}
+
+/* Always keep project labels readable on touch / compact screens */
+@media (hover: none), (max-width: 767px) {
+  :root[data-rev='r1'] .workshop-hotspot__label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  :root[data-rev='r1'] .workshop__hotspots-zone {
+    padding-bottom: 4.5rem;
+  }
+
+  :root[data-rev='r1'] .workshop-hotspot__prop {
+    width: 4.5rem;
+  }
+}

@@ -1241,7 +1241,7 @@ Align visuals with the `eightythree-design.de` first-person railway direction, e
 
   Depends: R1-T06
 
-- [ ] **R1-T08** Revisit scenes behind `VITE_REV=r1` (Billboard, Transit, Workshop)
+- [x] **R1-T08** Revisit scenes behind `VITE_REV=r1` (Billboard, Transit, Workshop)
 
   Files: `src/components/Billboard/*`, `src/components/TransitEngine/*`, `src/components/Workshop/*`, `src/scenes/*`
 

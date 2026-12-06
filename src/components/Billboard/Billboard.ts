@@ -1,3 +1,4 @@
+import chromeJson from '../../../content/chrome.json';
 import { loadStory } from '../../lib/content';
 import { gsap, ScrollTrigger } from '../../lib/gsap';
 import {
@@ -7,6 +8,7 @@ import {
   type DepthLayer,
 } from '../../lib/parallax';
 import { prefersReducedMotion } from '../../lib/reduced-motion';
+import { isR1Enabled } from '../../lib/revision';
 import { DEPTH_COEFFICIENTS } from '../../lib/tokens';
 import './billboard.css';
 
@@ -46,6 +48,162 @@ function createSvgEl<K extends keyof SVGElementTagNameMap>(
     el.setAttribute(key, value);
   }
   return el;
+}
+
+/**
+ * Splits paragraph 1 into a two-sentence large editorial lead + remaining text.
+ */
+export function splitBillboardLeadSentences(paragraph: string): {
+  lead: string;
+  rest: string;
+} {
+  const trimmed = paragraph.trim();
+  if (!trimmed) {
+    return { lead: '', rest: '' };
+  }
+  const sentenceMatches = trimmed.match(/[^.!?]+[.!?]+(?:\s+|$)/g);
+  if (!sentenceMatches || sentenceMatches.length <= 2) {
+    return { lead: trimmed, rest: '' };
+  }
+  const lead = `${sentenceMatches[0] ?? ''}${sentenceMatches[1] ?? ''}`.trim();
+  const rest = trimmed.slice(lead.length).trim();
+  return { lead, rest };
+}
+
+function createR1StationBackdropSvg(): SVGSVGElement {
+  const svg = createSvgEl('svg', {
+    class: 'billboard__station-svg',
+    viewBox: '0 0 1440 900',
+    preserveAspectRatio: 'xMidYMid slice',
+    'aria-hidden': 'true',
+  });
+
+  const defs = createSvgEl('defs', {});
+  const skyGrad = createSvgEl('linearGradient', {
+    id: 'r1-station-sky',
+    x1: '0%',
+    y1: '0%',
+    x2: '0%',
+    y2: '100%',
+  });
+  skyGrad.append(
+    createSvgEl('stop', { offset: '0%', 'stop-color': '#050609' }),
+    createSvgEl('stop', { offset: '55%', 'stop-color': '#0a0d14' }),
+    createSvgEl('stop', { offset: '100%', 'stop-color': '#07080b' }),
+  );
+
+  const lampGlowLeft = createSvgEl('radialGradient', {
+    id: 'r1-lamp-glow-left',
+    cx: '30%',
+    cy: '8%',
+    r: '52%',
+  });
+  lampGlowLeft.append(
+    createSvgEl('stop', { offset: '0%', 'stop-color': '#f0c48a', 'stop-opacity': '0.28' }),
+    createSvgEl('stop', { offset: '42%', 'stop-color': '#f0c48a', 'stop-opacity': '0.09' }),
+    createSvgEl('stop', { offset: '100%', 'stop-color': '#07080b', 'stop-opacity': '0' }),
+  );
+
+  const lampGlowRight = createSvgEl('radialGradient', {
+    id: 'r1-lamp-glow-right',
+    cx: '74%',
+    cy: '14%',
+    r: '56%',
+  });
+  lampGlowRight.append(
+    createSvgEl('stop', { offset: '0%', 'stop-color': '#f4d1a0', 'stop-opacity': '0.32' }),
+    createSvgEl('stop', { offset: '48%', 'stop-color': '#c7894a', 'stop-opacity': '0.1' }),
+    createSvgEl('stop', { offset: '100%', 'stop-color': '#07080b', 'stop-opacity': '0' }),
+  );
+
+  defs.append(skyGrad, lampGlowLeft, lampGlowRight);
+
+  // Night canvas + dual sodium lamp atmospheric cones
+  svg.append(
+    defs,
+    createSvgEl('rect', { width: '1440', height: '900', fill: 'url(#r1-station-sky)' }),
+    createSvgEl('rect', { width: '1440', height: '900', fill: 'url(#r1-lamp-glow-left)' }),
+    createSvgEl('rect', { width: '1440', height: '900', fill: 'url(#r1-lamp-glow-right)' }),
+  );
+
+  // Perspective railway canopy girders & horizon platform lines
+  const canopyGroup = createSvgEl('g', {
+    fill: 'none',
+    stroke: 'rgba(236, 228, 212, 0.08)',
+    'stroke-width': '1',
+  });
+  const girders = [
+    'M 0 110 L 980 420',
+    'M 340 0 L 980 420',
+    'M 1440 90 L 980 420',
+    'M 0 640 L 980 420',
+    'M 1440 720 L 980 420',
+    'M 120 720 L 1360 720',
+    'M 210 190 Q 720 120 1260 190',
+    'M 280 265 Q 720 210 1180 265',
+  ];
+  for (const d of girders) {
+    canopyGroup.appendChild(createSvgEl('path', { d }));
+  }
+
+  // Subtle Mewar arch silhouette & station clock tower outline on horizon
+  const silhouette = createSvgEl('path', {
+    d: 'M 0 580 L 140 580 L 160 548 C 185 520 215 520 240 548 L 260 580 L 1160 580 L 1190 540 L 1220 510 L 1250 540 L 1280 580 L 1440 580 L 1440 900 L 0 900 Z',
+    fill: 'rgba(10, 12, 18, 0.72)',
+    stroke: 'rgba(240, 196, 138, 0.1)',
+    'stroke-width': '1',
+  });
+
+  svg.append(canopyGroup, silhouette);
+  return svg;
+}
+
+function createR1HoardingFrameSvg(): SVGSVGElement {
+  const svg = createSvgEl('svg', {
+    class: 'billboard__frame-svg',
+    viewBox: '0 0 1200 720',
+    preserveAspectRatio: 'none',
+    'aria-hidden': 'true',
+  });
+
+  // Architectural recessed bronze frame with overhead station lamp brackets
+  svg.append(
+    createSvgEl('rect', {
+      x: '14',
+      y: '14',
+      width: '1172',
+      height: '692',
+      rx: '8',
+      fill: 'none',
+      stroke: 'rgba(240, 196, 138, 0.28)',
+      'stroke-width': '1.5',
+    }),
+    createSvgEl('rect', {
+      x: '24',
+      y: '24',
+      width: '1152',
+      height: '672',
+      rx: '4',
+      fill: 'none',
+      stroke: 'rgba(255, 255, 255, 0.06)',
+      'stroke-width': '1',
+    }),
+    // Left and right gooseneck hoarding lamp hoods
+    createSvgEl('path', {
+      d: 'M 290 14 L 310 0 M 268 18 L 332 18 L 320 8 L 280 8 Z',
+      fill: 'rgba(240, 196, 138, 0.35)',
+      stroke: 'rgba(240, 196, 138, 0.55)',
+      'stroke-width': '1',
+    }),
+    createSvgEl('path', {
+      d: 'M 890 14 L 910 0 M 868 18 L 932 18 L 920 8 L 880 8 Z',
+      fill: 'rgba(240, 196, 138, 0.35)',
+      stroke: 'rgba(240, 196, 138, 0.55)',
+      'stroke-width': '1',
+    }),
+  );
+
+  return svg;
 }
 
 function createBrickWallSvg(): SVGSVGElement {
@@ -197,25 +355,26 @@ export interface BillboardHandle {
  * Mounts the 2.5D parallax Home Base Billboard (Prologue) inside `container`.
  */
 export function mountBillboard(container: HTMLElement): BillboardHandle {
+  const r1 = isR1Enabled();
   const section = document.createElement('section');
   section.className = 'billboard';
   section.id = 'prologue';
   section.setAttribute('aria-labelledby', 'billboard-owner-name');
 
-  // Layer 0: Platform wall texture
+  // Layer 0: Platform backdrop (R1 obsidian night station vs M4 brick wall)
   const wallLayer = document.createElement('div');
   wallLayer.className = 'billboard-layer billboard__wall';
-  wallLayer.appendChild(createBrickWallSvg());
+  wallLayer.appendChild(r1 ? createR1StationBackdropSvg() : createBrickWallSvg());
 
-  // Layer 1-2: Hoarding shadow + yellow frame
+  // Layer 1-2: Hoarding shadow + architectural frame
   const hoardingLayer = document.createElement('div');
   hoardingLayer.className = 'billboard-layer billboard__hoarding';
-  hoardingLayer.appendChild(createHoardingFrameSvg());
+  hoardingLayer.appendChild(r1 ? createR1HoardingFrameSvg() : createHoardingFrameSvg());
 
   const stage = document.createElement('div');
   stage.className = 'billboard__stage';
 
-  // Layer 3: Name type
+  // Layer 3: Name type (behind head in R1, across top in M4)
   const nameLayer = document.createElement('div');
   nameLayer.className = 'billboard-layer billboard__title-wrap';
   const heading = document.createElement('h1');
@@ -228,15 +387,39 @@ export function mountBillboard(container: HTMLElement): BillboardHandle {
   const bioLayer = document.createElement('div');
   bioLayer.className = 'billboard-layer billboard__bio';
 
-  const statusNote = document.createElement('p');
-  statusNote.className = 'billboard__bio-paragraph';
-  statusNote.textContent = 'Loading story...';
-  bioLayer.appendChild(statusNote);
+  if (r1) {
+    const kicker = document.createElement('p');
+    kicker.className = 'billboard__kicker';
+    kicker.textContent = `${chromeJson.stations[0]?.code ?? '01'} · ${chromeJson.stations[0]?.name ?? 'Udaipur Platform'}`;
+
+    const headline = document.createElement('p');
+    headline.className = 'billboard__headline';
+    headline.textContent = chromeJson.hero.headline;
+
+    const leadPlaceholder = document.createElement('p');
+    leadPlaceholder.className = 'billboard__bio-lead';
+    leadPlaceholder.textContent = 'Loading story...';
+
+    bioLayer.append(kicker, headline, leadPlaceholder);
+  } else {
+    const statusNote = document.createElement('p');
+    statusNote.className = 'billboard__bio-paragraph';
+    statusNote.textContent = 'Loading story...';
+    bioLayer.appendChild(statusNote);
+  }
 
   // Layer 5: Cutout photo + scroll-linked lens glint
   const portraitLayer = createPortraitNode();
 
   stage.append(nameLayer, bioLayer, portraitLayer);
+
+  // Foreground platform steel stanchion / handrail depth silhouette for R1 2.5D depth
+  let fgDepthLayer: HTMLElement | null = null;
+  if (r1) {
+    fgDepthLayer = document.createElement('div');
+    fgDepthLayer.className = 'billboard-layer billboard__fg-silhouette';
+    fgDepthLayer.setAttribute('aria-hidden', 'true');
+  }
 
   // Layer 6: Light sweep (fixed to frame)
   const sweepLayer = document.createElement('div');
@@ -249,7 +432,11 @@ export function mountBillboard(container: HTMLElement): BillboardHandle {
   grainLayer.setAttribute('aria-hidden', 'true');
   grainLayer.appendChild(createGrainOverlaySvg());
 
-  section.append(wallLayer, hoardingLayer, stage, sweepLayer, grainLayer);
+  if (fgDepthLayer) {
+    section.append(wallLayer, hoardingLayer, stage, fgDepthLayer, sweepLayer, grainLayer);
+  } else {
+    section.append(wallLayer, hoardingLayer, stage, sweepLayer, grainLayer);
+  }
   container.appendChild(section);
 
   let active = true;
@@ -262,6 +449,45 @@ export function mountBillboard(container: HTMLElement): BillboardHandle {
       if (paragraphs.length === 0) {
         return;
       }
+
+      if (r1) {
+        const kicker = document.createElement('p');
+        kicker.className = 'billboard__kicker';
+        kicker.textContent = `${chromeJson.stations[0]?.code ?? '01'} · ${chromeJson.stations[0]?.name ?? 'Udaipur Platform'}`;
+
+        const headline = document.createElement('p');
+        headline.className = 'billboard__headline';
+        headline.textContent = chromeJson.hero.headline;
+
+        const [firstPara = '', ...otherParas] = paragraphs;
+        const { lead, rest } = splitBillboardLeadSentences(firstPara);
+
+        const leadEl = document.createElement('p');
+        leadEl.className = 'billboard__bio-lead';
+        leadEl.textContent = lead;
+
+        const captionsWrap = document.createElement('div');
+        captionsWrap.className = 'billboard__captions';
+
+        const captionTexts = [rest, ...otherParas].filter((t) => t.length > 0);
+        const offsets = [0, 1.35, 0.55, 1.85];
+        captionTexts.forEach((text, idx) => {
+          const card = document.createElement('p');
+          card.className = 'billboard__caption-card';
+          card.dataset.captionDepth = String((idx % 3) + 1);
+          card.style.setProperty('--caption-offset', `${offsets[idx % offsets.length] ?? 0}rem`);
+          card.textContent = text;
+          captionsWrap.appendChild(card);
+        });
+
+        const promptEl = document.createElement('p');
+        promptEl.className = 'billboard__scroll-hint';
+        promptEl.textContent = chromeJson.hero.tagline;
+
+        bioLayer.replaceChildren(kicker, headline, leadEl, captionsWrap, promptEl);
+        return;
+      }
+
       const nodes = paragraphs.map((text, idx) => {
         const p = document.createElement('p');
         p.className = 'billboard__bio-paragraph';
@@ -273,16 +499,30 @@ export function mountBillboard(container: HTMLElement): BillboardHandle {
     })
     .catch(() => {
       if (active) {
-        statusNote.textContent = '';
+        const fallbackNode = bioLayer.querySelector<HTMLElement>(
+          '.billboard__bio-paragraph, .billboard__bio-lead',
+        );
+        if (fallbackNode) {
+          fallbackNode.textContent = '';
+        }
       }
     });
 
   const depthLayers: DepthLayer[] = [
     { el: wallLayer, depthX: DEPTH_COEFFICIENTS.bg, depthY: DEPTH_COEFFICIENTS.bg },
     { el: hoardingLayer, depthX: DEPTH_COEFFICIENTS.mid1, depthY: DEPTH_COEFFICIENTS.mid1 },
-    { el: nameLayer, depthX: DEPTH_COEFFICIENTS.mid2, depthY: DEPTH_COEFFICIENTS.mid2 },
+    { el: nameLayer, depthX: DEPTH_COEFFICIENTS.mid1 * 1.15, depthY: DEPTH_COEFFICIENTS.mid1 },
     { el: bioLayer, depthX: DEPTH_COEFFICIENTS.mid2 * 1.4, depthY: DEPTH_COEFFICIENTS.mid2 * 1.4 },
     { el: portraitLayer, depthX: DEPTH_COEFFICIENTS.near, depthY: DEPTH_COEFFICIENTS.near },
+    ...(fgDepthLayer
+      ? [
+          {
+            el: fgDepthLayer,
+            depthX: DEPTH_COEFFICIENTS.near * 1.45,
+            depthY: DEPTH_COEFFICIENTS.near * 1.45,
+          },
+        ]
+      : []),
   ];
 
   const stopMouse = initMouseParallax(depthLayers);

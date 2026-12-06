@@ -2,6 +2,7 @@ import { STATION_ARRIVAL_EVENT, type StationArrivalDetail } from '../HUD/HUD';
 import { loadStory } from '../../lib/content';
 import { gsap, ScrollTrigger } from '../../lib/gsap';
 import { prefersReducedMotion } from '../../lib/reduced-motion';
+import { isR1Enabled } from '../../lib/revision';
 import { pushCamera } from './camera';
 import { mountHotspots, type HotspotsHandle } from './hotspots';
 import { mountWorkshopPanel, type WorkshopPanelHandle } from './Panel';
@@ -35,6 +36,180 @@ function createSvgElement<K extends keyof SVGElementTagNameMap>(
     el.setAttribute(k, v);
   }
   return el;
+}
+
+function createR1PaintedRoomSvg(): SVGSVGElement {
+  const svg = createSvgElement('svg', {
+    class: 'workshop__blueprint workshop__painted-room',
+    viewBox: '0 0 1600 900',
+    preserveAspectRatio: 'xMidYMid slice',
+    'aria-hidden': 'true',
+  });
+
+  const defs = createSvgElement('defs', {});
+
+  const wallGrad = createSvgElement('linearGradient', {
+    id: 'r1-ws-wall',
+    x1: '0%',
+    y1: '0%',
+    x2: '0%',
+    y2: '100%',
+  });
+  wallGrad.append(
+    createSvgElement('stop', { offset: '0%', 'stop-color': '#08090d' }),
+    createSvgElement('stop', { offset: '55%', 'stop-color': '#11131a' }),
+    createSvgElement('stop', { offset: '100%', 'stop-color': '#090a0e' }),
+  );
+
+  const pendantCone = createSvgElement('radialGradient', {
+    id: 'r1-ws-cone',
+    cx: '50%',
+    cy: '8%',
+    r: '68%',
+  });
+  pendantCone.append(
+    createSvgElement('stop', { offset: '0%', 'stop-color': '#f4c788', 'stop-opacity': '0.32' }),
+    createSvgElement('stop', { offset: '38%', 'stop-color': '#d9954c', 'stop-opacity': '0.12' }),
+    createSvgElement('stop', { offset: '75%', 'stop-color': '#0b0d12', 'stop-opacity': '0.02' }),
+    createSvgElement('stop', { offset: '100%', 'stop-color': '#07080b', 'stop-opacity': '0' }),
+  );
+
+  const benchWood = createSvgElement('linearGradient', {
+    id: 'r1-ws-bench',
+    x1: '0%',
+    y1: '0%',
+    x2: '0%',
+    y2: '100%',
+  });
+  benchWood.append(
+    createSvgElement('stop', { offset: '0%', 'stop-color': '#2b211a' }),
+    createSvgElement('stop', { offset: '45%', 'stop-color': '#1d1612' }),
+    createSvgElement('stop', { offset: '100%', 'stop-color': '#120e0c' }),
+  );
+
+  const benchEdge = createSvgElement('linearGradient', {
+    id: 'r1-ws-edge',
+    x1: '0%',
+    y1: '0%',
+    x2: '0%',
+    y2: '100%',
+  });
+  benchEdge.append(
+    createSvgElement('stop', { offset: '0%', 'stop-color': '#493728' }),
+    createSvgElement('stop', { offset: '100%', 'stop-color': '#17110d' }),
+  );
+
+  defs.append(wallGrad, pendantCone, benchWood, benchEdge);
+
+  svg.append(
+    defs,
+    // Background studio walls
+    createSvgElement('rect', { width: '1600', height: '900', fill: 'url(#r1-ws-wall)' }),
+    // Atmospheric pendant lamp glow pouring down across shelf and bench
+    createSvgElement('rect', { width: '1600', height: '900', fill: 'url(#r1-ws-cone)' }),
+    // Soft side wall perspective planes
+    createSvgElement('path', {
+      d: 'M 0 0 L 135 90 L 135 615 L 0 700 Z',
+      fill: 'rgba(5, 6, 9, 0.52)',
+      stroke: 'rgba(240, 196, 138, 0.08)',
+      'stroke-width': '1',
+    }),
+    createSvgElement('path', {
+      d: 'M 1600 0 L 1465 90 L 1465 615 L 1600 700 Z',
+      fill: 'rgba(5, 6, 9, 0.52)',
+      stroke: 'rgba(240, 196, 138, 0.08)',
+      'stroke-width': '1',
+    }),
+    // Ceiling cord + warm brass pendant shade
+    createSvgElement('path', {
+      d: 'M 800 0 L 800 44 M 748 64 L 774 42 L 826 42 L 852 64 Z',
+      fill: '#231c15',
+      stroke: 'rgba(240, 196, 138, 0.58)',
+      'stroke-width': '1.5',
+    }),
+    createSvgElement('ellipse', {
+      cx: '800',
+      cy: '65',
+      rx: '46',
+      ry: '7',
+      fill: 'rgba(255, 226, 176, 0.72)',
+    }),
+    // Solid timber shelf + cast brackets (beneath enamel plaques)
+    createSvgElement('rect', {
+      x: '380',
+      y: '274',
+      width: '840',
+      height: '16',
+      rx: '2',
+      fill: 'url(#r1-ws-edge)',
+      stroke: 'rgba(240, 196, 138, 0.34)',
+      'stroke-width': '1',
+    }),
+    createSvgElement('path', {
+      d: 'M 455 290 L 455 322 M 455 304 L 478 290 M 1145 290 L 1145 322 M 1145 304 L 1122 290',
+      stroke: 'rgba(240, 196, 138, 0.3)',
+      'stroke-width': '2',
+      fill: 'none',
+    }),
+    // Acoustic dark tool wall panel behind instruments with subtle oscilloscope motif trace ("the tingle")
+    createSvgElement('rect', {
+      x: '190',
+      y: '335',
+      width: '1220',
+      height: '250',
+      rx: '6',
+      fill: 'rgba(13, 16, 22, 0.72)',
+      stroke: 'rgba(240, 196, 138, 0.12)',
+      'stroke-width': '1',
+    }),
+    // Decorative tool wires & bench notebook silhouettes
+    createSvgElement('path', {
+      d: 'M 250 365 Q 310 420 355 390 M 1260 370 Q 1315 430 1370 385',
+      fill: 'none',
+      stroke: 'rgba(95, 230, 255, 0.16)',
+      'stroke-width': '1.4',
+    }),
+    // Timber studio workbench top bevel + front apron
+    createSvgElement('polygon', {
+      points: '105,606 1495,606 1575,686 25,686',
+      fill: 'url(#r1-ws-bench)',
+      stroke: 'rgba(240, 196, 138, 0.36)',
+      'stroke-width': '1.5',
+    }),
+    createSvgElement('rect', {
+      x: '25',
+      y: '686',
+      width: '1550',
+      height: '22',
+      fill: 'url(#r1-ws-edge)',
+    }),
+    createSvgElement('rect', {
+      x: '45',
+      y: '708',
+      width: '1510',
+      height: '192',
+      fill: '#080707',
+    }),
+    // Subtle bench props: coiled wire & desk lamp bounce highlight
+    createSvgElement('ellipse', {
+      cx: '800',
+      cy: '646',
+      rx: '520',
+      ry: '34',
+      fill: 'rgba(240, 196, 138, 0.08)',
+    }),
+    // Small tactile waveform engraving in corner ("the tingle")
+    createSvgElement('path', {
+      d: 'M 1220 564 L 1254 564 L 1264 553 L 1273 576 L 1284 548 L 1295 570 L 1304 564 L 1350 564',
+      fill: 'none',
+      stroke: 'rgba(240, 196, 138, 0.28)',
+      'stroke-width': '1.5',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+    }),
+  );
+
+  return svg;
 }
 
 function createRoomBlueprintSvg(): SVGSVGElement {
@@ -178,6 +353,7 @@ export interface WorkshopHandle {
  * design.md § 11.3 grain overlay, and ScrollTrigger entry narration.
  */
 export function mountWorkshop(container: HTMLElement): WorkshopHandle {
+  const r1 = isR1Enabled();
   const section = document.createElement('section');
   section.id = 'act-2';
   section.className = 'workshop';
@@ -187,7 +363,7 @@ export function mountWorkshop(container: HTMLElement): WorkshopHandle {
   const room = document.createElement('div');
   room.className = 'workshop__room';
 
-  const blueprint = createRoomBlueprintSvg();
+  const blueprint = r1 ? createR1PaintedRoomSvg() : createRoomBlueprintSvg();
 
   const shelfZone = document.createElement('div');
   shelfZone.className = 'workshop__shelf-zone';
@@ -205,12 +381,19 @@ export function mountWorkshop(container: HTMLElement): WorkshopHandle {
   narrationEl.className = 'workshop__narration';
   narrationEl.textContent = WORKSHOP_FALLBACK_NARRATION;
 
+  if (r1) {
+    const motifBadge = document.createElement('p');
+    motifBadge.className = 'workshop__motif';
+    motifBadge.textContent = '03 · THE TINGLE AT THE BACK OF THE NECK';
+    room.appendChild(motifBadge);
+  }
+
   section.append(room, grain, narrationEl);
 
   const panel = mountWorkshopPanel(section, {
     roomEl: room,
     onClose: () => {
-      dispatchHudStation('The Workshop', 'Everywhere');
+      dispatchHudStation('The Workshop', r1 ? 'Control Cabin' : 'Everywhere');
     },
   });
 

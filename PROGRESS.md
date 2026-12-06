@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** R1 Revision (In Progress — Step 5c Scenes behind `VITE_REV=r1`)
+- **Current Milestone:** R1 Revision (In Progress — Step 6 Verification & Visual Diff under `VITE_REV=r1`)
 - **Active Branch:** `revision/r1-direction` (branched from tag `m4-baseline` at `6dbcdeb`)
-- **Last Completed Task ID:** `R1-T07` (Loader ticket copy, integrated HUD telemetry rail, and brass/enamel plaques under `VITE_REV=r1`)
-- **Next Task ID:** `R1-T08` (Scene overhaul under `VITE_REV=r1`: Billboard 2.5D hoarding, Transit first-person perspective, Workshop painted room & hotspots)
+- **Last Completed Task ID:** `R1-T08` (Scene overhaul under `VITE_REV=r1`: 2.5D obsidian lit hoarding, first-person railway perspective, painted workshop & glowing object hotspots)
+- **Next Task ID:** `R1-T10` (R1 visual diff across 390/768/1280/1920, M4 preservation verification, reduced-motion, and Lighthouse audit)
 
 ## Source of Truth Verified
 - `/requirements.md`

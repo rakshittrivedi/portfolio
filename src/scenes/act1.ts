@@ -3,6 +3,7 @@ import { mountNarration } from '../components/TransitEngine/Narration';
 import { mountPaintFloodLayer } from '../components/TransitEngine/paintFlood';
 import { mountParticlesLayer } from '../components/TransitEngine/particles';
 import { mountPulseLayer, type PulseConfig } from '../components/TransitEngine/pulse';
+import { mountR1Corridor } from '../components/TransitEngine/r1Corridor';
 import { mountSilhouettes } from '../components/TransitEngine/silhouettes';
 import { mountSkyLayer } from '../components/TransitEngine/sky';
 import { mountWindowReflection } from '../components/TransitEngine/window';
@@ -10,10 +11,11 @@ import {
   createStationArrivalDetail,
   findCrossedIndices,
   getActiveNarrationIndex,
+  getStationsForRevision,
   NARRATION_WAYPOINTS,
-  STATIONS,
 } from '../data/stations';
 import { ScrollTrigger } from '../lib/gsap';
+import { isR1Enabled } from '../lib/revision';
 
 export const ACT1_SCROLL_VIEWPORTS = 6;
 export const ACT1_NARRATION_EVENT = 'act1NarrationTrigger';
@@ -65,11 +67,15 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
   section.appendChild(stage);
   mainContainer.appendChild(section);
 
-  const sky = mountSkyLayer(stage);
-  const silhouettes = mountSilhouettes(stage);
-  const pulseLayer = mountPulseLayer(stage);
-  const paintFlood = mountPaintFloodLayer(stage);
-  const particles = mountParticlesLayer(stage);
+  const r1 = isR1Enabled();
+  const activeStations = getStationsForRevision(r1);
+
+  const sky = r1 ? null : mountSkyLayer(stage);
+  const silhouettes = r1 ? null : mountSilhouettes(stage);
+  const pulseLayer = r1 ? null : mountPulseLayer(stage);
+  const paintFlood = r1 ? null : mountPaintFloodLayer(stage);
+  const particles = r1 ? null : mountParticlesLayer(stage);
+  const r1Corridor = r1 ? mountR1Corridor(stage) : null;
   const narration = mountNarration(stage);
   const windowOverlay = mountWindowReflection(stage);
 
@@ -77,10 +83,10 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
   let arrivalToken = 0;
   let activeNarration = -1;
   let destroyed = false;
-  const stationThresholds = STATIONS.map((s) => s.scrollProgress);
+  const stationThresholds = activeStations.map((s) => s.scrollProgress);
 
   const runStationArrival = async (stationIndex: number): Promise<void> => {
-    const station = STATIONS[stationIndex];
+    const station = activeStations[stationIndex];
     if (!station || destroyed) {
       return;
     }
@@ -90,19 +96,23 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
     const height = stage.clientHeight || (typeof window !== 'undefined' ? window.innerHeight : 720);
     const dynamicMaxRadius = Math.hypot(width, height) * 1.1;
 
-    const scaledConfig: PulseConfig = {
-      ...station.pulseConfig,
-      maxRadius: dynamicMaxRadius > 0 ? dynamicMaxRadius : station.pulseConfig.maxRadius,
-    };
+    if (r1Corridor) {
+      r1Corridor.showStationPlate(station.name, stationIndex);
+    } else if (pulseLayer && paintFlood) {
+      const scaledConfig: PulseConfig = {
+        ...station.pulseConfig,
+        maxRadius: dynamicMaxRadius > 0 ? dynamicMaxRadius : station.pulseConfig.maxRadius,
+      };
 
-    await pulseLayer.triggerPulse(scaledConfig);
-    if (destroyed || token !== arrivalToken) {
-      return;
+      await pulseLayer.triggerPulse(scaledConfig);
+      if (destroyed || token !== arrivalToken) {
+        return;
+      }
+
+      void paintFlood.triggerFlood(stationIndex);
     }
 
-    void paintFlood.triggerFlood(stationIndex);
-
-    const detail = createStationArrivalDetail(STATIONS, stationIndex);
+    const detail = createStationArrivalDetail(activeStations, stationIndex);
     if (detail && typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent(STATION_ARRIVAL_EVENT, { detail }));
     }
@@ -110,8 +120,12 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
 
   const setProgress = (progress: number): void => {
     const clamped = Math.max(0, Math.min(1, progress));
-    sky.setProgress(clamped);
-    silhouettes.setProgress(clamped);
+    if (r1Corridor) {
+      r1Corridor.setProgress(clamped);
+    } else {
+      sky?.setProgress(clamped);
+      silhouettes?.setProgress(clamped);
+    }
     windowOverlay.setProgress(clamped);
 
     const crossed = findCrossedIndices(lastProgress, clamped, stationThresholds);
@@ -166,11 +180,12 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
       trigger.kill();
       windowOverlay.destroy();
       narration.destroy();
-      particles.destroy();
-      paintFlood.destroy();
-      pulseLayer.destroy();
-      silhouettes.destroy();
-      sky.destroy();
+      r1Corridor?.destroy();
+      particles?.destroy();
+      paintFlood?.destroy();
+      pulseLayer?.destroy();
+      silhouettes?.destroy();
+      sky?.destroy();
       section.remove();
     },
   };

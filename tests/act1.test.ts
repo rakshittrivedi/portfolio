@@ -3,7 +3,9 @@ import {
   createStationArrivalDetail,
   findCrossedIndices,
   getActiveNarrationIndex,
+  getStationsForRevision,
   NARRATION_WAYPOINTS,
+  R1_STATIONS,
   STATIONS,
 } from '../src/data/stations';
 import { ACT1_SCROLL_VIEWPORTS, computeAct1ScrollDistancePx } from '../src/scenes/act1';
@@ -49,5 +51,16 @@ describe('M3-T07 station waypoints & act1 engine', () => {
 
     expect(ACT1_SCROLL_VIEWPORTS).toBe(6);
     expect(computeAct1ScrollDistancePx(800)).toBe(4800);
+  });
+
+  it('returns R1 station route cleanly when R1 revision is active', () => {
+    expect(getStationsForRevision(false)).toBe(STATIONS);
+    expect(getStationsForRevision(true)).toBe(R1_STATIONS);
+    expect(R1_STATIONS.map((s) => s.name)).toEqual([
+      'Udaipur Platform',
+      'Moonlit Viaduct',
+      'The Workshop',
+      'Control Cabin',
+    ]);
   });
 });
