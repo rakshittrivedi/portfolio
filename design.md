@@ -176,7 +176,7 @@ Station waypoints along the **Neighbourhood Express** journey (aligned with `con
 
 Rather than side-scrolling flat colour washes, Act I looks **forward through the night-train coach window** down converging rails into obsidian horizon mist:
 
-- **Primary Engine (`r1Transit3d.ts`):** Dynamically lazy-loaded Three.js WebGL scene (`FogExp2`, twin metallic steel rails, instanced wooden/concrete sleepers, broad-gauge Indian OHE traction catenary portals, sculpted masonry viaduct arches & Mewar palace chhatri ridges on the horizon, sodium/rose/cyan/emerald point-light lamp booms, atmospheric embers, velocity-linked camera lean, and pointer-driven interior window head-shift). Zero cost on initial Hero LCP.
+- **Architectural Wireframe Engine (`r1Transit3d.ts`):** Pure code-drawn Three.js WebGL scene (`#07080b` void + `FogExp2`, luminous twin steel rail lines, batched wireframe sleepers, broad-gauge Indian OHE traction portal frames, curved wireframe viaduct arches & Aravalli horizon ridge lines, subtle moon/sodium halo sprites, kinetic hairline speed streaks, and pointer-driven window parallax). Zero bulky solid meshes and zero background raster images.
 - **Resilient Fallback (`r1Corridor.ts`):** Matching 2D Canvas 1-point perspective renderer activated automatically if WebGL is unavailable or disabled.
 - **Workshop Motif ("the tingle"):** The subtle perceptual "tingle at the back of the neck" waveform survives exclusively inside the Act II Workshop room motif, while Act I keeps uncluttered wide-screen vistas alternating with editorial left-column `Newsreader` italic narration.
 
@@ -447,66 +447,22 @@ Script logic:
 
 SVG `feTurbulence` filter, `type="fractalNoise"`, `baseFrequency="0.65"`, `numOctaves="3"`, composited with `feColorMatrix` to alpha-only, applied at `4%` opacity on a full-viewport overlay element. No animated grain (performance).
 
-### 11.4  Scene Layer Lists and Generation Prompts
+### 11.4  Code-First Scene Integrity (Obsidian Void & Architectural Lines)
 
-#### Prologue – Home Base
+All architectural environments across the entire scroll journey are drawn cleanly in code (procedural SVG + Canvas 2D + Three.js WebGL wireframe lines on Obsidian `#07080b` void) rather than decorative AI/raster background images. Raster photographs are reserved strictly for authentic human moments:
 
-| Layer | Placeholder | Final Art Direction |
-|-------|-------------|---------------------|
-| Platform wall | SVG repeating brick SVG pattern, desaturated warm tone | Illustrated: aged Indian railway station platform wall, ochre plaster, faded paint markings, waist-height yellow line. Painterly. Dark. |
-| Hoarding frame | SVG thick rectangle, yellow stroke | Same as placeholder (structural) |
-| Owner cutout | `assets/source/people/sunglasses.png` | Owner-supplied |
-| Light sweep | CSS gradient | No illustration needed |
+- **Owner Portraits:** `assets/source/people/sunglasses.png` (Prologue hoarding) and `assets/source/people/open-face.png` (Epilogue dawn platform).
+- **Event Photography:** Verified event sets in `public/events/` rendered inside Act V Moments & Lightbox.
 
-Generation prompt (platform wall, if AI-generated): `Cinematic wide-angle view of an Indian railway station platform wall at night. Aged ochre plaster, faded yellow cautionary stripe, peeling paint. Dark atmospheric lighting, shallow depth of field. No people, no text, no logos. Painterly style, muted warm palette.`
-
-#### Act I – Transit Night
-
-| Layer | Placeholder | Final Art Direction |
-|-------|-------------|---------------------|
-| Sky | Canvas gradient | No illustration needed |
-| Far silhouettes | SVG path, single colour `#1a2535` | Illustrated: low-contrast rolling hills, faint city skyline silhouette, single-stroke line-art, white on transparent. |
-| Mid silhouettes | SVG paths | Telegraph poles, trees (jacaranda profile), all single-stroke line-art |
-| Near foreground | SVG paths | Track-side fence, platform edge glimpse |
-| Dust particles | Canvas | No illustration needed |
-| Rain particles (optional) | Canvas | No illustration needed |
-
-Generation prompt (far silhouettes, if AI-generated): `Minimal single-stroke white line-art on transparent background. Rolling hills with distant city silhouette. Indian landscape at night. Silhouette only, no fill, no texture, vector-clean. Suitable for SVG path conversion.`
-
-#### Act I Station Arrival (Paint Flood)
-
-| Layer | Placeholder | Final Art Direction |
-|-------|-------------|---------------------|
-| Painted scene overlay | Coloured canvas fill | Illustrated: a warm painted dusk scene of the arriving station; loose impressionistic brushwork; dominant warm amber and teal; no text. |
-
-Generation prompt: `Impressionistic painting of an Indian railway station platform at dusk. Warm amber platform lights, teal shadows, loose painterly brushwork. No people, no text. Rectangular crop 16:9. Transparent edges for compositing.`
-
-#### Act II – Workshop
-
-| Layer | Placeholder | Final Art Direction |
-|-------|-------------|---------------------|
-| Room walls | CSS flat colour `#1a1210` | Illustrated: interior of a dimly lit workshop. Brick walls, work surfaces covered in components and wire. Warm tungsten lamp at centre. Painterly. |
-| Hotspot objects | SVG icons + label | Six hand-drawn-style object illustrations (oscilloscope, server rack, trading terminal, document stack, city map, cadastral map) |
-
-Generation prompt (room background): `Interior of a maker's workshop at night. Brick walls, wooden bench covered in electronic components, soldering iron, oscilloscope screen, warm tungsten overhead light. No people. Dark painterly style, chiaroscuro. 16:9.`
-
-#### Act III – Control Room
-
-| Layer | Placeholder | Final Art Direction |
-|-------|-------------|---------------------|
-| Cabin interior | CSS dark background | Illustrated: Indian railway signal cabin interior. Lever frame in foreground. Instrument panels on walls. Dramatic overhead light. Painterly. |
-| Levers | SVG rectangles | Illustrated: brass signal levers, painted bands indicating skill categories |
-
-Generation prompt: `Interior of a 1970s Indian railway signal cabin at night. Large lever frame in foreground, instrument panels on walls, single hanging bulb. Dramatic chiaroscuro lighting. Painterly, no people. 16:9.`
-
-#### Epilogue – Dawn Platform
-
-| Layer | Placeholder | Final Art Direction |
-|-------|-------------|---------------------|
-| Platform | CSS gradient | Illustrated: empty Indian railway platform at dawn. Warm pink-orange sky, long shadows, misty air. No people. Painterly. |
-| Owner cutout | `assets/source/people/open-face.png` | Owner-supplied |
-
-Generation prompt: `Empty Indian railway station platform at dawn. Warm pink-orange dawn sky, long early-morning shadows on the platform, light mist. No people, no text. Painterly impressionistic style. 16:9.`
+| Scene | Code-Drawn Structural Layer | Photographic / Special Media |
+|-------|------------------------------|------------------------------|
+| Prologue – Home Base | Procedural obsidian canopy girders, Mewar ridge silhouette, gooseneck lamp beams & station bokeh (`SVG`) | Owner cutout (`sunglasses.png`) layered in front of behind-head name |
+| Act I – Night Ride | Pure 3D wireframe steel rails, OHE traction portals, viaduct arches & horizon ridges (`Three.js` + `Canvas 2D` fallback) | None (pure `#07080b` void + luminous strokes) |
+| Act II – Workshop | Procedural architectural studio bays, clerestory shaft, pegboard tool strokes & six illustrated SVG object rigs | None |
+| Act III – Control Room | Illuminated track mimic board + 10 category-banded brass SVG levers with glowing track paths | None |
+| Act IV – Concourse | Vaulted iron-and-glass hall rib arches (`SVG`) + 4 glass obsidian stalls | None |
+| Act V – Moments | `--color-station-yellow` framed hoarding gallery & `<dialog>` Lightbox | Event photography (`public/events.json`) |
+| Epilogue | Procedural dawn horizon glow + procedural Seed `1` SVG autograph replay | Owner cutout (`open-face.png`) |
 
 ### 11.5  Autograph
 

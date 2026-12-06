@@ -15,10 +15,10 @@ function createGlowTexture(THREE: typeof import('three')): import('three').Canva
   c.height = 128;
   const g = c.getContext('2d');
   if (g) {
-    const grad = g.createRadialGradient(64, 64, 2, 64, 64, 64);
-    grad.addColorStop(0, 'rgba(255, 245, 224, 1)');
-    grad.addColorStop(0.22, 'rgba(240, 196, 138, 0.72)');
-    grad.addColorStop(0.55, 'rgba(240, 196, 138, 0.18)');
+    const grad = g.createRadialGradient(64, 64, 1, 64, 64, 64);
+    grad.addColorStop(0, 'rgba(255, 245, 224, 0.95)');
+    grad.addColorStop(0.2, 'rgba(240, 196, 138, 0.52)');
+    grad.addColorStop(0.55, 'rgba(240, 196, 138, 0.1)');
     grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
     g.fillStyle = grad;
     g.fillRect(0, 0, 128, 128);
@@ -42,8 +42,9 @@ function interpolateHexColor(
 }
 
 /**
- * Dynamically boots a lazy-loaded Three.js 3D night-train corridor scene inside `wrapper`.
- * Returns `null` cleanly if WebGL context creation fails or is unavailable.
+ * Dynamically boots a pure code-drawn Three.js WebGL obsidian-and-lines corridor:
+ * crisp glowing architectural wireframe rails, sleepers, OHE catenary portals,
+ * viaduct arch contours, and receding horizon ridges on #07080b void.
  */
 export async function mountR1WebGLCorridor(
   wrapper: HTMLElement,
@@ -76,203 +77,228 @@ export async function mountR1WebGLCorridor(
   }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.18;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x07080b);
-  scene.fog = new THREE.FogExp2(0x07080b, 0.0145);
+  scene.fog = new THREE.FogExp2(0x07080b, 0.012);
 
   const w0 = wrapper.clientWidth || window.innerWidth || 1280;
   const h0 = wrapper.clientHeight || window.innerHeight || 720;
   renderer.setSize(w0, h0, false);
 
-  const camera = new THREE.PerspectiveCamera(56, w0 / Math.max(1, h0), 0.25, 260);
-  camera.position.set(-0.32, 2.35, 3.2);
-  camera.lookAt(0.18, 1.55, -48);
+  const camera = new THREE.PerspectiveCamera(56, w0 / Math.max(1, h0), 0.25, 280);
+  camera.position.set(-0.34, 2.25, 3.2);
+  camera.lookAt(0.18, 1.5, -52);
 
-  // Lighting: cool moonlight key + horizon rim + dynamic station point lights
-  const ambientLight = new THREE.AmbientLight(0x1f2533, 0.85);
-  const hemiLight = new THREE.HemisphereLight(0x28324a, 0x090a0e, 0.9);
-  const moonLight = new THREE.DirectionalLight(0xd9e4f5, 1.15);
-  moonLight.position.set(-18, 28, -45);
-  scene.add(ambientLight, hemiLight, moonLight);
-
-  // Warm ballast / horizon glow disc in far Z
+  // Horizon radial accent aura & subtle pale moon halo
   const glowTex = createGlowTexture(THREE);
   const horizonSpriteMat = new THREE.SpriteMaterial({
     map: glowTex,
     color: 0xf0c48a,
     transparent: true,
-    opacity: 0.42,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  const horizonSprite = new THREE.Sprite(horizonSpriteMat);
-  horizonSprite.position.set(1.2, 4.5, -135);
-  horizonSprite.scale.set(105, 58, 1);
-  scene.add(horizonSprite);
-
-  // Pale crescent moonlight bloom upper-left sky
-  const moonSpriteMat = new THREE.SpriteMaterial({
-    map: glowTex,
-    color: 0xe6eefc,
-    transparent: true,
     opacity: 0.28,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
+  const horizonSprite = new THREE.Sprite(horizonSpriteMat);
+  horizonSprite.position.set(1.2, 3.8, -145);
+  horizonSprite.scale.set(110, 48, 1);
+  scene.add(horizonSprite);
+
+  const moonSpriteMat = new THREE.SpriteMaterial({
+    map: glowTex,
+    color: 0xeaf0fa,
+    transparent: true,
+    opacity: 0.22,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
   const moonSprite = new THREE.Sprite(moonSpriteMat);
-  moonSprite.position.set(-22, 24, -145);
-  moonSprite.scale.set(28, 28, 1);
+  moonSprite.position.set(-20, 24, -155);
+  moonSprite.scale.set(22, 22, 1);
   scene.add(moonSprite);
 
-  // Night Starfield Dome
-  const starCount = 260;
+  // Subtle architectural night stars
+  const starCount = 240;
   const starPos = new Float32Array(starCount * 3);
   for (let i = 0; i < starCount; i++) {
     const theta = ((i * 73) % 360) * (Math.PI / 180);
     const phi = (((i * 29) % 58) + 8) * (Math.PI / 180);
-    const r = 135;
+    const r = 140;
     starPos[i * 3] = Math.cos(theta) * Math.cos(phi) * r;
-    starPos[i * 3 + 1] = Math.sin(phi) * r + 8;
+    starPos[i * 3 + 1] = Math.sin(phi) * r + 7;
     starPos[i * 3 + 2] = Math.sin(theta) * Math.cos(phi) * r - 40;
   }
   const starGeo = new THREE.BufferGeometry();
   starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
   const starMat = new THREE.PointsMaterial({
     color: 0xf4efe6,
-    size: 0.55,
+    size: 0.45,
     transparent: true,
-    opacity: 0.65,
+    opacity: 0.55,
     sizeAttenuation: true,
   });
-  const stars = new THREE.Points(starGeo, starMat);
-  scene.add(stars);
+  scene.add(new THREE.Points(starGeo, starMat));
 
-  // Ground embankment & crushed dark ballast bed
-  const groundGeo = new THREE.PlaneGeometry(180, 300);
-  groundGeo.rotateX(-Math.PI / 2);
-  const groundMat = new THREE.MeshStandardMaterial({
-    color: 0x0a0c10,
-    roughness: 0.94,
-    metalness: 0.08,
+  // Crisp glowing twin broad-gauge rail lines & outer ballast guide lines
+  const railLineMat = new THREE.LineBasicMaterial({
+    color: 0xf0e9dc,
+    transparent: true,
+    opacity: 0.78,
   });
-  const ground = new THREE.Mesh(groundGeo, groundMat);
-  ground.position.set(0, -0.04, -120);
-  scene.add(ground);
-
-  // Gleaming Twin Broad-Gauge Steel Rails
-  const railGeo = new THREE.BoxGeometry(0.085, 0.12, 260);
-  const railMat = new THREE.MeshStandardMaterial({
-    color: 0xe6dfd3,
-    metalness: 0.92,
-    roughness: 0.18,
-  });
-  const railLeft = new THREE.Mesh(railGeo, railMat);
-  railLeft.position.set(-0.84, 0.08, -110);
-  const railRight = new THREE.Mesh(railGeo, railMat);
-  railRight.position.set(0.84, 0.08, -110);
-  scene.add(railLeft, railRight);
-
-  // Overhead Catenary Copper Contact Wires
-  const wireGeo = new THREE.BoxGeometry(0.025, 0.025, 260);
-  const wireMat = new THREE.MeshBasicMaterial({
+  const guideLineMat = new THREE.LineBasicMaterial({
     color: 0xf0c48a,
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.24,
   });
-  const wireCenter = new THREE.Mesh(wireGeo, wireMat);
-  wireCenter.position.set(0, 5.15, -110);
-  const wireMessenger = new THREE.Mesh(wireGeo, wireMat);
-  wireMessenger.position.set(0, 5.95, -110);
-  scene.add(wireCenter, wireMessenger);
 
-  // Instanced Wooden/Concrete Sleepers
-  const SLEEPER_COUNT = 96;
-  const SLEEPER_SPACING = 2.2;
-  const sleeperGeo = new THREE.BoxGeometry(2.55, 0.11, 0.24);
-  const sleeperMat = new THREE.MeshStandardMaterial({
-    color: 0x1e212a,
-    roughness: 0.85,
-    metalness: 0.15,
+  const makeLongLine = (x: number, y: number, mat: import('three').LineBasicMaterial) => {
+    const pts: Array<import('three').Vector3> = [];
+    for (let s = 0; s <= 24; s++) {
+      const z = 2.8 - (s / 24) * 222.8;
+      pts.push(new THREE.Vector3(x, y, z));
+    }
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    return { line: new THREE.Line(geo, mat), geo };
+  };
+
+  const leftRail = makeLongLine(-0.84, 0.04, railLineMat);
+  const rightRail = makeLongLine(0.84, 0.04, railLineMat);
+  const leftGuide = makeLongLine(-1.75, 0.0, guideLineMat);
+  const rightGuide = makeLongLine(1.75, 0.0, guideLineMat);
+  const topWireA = makeLongLine(0, 5.2, guideLineMat);
+  const topWireB = makeLongLine(0, 5.95, guideLineMat);
+  const edgeWireL = makeLongLine(-2.75, 6.25, guideLineMat);
+  const edgeWireR = makeLongLine(2.75, 6.25, guideLineMat);
+  scene.add(
+    leftRail.line,
+    rightRail.line,
+    leftGuide.line,
+    rightGuide.line,
+    topWireA.line,
+    topWireB.line,
+    edgeWireL.line,
+    edgeWireR.line,
+  );
+
+  // Receding hairline sleepers (updated cleanly as single batched LineSegments geometry)
+  const SLEEPER_COUNT = 88;
+  const SLEEPER_SPACING = 2.4;
+  const sleeperPos = new Float32Array(SLEEPER_COUNT * 6);
+  const sleeperGeo = new THREE.BufferGeometry();
+  sleeperGeo.setAttribute('position', new THREE.BufferAttribute(sleeperPos, 3));
+  const sleeperMat = new THREE.LineBasicMaterial({
+    color: 0xc2bcb0,
+    transparent: true,
+    opacity: 0.34,
   });
-  const sleeperMesh = new THREE.InstancedMesh(sleeperGeo, sleeperMat, SLEEPER_COUNT);
-  scene.add(sleeperMesh);
+  const sleeperLines = new THREE.LineSegments(sleeperGeo, sleeperMat);
+  scene.add(sleeperLines);
 
-  // Instanced Indian Broad-Gauge OHE Portal Gantries & Lamp Arms
+  // Repeating OHE Traction Gantry Portal Frames as luminous architectural wireframes
   const PORTAL_COUNT = 20;
   const PORTAL_SPACING = 11.5;
-  const mastGeo = new THREE.BoxGeometry(0.18, 6.6, 0.18);
-  const mastMat = new THREE.MeshStandardMaterial({
-    color: 0x262c38,
-    metalness: 0.72,
-    roughness: 0.36,
+  const portalPts: number[] = [];
+  // Build one local portal outline in XZ/XY (two vertical masts + cross beam + diagonal brace + cantilever wire arm)
+  const pushSeg = (
+    x1: number,
+    y1: number,
+    z1: number,
+    x2: number,
+    y2: number,
+    z2: number,
+  ): void => {
+    portalPts.push(x1, y1, z1, x2, y2, z2);
+  };
+  for (let i = 0; i < PORTAL_COUNT; i++) {
+    // 8 segments per portal frame = 48 floats; positions overwritten cleanly per frame
+    for (let s = 0; s < 8; s++) {
+      pushSeg(0, 0, 0, 0, 0, 0);
+    }
+  }
+  const portalPos = new Float32Array(portalPts);
+  const portalGeo = new THREE.BufferGeometry();
+  portalGeo.setAttribute('position', new THREE.BufferAttribute(portalPos, 3));
+  const portalMat = new THREE.LineBasicMaterial({
+    color: 0xe6dfd3,
+    transparent: true,
+    opacity: 0.32,
   });
-  const leftMasts = new THREE.InstancedMesh(mastGeo, mastMat, PORTAL_COUNT);
-  const rightMasts = new THREE.InstancedMesh(mastGeo, mastMat, PORTAL_COUNT);
+  const portalLines = new THREE.LineSegments(portalGeo, portalMat);
+  scene.add(portalLines);
 
-  const boomGeo = new THREE.BoxGeometry(5.6, 0.14, 0.14);
-  const booms = new THREE.InstancedMesh(boomGeo, mastMat, PORTAL_COUNT);
+  // Wireframe Arched Viaduct Silhouettes on left horizon ridge
+  const ARCH_COUNT = 12;
+  const ARCH_SPAN = 18;
+  const ARCH_SEGMENTS = 12;
+  const archPos = new Float32Array(ARCH_COUNT * (ARCH_SEGMENTS + 2) * 6);
+  const archGeo = new THREE.BufferGeometry();
+  archGeo.setAttribute('position', new THREE.BufferAttribute(archPos, 3));
+  const archMat = new THREE.LineBasicMaterial({
+    color: 0xf0c48a,
+    transparent: true,
+    opacity: 0.22,
+  });
+  const archLines = new THREE.LineSegments(archGeo, archMat);
+  scene.add(archLines);
 
+  // Delicate Horizon Aravalli / Skyline Polyline Ridge (left & right silhouette strokes)
+  const makeHorizonRidge = (side: -1 | 1) => {
+    const pts: Array<import('three').Vector3> = [];
+    for (let i = 0; i <= 36; i++) {
+      const z = 8 - i * 6;
+      const x = side * (22 + Math.sin(i * 0.4) * 3.5);
+      const y = 2.5 + Math.abs(Math.sin(i * 0.65) * 4.2 + Math.cos(i * 1.1) * 1.8);
+      pts.push(new THREE.Vector3(x, y, z));
+    }
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    return { line: new THREE.Line(geo, archMat), geo };
+  };
+  const ridgeLeft = makeHorizonRidge(-1);
+  const ridgeRight = makeHorizonRidge(1);
+  scene.add(ridgeLeft.line, ridgeRight.line);
+
+  // Lamp halo Sprites perched softly along right platform edge
   const lampSprites: Array<import('three').Sprite> = [];
   const lampSpriteMat = new THREE.SpriteMaterial({
     map: glowTex,
     color: 0xf0c48a,
     transparent: true,
-    opacity: 0.78,
+    opacity: 0.56,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
-
-  // Distant sandstone Moonlit Viaduct arches on left ridge
-  const archCount = 14;
-  const archSpan = 16;
-  const viaductGeo = new THREE.TorusGeometry(4.8, 0.55, 8, 22, Math.PI);
-  const viaductMat = new THREE.MeshStandardMaterial({
-    color: 0x191d28,
-    roughness: 0.78,
-    metalness: 0.18,
-  });
-  const viaductArches = new THREE.InstancedMesh(viaductGeo, viaductMat, archCount);
-  scene.add(leftMasts, rightMasts, booms, viaductArches);
-
   for (let i = 0; i < PORTAL_COUNT; i++) {
     if (i % 2 === 0) {
-      const sprite = new THREE.Sprite(lampSpriteMat);
-      sprite.scale.set(4.2, 4.2, 1);
-      scene.add(sprite);
-      lampSprites.push(sprite);
+      const sp = new THREE.Sprite(lampSpriteMat);
+      sp.scale.set(3.2, 3.2, 1);
+      scene.add(sp);
+      lampSprites.push(sp);
     }
   }
 
-  // Moving Sodium Point Lights attached to approaching gantries so rails gleam
-  const passLightA = new THREE.PointLight(0xf0c48a, 18, 34, 1.6);
-  const passLightB = new THREE.PointLight(0xf0c48a, 14, 32, 1.6);
-  scene.add(passLightA, passLightB);
-
-  // Kinetic night mist embers rushing past coach window
-  const EMBER_COUNT = 180;
-  const emberPos = new Float32Array(EMBER_COUNT * 3);
-  for (let i = 0; i < EMBER_COUNT; i++) {
-    emberPos[i * 3] = ((i * 37) % 24) - 12;
-    emberPos[i * 3 + 1] = ((i * 19) % 70) / 10 + 0.4;
-    emberPos[i * 3 + 2] = -((i * 1.15) % 160);
+  // Kinetic hairline night streaks flying past the coach window
+  const STREAK_COUNT = 80;
+  const streakPos = new Float32Array(STREAK_COUNT * 6);
+  for (let i = 0; i < STREAK_COUNT; i++) {
+    const sx = ((i * 41) % 24) - 12;
+    const sy = ((i * 23) % 70) / 10 + 0.5;
+    const sz = -((i * 2.1) % 160);
+    streakPos[i * 6] = sx;
+    streakPos[i * 6 + 1] = sy;
+    streakPos[i * 6 + 2] = sz;
+    streakPos[i * 6 + 3] = sx;
+    streakPos[i * 6 + 4] = sy;
+    streakPos[i * 6 + 5] = sz - 1.8;
   }
-  const emberGeo = new THREE.BufferGeometry();
-  emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
-  const emberMat = new THREE.PointsMaterial({
+  const streakGeo = new THREE.BufferGeometry();
+  streakGeo.setAttribute('position', new THREE.BufferAttribute(streakPos, 3));
+  const streakMat = new THREE.LineBasicMaterial({
     color: 0xf4d2a0,
-    size: 0.12,
     transparent: true,
-    opacity: 0.58,
-    blending: THREE.AdditiveBlending,
+    opacity: 0.32,
   });
-  const embers = new THREE.Points(emberGeo, emberMat);
-  scene.add(embers);
-
-  // Reusable matrix object for tight zero-allocation transform loops
-  const dummy = new THREE.Object3D();
+  scene.add(new THREE.LineSegments(streakGeo, streakMat));
 
   let targetProgress = 0;
   let currentProgress = 0;
@@ -296,97 +322,139 @@ export async function mountR1WebGLCorridor(
     }
 
     horizonSpriteMat.color.copy(accent);
-    horizonSpriteMat.opacity = 0.34 + pulseStrength * 0.3;
+    horizonSpriteMat.opacity = 0.24 + pulseStrength * 0.26;
     lampSpriteMat.color.copy(accent);
-    passLightA.color.copy(accent);
-    passLightB.color.copy(accent);
-    emberMat.color.copy(accent);
-    wireMat.color.copy(accent);
+    guideLineMat.color.copy(accent);
+    archMat.color.copy(accent);
+    streakMat.color.copy(accent);
 
     const travelMeters = currentProgress * 320;
 
-    // Sleepers
+    // 1. Update sleepers
     const sleeperLoopLen = SLEEPER_COUNT * SLEEPER_SPACING;
     const sleeperOffset = travelMeters % SLEEPER_SPACING;
+    const sAttr = sleeperGeo.getAttribute('position') as import('three').BufferAttribute;
+    const sArr = sAttr.array as Float32Array;
     for (let i = 0; i < SLEEPER_COUNT; i++) {
-      const z = 8 - i * SLEEPER_SPACING + sleeperOffset;
-      dummy.position.set(0, 0, z > 8 ? z - sleeperLoopLen : z);
-      dummy.rotation.set(0, 0, 0);
-      dummy.scale.set(1, 1, 1);
-      dummy.updateMatrix();
-      sleeperMesh.setMatrixAt(i, dummy.matrix);
+      let z = 8 - i * SLEEPER_SPACING + sleeperOffset;
+      if (z > 8) z -= sleeperLoopLen;
+      const o = i * 6;
+      sArr[o] = -1.28;
+      sArr[o + 1] = 0.01;
+      sArr[o + 2] = z;
+      sArr[o + 3] = 1.28;
+      sArr[o + 4] = 0.01;
+      sArr[o + 5] = z;
     }
-    sleeperMesh.instanceMatrix.needsUpdate = true;
+    sAttr.needsUpdate = true;
 
-    // OHE Gantry Portals + Sodium Lamp Halos
+    // 2. Update wireframe OHE portal gantries & lamp sprites
     const portalLoopLen = PORTAL_COUNT * PORTAL_SPACING;
     const portalOffset = travelMeters % PORTAL_SPACING;
-    let spriteIdx = 0;
+    const pAttr = portalGeo.getAttribute('position') as import('three').BufferAttribute;
+    const pArr = pAttr.array as Float32Array;
+    let spIdx = 0;
+    let ptr = 0;
+
+    const writeSeg = (
+      x1: number,
+      y1: number,
+      z1: number,
+      x2: number,
+      y2: number,
+      z2: number,
+    ): void => {
+      pArr[ptr++] = x1;
+      pArr[ptr++] = y1;
+      pArr[ptr++] = z1;
+      pArr[ptr++] = x2;
+      pArr[ptr++] = y2;
+      pArr[ptr++] = z2;
+    };
+
     for (let i = 0; i < PORTAL_COUNT; i++) {
       let z = 6 - i * PORTAL_SPACING + portalOffset;
-      if (z > 10) {
-        z -= portalLoopLen;
-      }
+      if (z > 10) z -= portalLoopLen;
 
-      dummy.position.set(-2.75, 3.2, z);
-      dummy.rotation.set(0, 0, 0);
-      dummy.updateMatrix();
-      leftMasts.setMatrixAt(i, dummy.matrix);
+      // Left mast, right mast, top cross boom, messenger truss diagonals, lamp bracket
+      writeSeg(-2.75, 0, z, -2.75, 6.25, z);
+      writeSeg(2.75, 0, z, 2.75, 6.25, z);
+      writeSeg(-2.75, 6.25, z, 2.75, 6.25, z);
+      writeSeg(-2.75, 5.2, z, 2.75, 5.2, z);
+      writeSeg(-2.75, 6.25, z, -1.2, 5.2, z);
+      writeSeg(2.75, 6.25, z, 1.2, 5.2, z);
+      writeSeg(2.75, 5.6, z, 2.15, 5.45, z);
+      writeSeg(-2.75, 5.6, z, -2.15, 5.45, z);
 
-      dummy.position.set(2.75, 3.2, z);
-      dummy.updateMatrix();
-      rightMasts.setMatrixAt(i, dummy.matrix);
-
-      dummy.position.set(0, 6.25, z);
-      dummy.updateMatrix();
-      booms.setMatrixAt(i, dummy.matrix);
-
-      if (i % 2 === 0 && lampSprites[spriteIdx]) {
-        lampSprites[spriteIdx]!.position.set(2.15, 5.5, z);
-        if (spriteIdx === 0) {
-          passLightA.position.set(2.1, 4.9, z);
-        } else if (spriteIdx === 2) {
-          passLightB.position.set(2.1, 4.9, z);
-        }
-        spriteIdx++;
+      if (i % 2 === 0 && lampSprites[spIdx]) {
+        lampSprites[spIdx]!.position.set(2.15, 5.45, z);
+        spIdx++;
       }
     }
-    leftMasts.instanceMatrix.needsUpdate = true;
-    rightMasts.instanceMatrix.needsUpdate = true;
-    booms.instanceMatrix.needsUpdate = true;
+    pAttr.needsUpdate = true;
 
-    // Moonlit Viaduct Horizon Arches (anchored further out on left cliff)
-    const archLoopLen = archCount * archSpan;
-    const archOffset = (travelMeters * 0.55) % archSpan;
-    for (let i = 0; i < archCount; i++) {
-      let z = 12 - i * archSpan + archOffset;
-      if (z > 20) {
-        z -= archLoopLen;
+    // 3. Update receding wireframe viaduct arches on left valley
+    const archLoopLen = ARCH_COUNT * ARCH_SPAN;
+    const archOffset = (travelMeters * 0.55) % ARCH_SPAN;
+    const aAttr = archGeo.getAttribute('position') as import('three').BufferAttribute;
+    const aArr = aAttr.array as Float32Array;
+    let aPtr = 0;
+    const radius = 5.4;
+    const archX = -13.5;
+
+    for (let i = 0; i < ARCH_COUNT; i++) {
+      let zCenter = 12 - i * ARCH_SPAN + archOffset;
+      if (zCenter > 20) zCenter -= archLoopLen;
+
+      // Two pier verticals + curved wireframe arch
+      aArr[aPtr++] = archX;
+      aArr[aPtr++] = 0;
+      aArr[aPtr++] = zCenter - radius;
+      aArr[aPtr++] = archX;
+      aArr[aPtr++] = 1.6;
+      aArr[aPtr++] = zCenter - radius;
+
+      aArr[aPtr++] = archX;
+      aArr[aPtr++] = 0;
+      aArr[aPtr++] = zCenter + radius;
+      aArr[aPtr++] = archX;
+      aArr[aPtr++] = 1.6;
+      aArr[aPtr++] = zCenter + radius;
+
+      for (let s = 0; s < ARCH_SEGMENTS; s++) {
+        const th1 = (s / ARCH_SEGMENTS) * Math.PI;
+        const th2 = ((s + 1) / ARCH_SEGMENTS) * Math.PI;
+        aArr[aPtr++] = archX;
+        aArr[aPtr++] = 1.6 + Math.sin(th1) * 3.8;
+        aArr[aPtr++] = zCenter - Math.cos(th1) * radius;
+        aArr[aPtr++] = archX;
+        aArr[aPtr++] = 1.6 + Math.sin(th2) * 3.8;
+        aArr[aPtr++] = zCenter - Math.cos(th2) * radius;
       }
-      dummy.position.set(-14.5, 1.4, z);
-      dummy.rotation.set(0, Math.PI / 2, 0);
-      dummy.updateMatrix();
-      viaductArches.setMatrixAt(i, dummy.matrix);
     }
-    viaductArches.instanceMatrix.needsUpdate = true;
+    aAttr.needsUpdate = true;
 
-    // Ember streaming along track Z
-    const posAttr = emberGeo.getAttribute('position') as import('three').BufferAttribute;
-    const arr = posAttr.array as Float32Array;
-    for (let i = 0; i < EMBER_COUNT; i++) {
-      let z = arr[i * 3 + 2]! + dt * (12 + velocity * 36);
+    // 4. Update fast night streaks
+    const stAttr = streakGeo.getAttribute('position') as import('three').BufferAttribute;
+    const stArr = stAttr.array as Float32Array;
+    const speedZ = dt * (16 + velocity * 42);
+    const lenZ = 1.4 + velocity * 3.2;
+    for (let i = 0; i < STREAK_COUNT; i++) {
+      const idx = i * 6;
+      let z = stArr[idx + 2]! + speedZ;
       if (z > 6) z -= 160;
-      arr[i * 3 + 2] = z;
+      stArr[idx + 2] = z;
+      stArr[idx + 5] = z - lenZ;
     }
-    posAttr.needsUpdate = true;
+    stAttr.needsUpdate = true;
 
-    // First-person window camera subtle sway + pointer look offset
-    const swayX = Math.sin(currentProgress * Math.PI * 16) * (0.04 + velocity * 0.08);
-    const swayY = Math.cos(currentProgress * Math.PI * 24) * (0.02 + velocity * 0.03);
-    camera.position.x = -0.32 + swayX + pointerX * 0.24;
-    camera.position.y = 2.35 + swayY - pointerY * 0.14;
-    camera.lookAt(0.16 + pointerX * 1.6, 1.5 - pointerY * 1.1, -55);
-    camera.rotation.z = -swayX * 0.12;
+    // 5. Smooth camera coach sway & pointer window look
+    const swayX = Math.sin(currentProgress * Math.PI * 16) * (0.035 + velocity * 0.075);
+    const swayY = Math.cos(currentProgress * Math.PI * 24) * (0.018 + velocity * 0.03);
+    camera.position.x = -0.34 + swayX + pointerX * 0.24;
+    camera.position.y = 2.25 + swayY - pointerY * 0.14;
+    camera.lookAt(0.16 + pointerX * 1.5, 1.48 - pointerY * 1.0, -56);
+    camera.rotation.z = -swayX * 0.1;
   };
 
   let lastFrameTime = performance.now();
@@ -427,9 +495,7 @@ export async function mountR1WebGLCorridor(
     ioObs = new IntersectionObserver(
       (entries) => {
         const first = entries[0];
-        if (first) {
-          inView = first.isIntersecting;
-        }
+        if (first) inView = first.isIntersecting;
       },
       { threshold: 0.01 },
     );
@@ -453,29 +519,32 @@ export async function mountR1WebGLCorridor(
     },
     destroy() {
       destroyed = true;
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', handlePointerMove);
       resizeObs?.disconnect();
       ioObs?.disconnect();
       starGeo.dispose();
       starMat.dispose();
-      groundGeo.dispose();
-      groundMat.dispose();
-      railGeo.dispose();
-      railMat.dispose();
-      wireGeo.dispose();
-      wireMat.dispose();
+      leftRail.geo.dispose();
+      rightRail.geo.dispose();
+      leftGuide.geo.dispose();
+      rightGuide.geo.dispose();
+      topWireA.geo.dispose();
+      topWireB.geo.dispose();
+      edgeWireL.geo.dispose();
+      edgeWireR.geo.dispose();
+      railLineMat.dispose();
+      guideLineMat.dispose();
       sleeperGeo.dispose();
       sleeperMat.dispose();
-      mastGeo.dispose();
-      mastMat.dispose();
-      boomGeo.dispose();
-      viaductGeo.dispose();
-      viaductMat.dispose();
-      emberGeo.dispose();
-      emberMat.dispose();
+      portalGeo.dispose();
+      portalMat.dispose();
+      archGeo.dispose();
+      archMat.dispose();
+      ridgeLeft.geo.dispose();
+      ridgeRight.geo.dispose();
+      streakGeo.dispose();
+      streakMat.dispose();
       horizonSpriteMat.dispose();
       moonSpriteMat.dispose();
       lampSpriteMat.dispose();

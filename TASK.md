@@ -924,44 +924,44 @@ The Epilogue scene completes the journey. Skip-journey and reduced-motion modes 
 
 ---
 
-## M12 — Art Pass (Illustrated Layers, Motion Polish, Grain Refinement)
+## M12 — Code-First Line-Art Polish Pass (Motion, Lighting & Grain Refinement)
 
 ### Milestone goal
-Swap procedural placeholder art for illustrated/AI-generated layers. Polish motion timing. Refine grain intensity.
+Refine all procedural obsidian-and-line-art SVG/WebGL scenes cleanly in code (zero decorative raster backgrounds; real photos reserved strictly for owner cutouts and event photography), polish motion timing, and calibrate grain intensity.
 
-- [ ] **M12-T01** Integrate illustrated platform wall (Prologue)
+- [ ] **M12-T01** Polish procedural Prologue canopy & architectural line depth
 
   Files: `src/components/Billboard/Billboard.ts` (update)
 
-  Do: If `assets/source/scenes/platform-wall.png` or `.svg` exists, replace the procedural SVG brick pattern with the illustrated asset; otherwise keep placeholder; ensure parallax depth applied correctly.
+  Do: Refine the procedural obsidian canopy girders, Mewar arch contours, and sodium beam contrast behind the owner portrait cutout without adding raster background images; ensure parallax depth and `sunglasses.png` rim lighting read cleanly.
 
-  Accept: Illustrated platform wall renders if asset exists; parallax still works.
+  Accept: Prologue obsidian canopy and owner cutout render crisply in code with working 2.5D parallax.
 
-  Commit: `feat(art): integrate illustrated platform wall layer`
+  Commit: `feat(art): refine procedural obsidian platform canopy lines`
 
   Depends: M2-T04
 
-- [ ] **M12-T02** Integrate illustrated Act I silhouettes and painted flood overlays
+- [ ] **M12-T02** Polish Act I WebGL wireframe corridor and horizon accents
 
-  Files: `src/components/TransitEngine/silhouettes.ts` (update), `src/components/TransitEngine/paintFlood.ts` (update)
+  Files: `src/components/TransitEngine/r1Transit3d.ts` (update), `src/components/TransitEngine/r1Corridor.ts` (update)
 
-  Do: If `assets/source/scenes/far-silhouette.svg`, `mid-silhouette.svg`, `near-silhouette.svg` exist, replace procedural SVG paths; if `assets/source/scenes/station-flood-*.png` exist for each station, use as paint-flood overlay images instead of flat colour fills; ensure depth and composite modes still correct.
+  Do: Fine-tune WebGL line opacity, viaduct arch wireframe rhythm, station accent color transitions, and Canvas 2D fallback parity on obsidian `#07080b` ground.
 
-  Accept: Illustrated silhouettes and painted flood overlays render if assets exist; pulse reveal and flood animations work.
+  Accept: Act I pure obsidian-and-lines corridor renders crisply in WebGL and Canvas 2D fallback without raster textures.
 
-  Commit: `feat(art): integrate illustrated act i silhouettes and painted overlays`
+  Commit: `feat(art): refine act i wireframe corridor and horizon linework`
 
   Depends: M3-T02, M3-T04
 
-- [ ] **M12-T03** Integrate illustrated workshop room and hotspot icons
+- [ ] **M12-T03** Polish procedural Workshop diorama and SVG object props
 
   Files: `src/components/Workshop/Workshop.ts` (update), `src/components/Workshop/hotspots.ts` (update)
 
-  Do: If `assets/source/scenes/workshop-room.png` exists, replace CSS background gradient; if `assets/source/icons/{project}.svg` exist, replace procedural hotspot icons; ensure camera push still works.
+  Do: Refine procedural tungsten lighting cones, workbench linework, and animated SVG prop indicators in pure vector code without raster room textures; verify camera push/pull smoothness.
 
-  Accept: Illustrated room and icons render if assets exist; camera push unaffected.
+  Accept: Code-drawn Workshop room and six interactive SVG props render crisply; camera push unaffected.
 
-  Commit: `feat(art): integrate illustrated workshop room and hotspot icons`
+  Commit: `feat(art): refine workshop vector linework and animated svg props`
 
   Depends: M4-T01, M4-T02
 
