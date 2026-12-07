@@ -4,6 +4,11 @@ import './window.css';
 
 export const WINDOW_REFLECTION_RANGE_PX = 3;
 
+const passengerAssets = import.meta.glob<string>('../../../assets/generated/act1-passenger.webp', {
+  eager: true,
+  import: 'default',
+});
+
 /**
  * Computes subtle vertical glass-reflection shift (`-3px`..`+3px`) across scroll progress `0..1`.
  */
@@ -22,7 +27,8 @@ export interface WindowReflectionHandle {
 }
 
 /**
- * Mounts the Layer 8 pointer-events-none coach glass window reflection & frame overlay.
+ * Mounts the Layer 8 pointer-events-none coach glass window reflection, bezel, and
+ * subtle foreground passenger reflection looking out over the night tracks.
  */
 export function mountWindowReflection(
   container: HTMLElement,
@@ -31,6 +37,20 @@ export function mountWindowReflection(
   const overlay = document.createElement('div');
   overlay.className = 'transit-layer transit-window';
   overlay.setAttribute('aria-hidden', 'true');
+
+  const passengerSrc = Object.values(passengerAssets)[0];
+  if (passengerSrc) {
+    const refWrap = document.createElement('div');
+    refWrap.className = 'transit-window__passenger';
+    const img = document.createElement('img');
+    img.src = passengerSrc;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    refWrap.appendChild(img);
+    overlay.appendChild(refWrap);
+  }
+
   container.appendChild(overlay);
 
   const setProgress = (progress: number): void => {

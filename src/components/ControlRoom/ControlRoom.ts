@@ -11,6 +11,14 @@ import './controlroom.css';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
+const controlDirectorAssets = import.meta.glob<string>(
+  '../../../assets/generated/control-director.webp',
+  {
+    eager: true,
+    import: 'default',
+  },
+);
+
 export const CONTROL_ROOM_FALLBACK_NARRATION =
   'In a control room nothing moves unless somebody decides it should. Every lever here is something I had to learn to pull.';
 
@@ -172,6 +180,16 @@ function createMimicBoardSvg(): SVGSVGElement {
       stroke: 'rgba(238, 242, 244, 0.22)',
       'stroke-width': '2',
     }),
+    // Travelling telemetry pulse wave along primary cabin bus
+    createSvgEl('path', {
+      class: 'control-room__mimic-pulse',
+      pathLength: '100',
+      d: 'M 48 34 L 912 34',
+      fill: 'none',
+      stroke: 'rgba(95, 230, 255, 0.65)',
+      'stroke-width': '2',
+      'stroke-linecap': 'round',
+    }),
   );
 
   const stops = [120, 360, 620, 840];
@@ -241,14 +259,33 @@ export function mountControlRoom(container: HTMLElement): ControlRoomHandle {
   narrationEl.textContent = CONTROL_ROOM_FALLBACK_NARRATION;
   header.append(kicker, narrationEl);
 
+  const topRow = document.createElement('div');
+  topRow.className = 'control-room__toprow';
+
+  const directorSrc = Object.values(controlDirectorAssets)[0];
+  let portraitWrap: HTMLDivElement | null = null;
+  if (directorSrc) {
+    portraitWrap = document.createElement('div');
+    portraitWrap.className = 'control-room__portrait';
+    portraitWrap.setAttribute('aria-hidden', 'true');
+    const img = document.createElement('img');
+    img.src = directorSrc;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    portraitWrap.appendChild(img);
+    topRow.appendChild(portraitWrap);
+  }
+
   const mimic = document.createElement('div');
   mimic.className = 'control-room__mimic';
   mimic.appendChild(createMimicBoardSvg());
+  topRow.appendChild(mimic);
 
   const frame = document.createElement('div');
   frame.className = 'control-room__frame';
 
-  section.append(createCabinBackdropSvg(), createGrainOverlaySvg(), header, mimic, frame);
+  section.append(createCabinBackdropSvg(), createGrainOverlaySvg(), header, topRow, frame);
   container.appendChild(section);
 
   const pulledIds = new Set<string>();
@@ -296,6 +333,7 @@ export function mountControlRoom(container: HTMLElement): ControlRoomHandle {
   let entryTrigger: ScrollTrigger | null = null;
   if (prefersReducedMotion()) {
     gsap.set(narrationEl, { opacity: 1 });
+    if (portraitWrap) gsap.set(portraitWrap, { opacity: 1, y: 0 });
   } else {
     entryTrigger = ScrollTrigger.create({
       trigger: section,
@@ -303,6 +341,18 @@ export function mountControlRoom(container: HTMLElement): ControlRoomHandle {
       once: true,
       onEnter: () => {
         gsap.to(narrationEl, { opacity: 1, duration: 0.6, ease: 'expo.out' });
+        if (portraitWrap) {
+          gsap.fromTo(
+            portraitWrap,
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 0.75, ease: 'expo.out' },
+          );
+        }
+        gsap.fromTo(
+          levers.map((l) => l.element),
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.5, stagger: 0.04, ease: 'expo.out' },
+        );
       },
     });
   }

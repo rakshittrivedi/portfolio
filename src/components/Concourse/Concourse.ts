@@ -6,6 +6,11 @@ import './concourse.css';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
+const speakerAssets = import.meta.glob<string>('../../../assets/generated/concourse-speaker.webp', {
+  eager: true,
+  import: 'default',
+});
+
 export const CONCOURSE_FALLBACK_NARRATION =
   'A station is not only platforms. It is the hall where people gather, the loudspeaker that carries one voice across a crowd, the reading room where long thoughts are written down. I speak to large audiences, I write research papers, and I do a good deal more than code.';
 
@@ -72,11 +77,33 @@ export function mountConcourse(container: HTMLElement): ConcourseHandle {
   narrationEl.textContent = CONCOURSE_FALLBACK_NARRATION;
   header.append(kicker, narrationEl);
 
+  const stage = document.createElement('div');
+  stage.className = 'concourse__stage';
+
+  const speakerSrc = Object.values(speakerAssets)[0];
+  let speakerWrap: HTMLDivElement | null = null;
+  if (speakerSrc) {
+    speakerWrap = document.createElement('div');
+    speakerWrap.className = 'concourse__speaker';
+    speakerWrap.setAttribute('aria-hidden', 'true');
+
+    const img = document.createElement('img');
+    img.src = speakerSrc;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    speakerWrap.appendChild(img);
+    stage.appendChild(speakerWrap);
+  } else {
+    stage.dataset.solo = 'true';
+  }
+
   const grid = document.createElement('div');
   grid.className = 'concourse__grid';
   const stalls = CONCOURSE_STALLS.map((def) => mountStall(grid, def));
 
-  section.append(createVaultBackdropSvg(), header, grid);
+  stage.appendChild(grid);
+  section.append(createVaultBackdropSvg(), header, stage);
   container.appendChild(section);
 
   let active = true;
@@ -91,6 +118,7 @@ export function mountConcourse(container: HTMLElement): ConcourseHandle {
   let entryTrigger: ScrollTrigger | null = null;
   if (prefersReducedMotion()) {
     gsap.set(narrationEl, { opacity: 1 });
+    if (speakerWrap) gsap.set(speakerWrap, { opacity: 1, y: 0 });
   } else {
     entryTrigger = ScrollTrigger.create({
       trigger: section,
@@ -98,6 +126,18 @@ export function mountConcourse(container: HTMLElement): ConcourseHandle {
       once: true,
       onEnter: () => {
         gsap.to(narrationEl, { opacity: 1, duration: 0.6, ease: 'expo.out' });
+        if (speakerWrap) {
+          gsap.fromTo(
+            speakerWrap,
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' },
+          );
+        }
+        gsap.fromTo(
+          stalls.map((s) => s.element),
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'expo.out' },
+        );
       },
     });
   }

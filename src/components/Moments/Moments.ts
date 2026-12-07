@@ -180,10 +180,28 @@ export function mountMoments(container: HTMLElement): MomentsHandle {
     })
     .catch(() => {});
 
+  let revealDone = false;
+  const animateCards = (): void => {
+    const cardEls = Array.from(grid.children);
+    if (cardEls.length === 0) return;
+    if (prefersReducedMotion()) {
+      gsap.set(cardEls, { opacity: 1, y: 0, scale: 1 });
+      return;
+    }
+    gsap.fromTo(
+      cardEls,
+      { opacity: 0, y: 18, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.65, stagger: 0.09, ease: 'expo.out' },
+    );
+  };
+
   void fetchEvents()
     .then((events) => {
       if (active) {
         renderEvents(events);
+        if (revealDone) {
+          animateCards();
+        }
       }
     })
     .catch(() => {});
@@ -191,13 +209,16 @@ export function mountMoments(container: HTMLElement): MomentsHandle {
   let entryTrigger: ScrollTrigger | null = null;
   if (prefersReducedMotion()) {
     gsap.set(narrationEl, { opacity: 1 });
+    revealDone = true;
   } else {
     entryTrigger = ScrollTrigger.create({
       trigger: section,
       start: 'top 75%',
       once: true,
       onEnter: () => {
+        revealDone = true;
         gsap.to(narrationEl, { opacity: 1, duration: 0.6, ease: 'expo.out' });
+        animateCards();
       },
     });
   }

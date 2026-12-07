@@ -2,6 +2,12 @@ node_modules/
 dist/
 assets/events/**/
 assets/events/**
+assets/portfolio item/
+assets/portfolio item/**
+assets/source/
+assets/source/**
+assets/generated/
+assets/generated/**
 .env
 .env.*
 .dev.vars

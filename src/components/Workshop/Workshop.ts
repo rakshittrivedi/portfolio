@@ -27,6 +27,14 @@ const PANEL_RENDERERS: Record<HotspotId, (slots: ProjectPanelSlots) => () => voi
 const SVG_NS = 'http://www.w3.org/2000/svg';
 export const WORKSHOP_FALLBACK_NARRATION = 'The room smells of solder and unfinished sentences.';
 
+const workshopMakerAssets = import.meta.glob<string>(
+  '../../../assets/generated/workshop-maker.webp',
+  {
+    eager: true,
+    import: 'default',
+  },
+);
+
 /**
  * Extracts the Act II workshop narration line verbatim from content/story.md.
  */
@@ -171,6 +179,7 @@ function createR1PaintedRoomSvg(): SVGSVGElement {
     createSvgElement('rect', { width: '1600', height: '900', fill: 'url(#r1-ws-cone)' }),
     // Volumetric central lamp cone beam
     createSvgElement('polygon', {
+      class: 'workshop__lamp-cone',
       points: '748,64 852,64 1280,686 320,686',
       fill: 'rgba(240, 196, 138, 0.045)',
     }),
@@ -288,10 +297,12 @@ function createR1PaintedRoomSvg(): SVGSVGElement {
     }),
     // Small tactile waveform engraving in corner ("the tingle")
     createSvgElement('path', {
+      class: 'workshop__tingle-wave',
+      pathLength: '100',
       d: 'M 1220 564 L 1254 564 L 1264 553 L 1273 576 L 1284 548 L 1295 570 L 1304 564 L 1350 564',
       fill: 'none',
-      stroke: 'rgba(240, 196, 138, 0.28)',
-      'stroke-width': '1.5',
+      stroke: 'rgba(240, 196, 138, 0.48)',
+      'stroke-width': '1.6',
       'stroke-linecap': 'round',
       'stroke-linejoin': 'round',
     }),
@@ -463,6 +474,21 @@ export function mountWorkshop(container: HTMLElement): WorkshopHandle {
 
   room.append(blueprint, shelfZone, hotspotsZone);
 
+  const makerSrc = Object.values(workshopMakerAssets)[0];
+  let makerWrap: HTMLDivElement | null = null;
+  if (makerSrc) {
+    makerWrap = document.createElement('div');
+    makerWrap.className = 'workshop__maker';
+    makerWrap.setAttribute('aria-hidden', 'true');
+    const makerImg = document.createElement('img');
+    makerImg.src = makerSrc;
+    makerImg.alt = '';
+    makerImg.loading = 'lazy';
+    makerImg.decoding = 'async';
+    makerWrap.appendChild(makerImg);
+    room.appendChild(makerWrap);
+  }
+
   const grain = createGrainOverlaySvg();
 
   const narrationEl = document.createElement('p');
@@ -561,6 +587,7 @@ export function mountWorkshop(container: HTMLElement): WorkshopHandle {
   let entryTrigger: ScrollTrigger | null = null;
   if (prefersReducedMotion()) {
     gsap.set(narrationEl, { opacity: 1 });
+    if (makerWrap) gsap.set(makerWrap, { opacity: 0.9, y: 0 });
   } else {
     entryTrigger = ScrollTrigger.create({
       trigger: section,
@@ -572,6 +599,18 @@ export function mountWorkshop(container: HTMLElement): WorkshopHandle {
           duration: 0.6,
           ease: 'expo.out',
         });
+        if (makerWrap) {
+          gsap.fromTo(
+            makerWrap,
+            { opacity: 0, y: 18 },
+            { opacity: 0.9, y: 0, duration: 0.85, ease: 'expo.out' },
+          );
+        }
+        gsap.fromTo(
+          hotspots.elements,
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.55, stagger: 0.06, ease: 'expo.out' },
+        );
       },
     });
   }

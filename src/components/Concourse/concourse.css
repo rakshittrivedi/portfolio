@@ -28,12 +28,12 @@
 .concourse__header {
   position: relative;
   z-index: 1;
-  max-width: 62ch;
+  max-width: 74ch;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.45rem;
 }
 
 .concourse__kicker {
@@ -54,14 +54,87 @@
   opacity: 0;
 }
 
+.concourse__stage {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 78rem);
+  display: grid;
+  grid-template-columns: minmax(195px, 0.25fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: center;
+}
+
+.concourse__stage[data-solo='true'] {
+  grid-template-columns: 1fr;
+  max-width: 70rem;
+}
+
+.concourse__speaker {
+  position: relative;
+  width: min(100%, 235px);
+  justify-self: center;
+  border-radius: 999px 999px 0.85rem 0.85rem;
+  border: 1px solid rgba(240, 196, 138, 0.26);
+  background: rgba(7, 8, 11, 0.92);
+  overflow: hidden;
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.82),
+    0 0 32px rgba(240, 196, 138, 0.14);
+  opacity: 0;
+}
+
+.concourse__speaker::before {
+  content: '';
+  position: absolute;
+  inset: 6% 8% 14%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 196, 138, 0.24) 0%, transparent 72%);
+  filter: blur(18px);
+  animation: speakerAuraPulse 5.4s ease-in-out infinite;
+}
+
+.concourse__speaker img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 365px;
+  object-fit: cover;
+  object-position: center top;
+  mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+}
+
+@keyframes speakerAuraPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
 .concourse__grid {
   position: relative;
   z-index: 1;
-  width: min(100%, 70rem);
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem;
+  gap: 0.95rem;
   align-items: start;
+}
+
+@media (max-width: 1023px) {
+  .concourse__stage {
+    grid-template-columns: 1fr;
+  }
+
+  .concourse__speaker {
+    max-width: 175px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -71,7 +144,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .concourse__narration {
+  .concourse__narration,
+  .concourse__speaker {
     opacity: 1;
+  }
+
+  .concourse__speaker::before {
+    animation: none;
   }
 }
