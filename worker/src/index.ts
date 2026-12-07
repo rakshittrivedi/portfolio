@@ -1,3 +1,4 @@
+import { handleContactRequest } from './contact';
 import { handleChatRequest, type NavigatorEnv } from './navigator';
 import { checkRateLimit } from './rate-limit';
 
@@ -70,6 +71,15 @@ export default {
       : await checkRateLimit(clientIp);
     if (!rate.allowed) {
       return jsonResponse({ error: 'Too Many Requests' }, HTTP_STATUS.TOO_MANY_REQUESTS);
+    }
+
+    if (url.pathname === '/contact') {
+      if (request.method !== 'POST') {
+        return jsonResponse({ error: 'Method Not Allowed' }, HTTP_STATUS.METHOD_NOT_ALLOWED, {
+          Allow: 'POST',
+        });
+      }
+      return handleContactRequest(request, env, (res) => withResponseHeaders(res));
     }
 
     if (url.pathname === '/health') {

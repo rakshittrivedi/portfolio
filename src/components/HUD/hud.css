@@ -297,7 +297,7 @@
   max-width: 78rem;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: start;
   gap: 0.5rem;
 }
@@ -390,7 +390,8 @@
     align-self: flex-start;
   }
 
-  .r1-rail__stop[data-station-index='3'] .r1-rail__label {
+  .r1-rail__stop[data-station-index='3'] .r1-rail__label,
+  .r1-rail__stop[data-station-index='4'] .r1-rail__label {
     align-self: flex-end;
   }
 }

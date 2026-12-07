@@ -20,6 +20,9 @@ export interface NavigatorEnv {
   TURNSTILE_SECRET?: string;
   AI_MODEL?: string;
   AI?: WorkersAIBinding;
+  RESEND_API_KEY?: string;
+  CONTACT_TO_EMAIL?: string;
+  CONTACT_FROM_EMAIL?: string;
 }
 
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';

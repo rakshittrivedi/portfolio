@@ -28,9 +28,10 @@
   },
   "stations": [
     { "id": "home-base", "code": "01", "name": "Udaipur Platform", "scrollProgress": 0.0 },
-    { "id": "night-ride", "code": "02", "name": "Moonlit Viaduct", "scrollProgress": 0.35 },
-    { "id": "workshop", "code": "03", "name": "The Workshop", "scrollProgress": 0.72 },
-    { "id": "control-room", "code": "04", "name": "Control Cabin", "scrollProgress": 0.96 }
+    { "id": "night-ride", "code": "02", "name": "Moonlit Viaduct", "scrollProgress": 0.22 },
+    { "id": "workshop", "code": "03", "name": "The Workshop", "scrollProgress": 0.46 },
+    { "id": "control-room", "code": "04", "name": "Control Cabin", "scrollProgress": 0.68 },
+    { "id": "epilogue", "code": "05", "name": "Dawn Platform", "scrollProgress": 0.88 }
   ],
   "workshop": {
     "sceneAria": "Act II — The Workshop",
