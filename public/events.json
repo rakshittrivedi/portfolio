@@ -1,5 +1,17 @@
 [
   {
+    "slug": "hackx-40-2026",
+    "name": "HackX 4.0",
+    "year": "2026",
+    "cover": "/events/hackx-40-2026/cover.webp",
+    "photos": [
+      "/events/hackx-40-2026/01.webp",
+      "/events/hackx-40-2026/02.webp",
+      "/events/hackx-40-2026/03.webp",
+      "/events/hackx-40-2026/04.webp"
+    ]
+  },
+  {
     "slug": "techmanthan-2026",
     "name": "Techmanthan",
     "year": "2026",
@@ -9,6 +21,33 @@
       "/events/techmanthan-2026/02.webp",
       "/events/techmanthan-2026/03.webp",
       "/events/techmanthan-2026/04.webp"
+    ]
+  },
+  {
+    "slug": "muj-hackx-30-2025",
+    "name": "MUJ HackX 3.0",
+    "year": "2025",
+    "cover": "/events/muj-hackx-30-2025/cover.webp",
+    "photos": [
+      "/events/muj-hackx-30-2025/01.webp",
+      "/events/muj-hackx-30-2025/02.webp",
+      "/events/muj-hackx-30-2025/03.webp",
+      "/events/muj-hackx-30-2025/04.webp",
+      "/events/muj-hackx-30-2025/05.webp"
+    ]
+  },
+  {
+    "slug": "startup-talks-2025",
+    "name": "Startup Talks",
+    "year": "2025",
+    "cover": "/events/startup-talks-2025/cover.webp",
+    "photos": [
+      "/events/startup-talks-2025/01.webp",
+      "/events/startup-talks-2025/02.webp",
+      "/events/startup-talks-2025/03.webp",
+      "/events/startup-talks-2025/04.webp",
+      "/events/startup-talks-2025/05.webp",
+      "/events/startup-talks-2025/06.webp"
     ]
   }
 ]

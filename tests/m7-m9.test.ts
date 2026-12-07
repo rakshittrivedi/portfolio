@@ -61,7 +61,8 @@ describe('M7 Control Room, M8 Concourse & M9 Moments', () => {
       'Google Student Ambassador (Gemini Program 2026)',
       'ML internship at Infyntrek',
     ]);
-    expect(CONCOURSE_STALLS.find((s) => s.id === 'and-more')?.placeholder).toBe(true);
+    expect(CONCOURSE_STALLS.find((s) => s.id === 'and-more')?.pins).toHaveLength(3);
+    expect(CONCOURSE_STALLS.every((s) => s.content.length > 40)).toBe(true);
     expect(parseAct4NarrationLine(story)).toContain('A station is not only platforms.');
   });
 
@@ -70,9 +71,11 @@ describe('M7 Control Room, M8 Concourse & M9 Moments', () => {
       readFileSync(path.resolve(process.cwd(), 'public/events.json'), 'utf-8'),
     ) as unknown;
     const events = parseEventsJson(raw);
-    expect(events[0]?.name).toBe('Techmanthan');
-    expect(events[0]?.year).toBe('2026');
-    expect(events[0]?.photos).toHaveLength(4);
+    expect(events).toHaveLength(4);
+    const techmanthan = events.find((e) => e.slug === 'techmanthan-2026');
+    expect(techmanthan?.name).toBe('Techmanthan');
+    expect(techmanthan?.year).toBe('2026');
+    expect(techmanthan?.photos).toHaveLength(4);
     expect(webpToAvifUrl('/events/techmanthan-2026/cover.webp')).toBe(
       '/events/techmanthan-2026/cover.avif',
     );

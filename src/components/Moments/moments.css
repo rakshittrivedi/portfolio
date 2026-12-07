@@ -4,7 +4,7 @@
   min-height: 100dvh;
   width: 100%;
   overflow: hidden;
-  padding: clamp(5rem, 9vh, 6rem) clamp(1.25rem, 4vw, 3.5rem) clamp(5rem, 8vh, 6rem);
+  padding: clamp(4.25rem, 7vh, 5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(4.25rem, 7vh, 5rem);
   background:
     radial-gradient(ellipse 64% 48% at 50% 15%, rgba(240, 196, 138, 0.1) 0%, transparent 72%),
     linear-gradient(180deg, #07080b 0%, #0b0d13 100%);
@@ -13,7 +13,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 2.25rem;
+  gap: 1.25rem;
 }
 
 .moments__header {
@@ -44,11 +44,17 @@
 }
 
 .moments__grid {
-  width: min(100%, 74rem);
+  width: min(100%, 44rem);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 22.5rem));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-content: center;
-  gap: 1.35rem;
+  gap: 1rem;
+}
+
+@media (max-width: 720px) {
+  .moments__grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .hoarding {

@@ -26,7 +26,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.15rem 1.35rem;
+  padding: 0.9rem 1.2rem;
   border: 0;
   background: transparent;
   color: var(--color-white);
@@ -85,7 +85,10 @@
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  padding: 0 1.35rem;
+  padding: 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
   transition:
     max-height 0.35s var(--ease-out-expo),
     opacity 0.3s ease,
@@ -93,35 +96,35 @@
 }
 
 .concourse-stall[data-expanded='true'] .concourse-stall__body {
-  max-height: 22rem;
+  max-height: 30rem;
   opacity: 1;
-  padding-bottom: 1.25rem;
+  padding-bottom: 1rem;
 }
 
 .concourse-stall__copy {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 1.02rem;
-  line-height: 1.55;
+  font-size: 0.94rem;
+  line-height: 1.48;
   color: var(--color-ticket-cream);
 }
 
 .concourse-stall__pins {
-  margin: 0.35rem 0 0;
+  margin: 0.25rem 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .concourse-stall__pin {
-  padding: 0.55rem 0.75rem;
+  padding: 0.42rem 0.68rem;
   border-radius: 0.4rem;
   border-left: 2px solid var(--color-station-yellow);
   background: rgba(240, 196, 138, 0.08);
   font-family: var(--font-body);
-  font-size: 0.96rem;
+  font-size: 0.88rem;
   color: var(--color-ticket-cream);
 }
 

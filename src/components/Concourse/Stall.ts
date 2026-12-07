@@ -21,13 +21,18 @@ export interface StallHandle {
   destroy: () => void;
 }
 
-// TODO(C-11 in LAUNCH-CHECKLIST): Owner to supply confirmed items for "And a good deal more" stall.
 export const CONCOURSE_STALLS: readonly StallDefinition[] = [
   {
     id: 'loudspeaker',
     kicker: 'THE LOUDSPEAKER',
     title: 'Public Speaking',
-    content: 'I speak to large audiences.',
+    content:
+      'I speak to large audiences at campus stages, founder meetups, and AI/ML developer sessions. Half of holding a room is knowing your material cold; the other half is turning technical depth into something human.',
+    pins: [
+      'Startup Talks & Campus Stages',
+      'GDG AI/ML Sessions (GITS Udaipur)',
+      'Google Gemini Student Ambassador Talks',
+    ],
     iconPaths: [
       'M3 11 V15 L7 15 L14 19 V7 L7 11 Z',
       'M17 9 C18.8 10.8, 18.8 15.2, 17 17',
@@ -38,14 +43,21 @@ export const CONCOURSE_STALLS: readonly StallDefinition[] = [
     id: 'reading-room',
     kicker: 'THE READING ROOM',
     title: 'Research & Writing',
-    content: 'I write research papers.',
+    content:
+      'I write research papers alongside building prototypes — slowing fast ideas down until the experiments stand up on paper. Off the clock, my notebooks stay full of essays on history, philosophy, and mountain travel.',
+    pins: [
+      'Technical Research Papers',
+      'System Architecture & Experiment Notes',
+      'Philosophy, History & Long-Form Writing',
+    ],
     iconPaths: ['M4 5 H12 V19 H4 Z M12 5 H20 V19 H12 Z', 'M7 9 H10 M7 13 H10 M14 9 H17 M14 13 H17'],
   },
   {
     id: 'notice-board',
     kicker: 'THE NOTICE BOARD',
     title: 'Community & Roles',
-    content: 'Roles carried out on platforms alongside the main track:',
+    content:
+      'Platforms carried alongside the main track — organizing student workshops, shipping models, and helping teams hold together under pressure:',
     pins: [
       'GDG AI/ML Lead (college)',
       'Google Student Ambassador (Gemini Program 2026)',
@@ -57,8 +69,14 @@ export const CONCOURSE_STALLS: readonly StallDefinition[] = [
     id: 'and-more',
     kicker: 'OPEN STALL',
     title: 'And a good deal more',
-    content: 'More coming soon — owner to confirm.',
-    placeholder: true,
+    content:
+      'Away from keyboards and soldering benches, I follow space exploration, read history and philosophy, and head to the mountains whenever the world gets loud. Every project still starts from one question: how do I give more to what I am building?',
+    pins: [
+      'Space, History & Philosophy',
+      'Mountains & Quiet Notebooks',
+      'Friendly Neighbourhood Builder Ethos',
+    ],
+    placeholder: false,
     iconPaths: ['M6 12 H6.1', 'M12 12 H12.1', 'M18 12 H18.1'],
   },
 ];
@@ -89,12 +107,12 @@ export function mountStall(container: HTMLElement, def: StallDefinition): StallH
   const article = document.createElement('article');
   article.className = 'concourse-stall';
   article.dataset.stallId = def.id;
-  article.dataset.expanded = 'false';
+  article.dataset.expanded = 'true';
 
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'concourse-stall__trigger';
-  trigger.setAttribute('aria-expanded', 'false');
+  trigger.setAttribute('aria-expanded', 'true');
 
   const lead = document.createElement('span');
   lead.className = 'concourse-stall__lead';
@@ -120,7 +138,7 @@ export function mountStall(container: HTMLElement, def: StallDefinition): StallH
 
   const body = document.createElement('div');
   body.className = 'concourse-stall__body';
-  body.hidden = true;
+  body.hidden = false;
 
   if (def.placeholder) {
     const p = document.createElement('p');
@@ -150,7 +168,7 @@ export function mountStall(container: HTMLElement, def: StallDefinition): StallH
   article.append(trigger, body);
   container.appendChild(article);
 
-  let expanded = false;
+  let expanded = true;
   const setExpanded = (next: boolean): void => {
     expanded = next;
     article.dataset.expanded = String(expanded);
