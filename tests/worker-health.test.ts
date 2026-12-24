@@ -53,4 +53,23 @@ describe('M0-T04 / M0-T05 worker health, CORS, and rate-limit stub', () => {
       spy.mockRestore();
     }
   });
+
+  it('echoes configured ALLOWED_ORIGINS preview domains while locking out untrusted origins', async () => {
+    const allowedReq = new Request('https://example.workers.dev/health', {
+      method: 'GET',
+      headers: { Origin: 'https://portfolio-preview.vercel.app' },
+    });
+    const env = { ALLOWED_ORIGINS: 'https://rakshittrivedi.cv,https://*.vercel.app' };
+    const allowedRes = await worker.fetch(allowedReq, env);
+    expect(allowedRes.headers.get('Access-Control-Allow-Origin')).toBe(
+      'https://portfolio-preview.vercel.app',
+    );
+
+    const blockedReq = new Request('https://example.workers.dev/health', {
+      method: 'GET',
+      headers: { Origin: 'https://evil.example.com' },
+    });
+    const blockedRes = await worker.fetch(blockedReq, env);
+    expect(blockedRes.headers.get('Access-Control-Allow-Origin')).toBe('https://rakshittrivedi.cv');
+  });
 });

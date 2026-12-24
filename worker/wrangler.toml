@@ -4,6 +4,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+ALLOWED_ORIGINS = "https://rakshittrivedi.cv,https://*.vercel.app"
 
 [ai]
 binding = "AI"
