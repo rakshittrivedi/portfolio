@@ -11,5 +11,5 @@ binding = "AI"
 
 [[kv_namespaces]]
 binding = "RATE_LIMIT"
-id = "rate-limit-kv-placeholder"
-preview_id = "rate-limit-kv-preview-placeholder"
+id = "5c9615df472146558b21549b4756d109"
+preview_id = "aa82cd7684034aebb96fa0a10b025d23"

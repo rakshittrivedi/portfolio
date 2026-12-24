@@ -12,9 +12,12 @@ assets/generated/**
 .env.*
 .dev.vars
 .dev.vars.*
+.vercel/
 .wrangler/
 coverage/
 playwright-report/
 test-results/
 .DS_Store
 Thumbs.db
+.vercel
+.env*

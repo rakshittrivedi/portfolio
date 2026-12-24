@@ -90,19 +90,21 @@ export async function handleChatRequest(
   const turnstileToken = typeof body?.turnstileToken === 'string' ? body.turnstileToken : '';
   const clientIp = request.headers.get('CF-Connecting-IP') ?? 'unknown';
 
-  const verified = await validateTurnstile(
-    turnstileToken,
-    clientIp,
-    env.TURNSTILE_SECRET,
-    deps.fetchFn,
-  );
-  if (!verified) {
-    return jsonHeadersWrapper(
-      new Response(JSON.stringify({ error: 'Turnstile verification failed' }), {
-        status: 403,
-        headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      }),
+  if (env.TURNSTILE_SECRET) {
+    const verified = await validateTurnstile(
+      turnstileToken,
+      clientIp,
+      env.TURNSTILE_SECRET,
+      deps.fetchFn,
     );
+    if (!verified) {
+      return jsonHeadersWrapper(
+        new Response(JSON.stringify({ error: 'Turnstile verification failed' }), {
+          status: 403,
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        }),
+      );
+    }
   }
 
   const rate = await checkRateLimit(clientIp, env.RATE_LIMIT);
