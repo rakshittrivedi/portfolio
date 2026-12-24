@@ -59,15 +59,32 @@ function createHoardingFrameSvg(): SVGSVGElement {
   svg.setAttribute('aria-hidden', 'true');
 
   const rect = document.createElementNS(SVG_NS, 'rect');
-  rect.setAttribute('x', '2');
-  rect.setAttribute('y', '2');
-  rect.setAttribute('width', '396');
-  rect.setAttribute('height', '256');
-  rect.setAttribute('rx', '8');
+  rect.setAttribute('x', '1');
+  rect.setAttribute('y', '1');
+  rect.setAttribute('width', '398');
+  rect.setAttribute('height', '258');
+  rect.setAttribute('rx', '6');
   rect.setAttribute('fill', 'none');
-  rect.setAttribute('stroke', 'var(--color-station-yellow)');
-  rect.setAttribute('stroke-width', '4');
+  rect.setAttribute('stroke', 'rgba(240, 196, 138, 0.32)');
+  rect.setAttribute('stroke-width', '1');
   svg.appendChild(rect);
+
+  const cornerGroup = document.createElementNS(SVG_NS, 'g');
+  cornerGroup.setAttribute('fill', 'none');
+  cornerGroup.setAttribute('stroke', 'var(--color-station-yellow)');
+  cornerGroup.setAttribute('stroke-width', '1.6');
+  cornerGroup.setAttribute('stroke-linecap', 'square');
+  for (const d of [
+    'M 1 18 L 1 6 Q 1 1 6 1 L 18 1',
+    'M 382 1 L 394 1 Q 399 1 399 6 L 399 18',
+    'M 1 242 L 1 254 Q 1 259 6 259 L 18 259',
+    'M 382 259 L 394 259 Q 399 259 399 254 L 399 242',
+  ]) {
+    const corner = document.createElementNS(SVG_NS, 'path');
+    corner.setAttribute('d', d);
+    cornerGroup.appendChild(corner);
+  }
+  svg.appendChild(cornerGroup);
   return svg;
 }
 

@@ -68,8 +68,8 @@
   z-index: 2;
   width: min(100%, 78rem);
   display: grid;
-  grid-template-columns: minmax(210px, 0.27fr) minmax(0, 1fr);
-  gap: clamp(1rem, 2.2vw, 2rem);
+  grid-template-columns: minmax(230px, 0.29fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.2vw, 2.25rem);
   align-items: center;
 }
 
@@ -81,26 +81,36 @@
 .control-room__portrait {
   position: relative;
   justify-self: center;
-  width: min(100%, 275px);
-  border-radius: 999px 999px 0.85rem 0.85rem;
-  border: 1px solid rgba(95, 230, 255, 0.34);
-  background: rgba(7, 8, 11, 0.94);
-  overflow: hidden;
-  box-shadow:
-    0 22px 54px rgba(0, 0, 0, 0.82),
-    0 0 32px rgba(95, 230, 255, 0.14);
+  width: min(100%, 310px);
+  overflow: visible;
   opacity: 0;
+}
+
+.control-room__portrait::before {
+  content: '';
+  position: absolute;
+  inset: 6% -14% 12% -14%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 48% 38%,
+    rgba(95, 230, 255, 0.18) 0%,
+    rgba(240, 196, 138, 0.08) 44%,
+    transparent 74%
+  );
+  filter: blur(24px);
 }
 
 .control-room__portrait img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 455px;
-  object-fit: cover;
+  max-height: 465px;
+  object-fit: contain;
   object-position: center bottom;
-  mask-image: linear-gradient(180deg, #000 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent 100%);
+  filter: contrast(1.05) drop-shadow(0 24px 48px rgba(0, 0, 0, 0.86));
 }
 
 .control-room__console {

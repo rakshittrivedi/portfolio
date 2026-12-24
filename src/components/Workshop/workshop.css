@@ -209,31 +209,40 @@
 
 :root[data-rev='r1'] .workshop__maker {
   position: absolute;
-  left: clamp(0.75rem, 1.8vw, 1.85rem);
-  bottom: 3rem;
-  width: clamp(165px, 16.5vw, 232px);
+  left: clamp(0.45rem, 1.8vw, 2rem);
+  bottom: 2.35rem;
+  width: clamp(180px, 18.5vw, 265px);
   z-index: 2;
   pointer-events: none;
-  border-radius: 999px 999px 0.85rem 0.85rem;
-  border: 1px solid rgba(240, 196, 138, 0.28);
-  background: rgba(7, 8, 11, 0.94);
-  overflow: hidden;
-  box-shadow:
-    0 22px 54px rgba(0, 0, 0, 0.86),
-    0 0 34px rgba(240, 196, 138, 0.14);
+  overflow: visible;
   opacity: 0;
+}
+
+:root[data-rev='r1'] .workshop__maker::before {
+  content: '';
+  position: absolute;
+  inset: 6% -12% 10% -12%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 54% 44%,
+    rgba(240, 196, 138, 0.22) 0%,
+    rgba(240, 196, 138, 0.08) 46%,
+    transparent 74%
+  );
+  filter: blur(22px);
 }
 
 :root[data-rev='r1'] .workshop__maker img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 390px;
-  object-fit: cover;
+  max-height: 410px;
+  object-fit: contain;
   object-position: center bottom;
-  mask-image: linear-gradient(180deg, #000 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%);
-  filter: contrast(1.04);
+  mask-image: linear-gradient(180deg, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent 100%);
+  filter: contrast(1.04) drop-shadow(0 24px 48px rgba(0, 0, 0, 0.85));
 }
 
 :root[data-rev='r1'] .workshop__lamp-cone {

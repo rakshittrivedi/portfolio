@@ -6,6 +6,10 @@ import { DEFAULT_CONTACT_RECIPIENT, MAX_CONTACT_MESSAGE_CHARS } from '../../../w
 import { getTurnstileToken } from '../Navigator/turnstile';
 import './epilogue.css';
 
+const suitCutoutAssets = import.meta.glob<string>('../../../assets/generated/closeup-suit.webp', {
+  eager: true,
+  import: 'default',
+});
 const openFaceAssets = import.meta.glob<string>('../../../assets/source/people/open-face.png', {
   eager: true,
   import: 'default',
@@ -314,7 +318,7 @@ export function mountEpilogue(container: HTMLElement): EpilogueHandle {
 
   const cutoutWrap = document.createElement('div');
   cutoutWrap.className = 'epilogue__cutout';
-  const cutoutSrc = Object.values(openFaceAssets)[0];
+  const cutoutSrc = Object.values(suitCutoutAssets)[0] ?? Object.values(openFaceAssets)[0];
   if (cutoutSrc) {
     const img = document.createElement('img');
     img.src = cutoutSrc;

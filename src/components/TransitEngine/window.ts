@@ -4,7 +4,7 @@ import './window.css';
 
 export const WINDOW_REFLECTION_RANGE_PX = 3;
 
-const passengerAssets = import.meta.glob<string>('../../../assets/generated/act1-passenger.webp', {
+const passengerAssets = import.meta.glob<string>('../../../assets/generated/closeup-collar.webp', {
   eager: true,
   import: 'default',
 });

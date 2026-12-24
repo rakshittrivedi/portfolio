@@ -71,26 +71,25 @@
 
 .concourse__speaker {
   position: relative;
-  width: min(100%, 285px);
+  width: min(100%, 335px);
   justify-self: center;
-  border-radius: 999px 999px 0.85rem 0.85rem;
-  border: 1px solid rgba(240, 196, 138, 0.28);
-  background: rgba(7, 8, 11, 0.94);
-  overflow: hidden;
-  box-shadow:
-    0 22px 54px rgba(0, 0, 0, 0.84),
-    0 0 34px rgba(240, 196, 138, 0.15);
+  overflow: visible;
   opacity: 0;
 }
 
 .concourse__speaker::before {
   content: '';
   position: absolute;
-  inset: 6% 8% 14%;
+  inset: 4% -14% 12% -14%;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(240, 196, 138, 0.24) 0%, transparent 72%);
-  filter: blur(18px);
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(240, 196, 138, 0.22) 0%,
+    rgba(240, 196, 138, 0.08) 46%,
+    transparent 74%
+  );
+  filter: blur(26px);
   animation: speakerAuraPulse 5.4s ease-in-out infinite;
 }
 
@@ -98,11 +97,12 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: 465px;
-  object-fit: cover;
+  max-height: 495px;
+  object-fit: contain;
   object-position: center bottom;
-  mask-image: linear-gradient(180deg, #000 90%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
+  filter: contrast(1.04) drop-shadow(0 26px 52px rgba(0, 0, 0, 0.88));
 }
 
 @keyframes speakerAuraPulse {
