@@ -259,8 +259,8 @@ export function mountControlRoom(container: HTMLElement): ControlRoomHandle {
   narrationEl.textContent = CONTROL_ROOM_FALLBACK_NARRATION;
   header.append(kicker, narrationEl);
 
-  const topRow = document.createElement('div');
-  topRow.className = 'control-room__toprow';
+  const stage = document.createElement('div');
+  stage.className = 'control-room__stage';
 
   const directorSrc = Object.values(controlDirectorAssets)[0];
   let portraitWrap: HTMLDivElement | null = null;
@@ -274,18 +274,25 @@ export function mountControlRoom(container: HTMLElement): ControlRoomHandle {
     img.loading = 'lazy';
     img.decoding = 'async';
     portraitWrap.appendChild(img);
-    topRow.appendChild(portraitWrap);
+    stage.appendChild(portraitWrap);
+  } else {
+    stage.dataset.solo = 'true';
   }
+
+  const consoleCol = document.createElement('div');
+  consoleCol.className = 'control-room__console';
 
   const mimic = document.createElement('div');
   mimic.className = 'control-room__mimic';
   mimic.appendChild(createMimicBoardSvg());
-  topRow.appendChild(mimic);
 
   const frame = document.createElement('div');
   frame.className = 'control-room__frame';
 
-  section.append(createCabinBackdropSvg(), createGrainOverlaySvg(), header, topRow, frame);
+  consoleCol.append(mimic, frame);
+  stage.appendChild(consoleCol);
+
+  section.append(createCabinBackdropSvg(), createGrainOverlaySvg(), header, stage);
   container.appendChild(section);
 
   const pulledIds = new Set<string>();

@@ -209,18 +209,18 @@
 
 :root[data-rev='r1'] .workshop__maker {
   position: absolute;
-  left: clamp(0.75rem, 2.2vw, 2.25rem);
-  bottom: 3.4rem;
-  width: clamp(148px, 14vw, 210px);
+  left: clamp(0.75rem, 1.8vw, 1.85rem);
+  bottom: 3rem;
+  width: clamp(165px, 16.5vw, 232px);
   z-index: 2;
   pointer-events: none;
-  border-radius: 999px 999px 0.75rem 0.75rem;
-  border: 1px solid rgba(240, 196, 138, 0.24);
-  background: rgba(7, 8, 11, 0.92);
+  border-radius: 999px 999px 0.85rem 0.85rem;
+  border: 1px solid rgba(240, 196, 138, 0.28);
+  background: rgba(7, 8, 11, 0.94);
   overflow: hidden;
   box-shadow:
-    0 20px 52px rgba(0, 0, 0, 0.82),
-    0 0 28px rgba(240, 196, 138, 0.12);
+    0 22px 54px rgba(0, 0, 0, 0.86),
+    0 0 34px rgba(240, 196, 138, 0.14);
   opacity: 0;
 }
 
@@ -228,8 +228,11 @@
   display: block;
   width: 100%;
   height: auto;
-  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  max-height: 390px;
+  object-fit: cover;
+  object-position: center bottom;
+  mask-image: linear-gradient(180deg, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%);
   filter: contrast(1.04);
 }
 

@@ -59,7 +59,7 @@
   z-index: 1;
   width: min(100%, 78rem);
   display: grid;
-  grid-template-columns: minmax(195px, 0.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(215px, 0.27fr) minmax(0, 1fr);
   gap: clamp(1rem, 2vw, 1.75rem);
   align-items: center;
 }
@@ -71,15 +71,15 @@
 
 .concourse__speaker {
   position: relative;
-  width: min(100%, 235px);
+  width: min(100%, 285px);
   justify-self: center;
   border-radius: 999px 999px 0.85rem 0.85rem;
-  border: 1px solid rgba(240, 196, 138, 0.26);
-  background: rgba(7, 8, 11, 0.92);
+  border: 1px solid rgba(240, 196, 138, 0.28);
+  background: rgba(7, 8, 11, 0.94);
   overflow: hidden;
   box-shadow:
-    0 22px 54px rgba(0, 0, 0, 0.82),
-    0 0 32px rgba(240, 196, 138, 0.14);
+    0 22px 54px rgba(0, 0, 0, 0.84),
+    0 0 34px rgba(240, 196, 138, 0.15);
   opacity: 0;
 }
 
@@ -98,11 +98,11 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: 365px;
+  max-height: 465px;
   object-fit: cover;
-  object-position: center top;
-  mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+  object-position: center bottom;
+  mask-image: linear-gradient(180deg, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 90%, transparent 100%);
 }
 
 @keyframes speakerAuraPulse {
