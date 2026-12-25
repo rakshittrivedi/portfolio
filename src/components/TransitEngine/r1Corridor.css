@@ -25,39 +25,20 @@
   inset: 0;
   z-index: 2;
   background:
+    var(--temp-ride),
     linear-gradient(
       90deg,
-      rgba(7, 8, 11, 0.78) 0%,
-      rgba(7, 8, 11, 0.36) 44%,
-      rgba(7, 8, 11, 0.08) 100%
+      rgba(7, 8, 11, 0.54) 0%,
+      rgba(7, 8, 11, 0.16) 44%,
+      rgba(7, 8, 11, 0.04) 100%
     ),
-    radial-gradient(ellipse 75% 65% at 56% 54%, transparent 38%, rgba(7, 8, 11, 0.72) 100%);
+    radial-gradient(ellipse 82% 72% at 56% 52%, transparent 46%, rgba(7, 8, 11, 0.58) 100%);
   pointer-events: none;
 }
 
+/* Suppress duplicate floating station chip in R1 (HUD displays active station) */
 .r1-corridor__plate {
-  position: absolute;
-  z-index: 3;
-  right: clamp(1.25rem, 5vw, 4rem);
-  top: clamp(5.5rem, 12vh, 7.25rem);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  background: rgba(10, 12, 18, 0.66);
-  border: 1px solid rgba(240, 196, 138, 0.28);
-  backdrop-filter: blur(10px);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-ticket-cream);
-  opacity: 0;
-  transform: translateY(-6px);
-  transition:
-    opacity 0.5s var(--ease-out-expo),
-    transform 0.5s var(--ease-out-expo);
+  display: none;
 }
 
 .r1-corridor__plate[data-visible='true'] {

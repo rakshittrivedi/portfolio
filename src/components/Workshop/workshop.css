@@ -141,7 +141,7 @@
 :root[data-rev='r1'] .workshop-plaque {
   position: relative;
   padding: 0.45rem 1.15rem;
-  border-radius: 0.2rem;
+  border-radius: 0.25rem;
   background: linear-gradient(180deg, #ede2cc 0%, #d4be96 100%);
   color: #181410;
   border: 1px solid rgba(240, 196, 138, 0.72);
@@ -150,10 +150,11 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
     inset 0 -1px 0 rgba(70, 48, 22, 0.35);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  max-width: 100%;
 }
 
 :root[data-rev='r1'] .workshop-plaque::before,
@@ -177,41 +178,59 @@
   right: 0.38rem;
 }
 
-/* R1 Direction: Painted dark tungsten workshop scene, serif narration & motif */
+/* R1 Direction: Painted tungsten workshop scene, serif narration & motif */
 :root[data-rev='r1'] .workshop {
-  background-color: var(--color-ink-navy);
+  background-color: var(--surface-0, #07080b);
+  min-height: min(100dvh, 720px);
 }
 
 :root[data-rev='r1'] .workshop__room {
-  background: radial-gradient(ellipse 68% 58% at 50% 24%, rgba(240, 196, 138, 0.12), #07080b 75%);
+  background: var(--temp-workshop), var(--surface-0, #07080b);
 }
 
 :root[data-rev='r1'] .workshop__narration {
-  top: clamp(4.75rem, 9.5vh, 6rem);
+  top: calc(var(--hud-h, 4.5rem) + 1rem);
   font-family: var(--font-body);
   font-style: italic;
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
-  color: var(--color-ticket-cream);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  color: var(--text-primary, #f2f4f6);
+}
+
+:root[data-rev='r1'] .workshop__shelf-zone {
+  top: calc(var(--hud-h, 4.5rem) + 4.35rem);
+  width: min(92vw, 72rem);
+}
+
+:root[data-rev='r1'] .workshop__hotspots-zone {
+  top: calc(var(--hud-h, 4.5rem) + 8.1rem);
+  bottom: calc(var(--rail-h, 3.75rem) + 2.25rem);
+  left: clamp(230px, 20vw, 290px);
+  right: clamp(1.5rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  place-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
 }
 
 :root[data-rev='r1'] .workshop__motif {
   position: absolute;
   right: clamp(1.25rem, 3vw, 2.5rem);
-  bottom: clamp(4.75rem, 8.5vh, 5.75rem);
+  bottom: calc(var(--rail-h, 3.75rem) + 0.65rem);
   z-index: 3;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(240, 196, 138, 0.45);
+  color: var(--accent, #f0c48a);
   pointer-events: none;
 }
 
 :root[data-rev='r1'] .workshop__maker {
   position: absolute;
-  left: clamp(0.45rem, 1.8vw, 2rem);
-  bottom: 2.35rem;
-  width: clamp(180px, 18.5vw, 265px);
+  left: clamp(0.5rem, 1.4vw, 1.5rem);
+  bottom: var(--rail-h, 3.75rem);
+  width: clamp(175px, 16vw, 225px);
   z-index: 2;
   pointer-events: none;
   overflow: visible;
@@ -237,7 +256,7 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: 410px;
+  max-height: min(50vh, 360px);
   object-fit: contain;
   object-position: center bottom;
   mask-image: linear-gradient(180deg, #000 84%, transparent 100%);
@@ -274,20 +293,63 @@
 }
 
 @media (max-width: 900px) {
+  :root[data-rev='r1'] .workshop {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  :root[data-rev='r1'] .workshop__room {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: calc(var(--hud-h, 5.75rem) + 1rem) 0.9rem calc(var(--rail-h, 3.5rem) + 1.25rem);
+  }
+
   :root[data-rev='r1'] .workshop__narration {
-    top: 4.5rem;
-    font-size: 0.98rem;
+    position: static;
+    transform: none;
+    width: 100%;
+    font-size: 1.08rem;
+    opacity: 1;
+    order: 1;
+  }
+
+  :root[data-rev='r1'] .workshop__shelf-zone {
+    position: static;
+    transform: none;
+    width: 100%;
+    order: 2;
+    gap: 0.55rem;
+  }
+
+  :root[data-rev='r1'] .workshop__hotspots-zone {
+    position: static;
+    inset: auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 0.75rem;
+    padding: 0;
+    order: 3;
   }
 
   :root[data-rev='r1'] .workshop__motif {
-    display: none;
+    position: static;
+    order: 4;
+    text-align: center;
   }
 
   :root[data-rev='r1'] .workshop__maker {
-    width: 120px;
-    left: 0.25rem;
-    bottom: 2.5rem;
-    opacity: 0.28 !important;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 185px;
+    margin: 0.25rem auto 0;
+    opacity: 1 !important;
+    order: 5;
   }
 }
 

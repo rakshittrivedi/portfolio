@@ -115,7 +115,9 @@ export function mountNarration(container: HTMLElement, linesInput?: string[]): N
 
     const shownAt = shownAtMs.get(index) ?? 0;
     const elapsed = performance.now() - shownAt;
-    const remainingHold = Math.max(0, NARRATION_HOLD_MIN_MS - elapsed);
+    const words = (el.textContent ?? '').trim().split(/\s+/).filter(Boolean).length;
+    const readHoldMs = Math.max(NARRATION_HOLD_MIN_MS, words * 220);
+    const remainingHold = Math.max(0, readHoldMs - elapsed);
 
     if (remainingHold > 0 && typeof window !== 'undefined') {
       const timer = window.setTimeout(() => {
@@ -138,9 +140,11 @@ export function mountNarration(container: HTMLElement, linesInput?: string[]): N
       return;
     }
 
+    // Never allow two narration lines to overlap simultaneously
     for (let i = 0; i < lineElements.length; i++) {
       if (i !== index) {
-        hideLine(i);
+        clearPendingHide(i);
+        performFadeOut(i);
       }
     }
 

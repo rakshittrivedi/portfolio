@@ -79,8 +79,8 @@ export async function mountR1WebGLCorridor(
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x07080b);
-  scene.fog = new THREE.FogExp2(0x07080b, 0.012);
+  scene.background = new THREE.Color(0x090c14);
+  scene.fog = new THREE.FogExp2(0x090c14, 0.0085);
 
   const w0 = wrapper.clientWidth || window.innerWidth || 1280;
   const h0 = wrapper.clientHeight || window.innerHeight || 720;
@@ -96,20 +96,20 @@ export async function mountR1WebGLCorridor(
     map: glowTex,
     color: 0xf0c48a,
     transparent: true,
-    opacity: 0.28,
+    opacity: 0.5,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
   const horizonSprite = new THREE.Sprite(horizonSpriteMat);
   horizonSprite.position.set(1.2, 3.8, -145);
-  horizonSprite.scale.set(110, 48, 1);
+  horizonSprite.scale.set(130, 56, 1);
   scene.add(horizonSprite);
 
   const moonSpriteMat = new THREE.SpriteMaterial({
     map: glowTex,
-    color: 0xeaf0fa,
+    color: 0xdce8fa,
     transparent: true,
-    opacity: 0.22,
+    opacity: 0.36,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
@@ -142,14 +142,14 @@ export async function mountR1WebGLCorridor(
 
   // Crisp glowing twin broad-gauge rail lines & outer ballast guide lines
   const railLineMat = new THREE.LineBasicMaterial({
-    color: 0xf0e9dc,
+    color: 0xf7f2e8,
     transparent: true,
-    opacity: 0.78,
+    opacity: 0.96,
   });
   const guideLineMat = new THREE.LineBasicMaterial({
     color: 0xf0c48a,
     transparent: true,
-    opacity: 0.24,
+    opacity: 0.48,
   });
 
   const makeLongLine = (x: number, y: number, mat: import('three').LineBasicMaterial) => {
@@ -188,9 +188,9 @@ export async function mountR1WebGLCorridor(
   const sleeperGeo = new THREE.BufferGeometry();
   sleeperGeo.setAttribute('position', new THREE.BufferAttribute(sleeperPos, 3));
   const sleeperMat = new THREE.LineBasicMaterial({
-    color: 0xc2bcb0,
+    color: 0xd8d2c6,
     transparent: true,
-    opacity: 0.34,
+    opacity: 0.62,
   });
   const sleeperLines = new THREE.LineSegments(sleeperGeo, sleeperMat);
   scene.add(sleeperLines);
@@ -220,9 +220,9 @@ export async function mountR1WebGLCorridor(
   const portalGeo = new THREE.BufferGeometry();
   portalGeo.setAttribute('position', new THREE.BufferAttribute(portalPos, 3));
   const portalMat = new THREE.LineBasicMaterial({
-    color: 0xe6dfd3,
+    color: 0xf0e9dc,
     transparent: true,
-    opacity: 0.38,
+    opacity: 0.68,
   });
   const portalLines = new THREE.LineSegments(portalGeo, portalMat);
   scene.add(portalLines);
@@ -237,7 +237,7 @@ export async function mountR1WebGLCorridor(
   const archMat = new THREE.LineBasicMaterial({
     color: 0xf0c48a,
     transparent: true,
-    opacity: 0.28,
+    opacity: 0.56,
   });
   const archLines = new THREE.LineSegments(archGeo, archMat);
   scene.add(archLines);

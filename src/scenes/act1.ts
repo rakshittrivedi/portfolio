@@ -97,7 +97,7 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
     const dynamicMaxRadius = Math.hypot(width, height) * 1.1;
 
     if (r1Corridor) {
-      r1Corridor.showStationPlate(station.name, stationIndex);
+      // Station indicator is shown cleanly in the top HUD (no duplicate floating chip in R1).
     } else if (pulseLayer && paintFlood) {
       const scaledConfig: PulseConfig = {
         ...station.pulseConfig,
@@ -134,7 +134,11 @@ export function initAct1(mainContainer: HTMLElement): Act1Handle {
       void runStationArrival(latestStation);
     }
 
-    const nextNarration = getActiveNarrationIndex(clamped, NARRATION_WAYPOINTS);
+    const r1Waypoints = [
+      { index: 0, scrollProgress: 0.0, exitProgress: 0.48 },
+      { index: 1, scrollProgress: 0.5, exitProgress: 0.98 },
+    ];
+    const nextNarration = getActiveNarrationIndex(clamped, r1 ? r1Waypoints : NARRATION_WAYPOINTS);
     if (nextNarration !== activeNarration) {
       activeNarration = nextNarration;
       stage.dataset.narrationIndex = String(nextNarration);
