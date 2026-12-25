@@ -1,0 +1,153 @@
+{
+  "capturedAt": "2026-12-25T13:21:43.929Z",
+  "errors": [],
+  "viewports": {
+    "390": {
+      "overflowX": false,
+      "scrollHeight": 11894,
+      "modalAudit": {
+        "portaledToBody": true,
+        "bodyOverflow": "hidden",
+        "backdropFilter": "blur(10px)",
+        "panelZ": "150",
+        "svgMinFs": 12
+      },
+      "bodyOverflowAfterClose": "visible",
+      "smallText": [
+        {
+          "sel": "button.billboard__caption-tab",
+          "fs": 10.4,
+          "text": "01"
+        },
+        {
+          "sel": "button.billboard__caption-tab",
+          "fs": 10.4,
+          "text": "02"
+        },
+        {
+          "sel": "button.billboard__caption-tab",
+          "fs": 10.4,
+          "text": "03"
+        },
+        {
+          "sel": "button.billboard__caption-tab",
+          "fs": 10.4,
+          "text": "04"
+        }
+      ],
+      "lowContrast": [
+        {
+          "sel": "h1#billboard-owner-name.billboard__name",
+          "ratio": 1.92,
+          "text": "Rakshit Trivedi"
+        },
+        {
+          "sel": "div.workshop-plaque",
+          "ratio": 1.09,
+          "text": "Mentaify — AI student wellness app · SIH 2025"
+        },
+        {
+          "sel": "div.workshop-plaque",
+          "ratio": 1.09,
+          "text": "Prashikshan — Smart India Hackathon · ~1,000 act"
+        }
+      ],
+      "placeholders": [
+        {
+          "id": "epilogue-name",
+          "ratio": 6.68
+        },
+        {
+          "id": "epilogue-email",
+          "ratio": 6.68
+        },
+        {
+          "id": "epilogue-message",
+          "ratio": 6.68
+        }
+      ],
+      "restingOverlaps": []
+    },
+    "768": {
+      "overflowX": false,
+      "scrollHeight": 14104,
+      "modalAudit": null
+    },
+    "1280": {
+      "overflowX": false,
+      "scrollHeight": 9484,
+      "modalAudit": {
+        "portaledToBody": true,
+        "bodyOverflow": "hidden",
+        "backdropFilter": "blur(10px)",
+        "panelZ": "150",
+        "svgMinFs": 12
+      },
+      "bodyOverflowAfterClose": "visible",
+      "smallText": [
+        {
+          "sel": "button.billboard__caption-tab",
+          "fs": 10.4,
+          "text": "01"
+        },
+        {
+          "sel": "button.billboard__caption-tab",
+          "fs": 10.4,
+          "text": "02"
+        },
+        {
+          "sel": "button.billboard__caption-tab",
+          "fs": 10.4,
+          "text": "03"
+        },
+        {
+          "sel": "button.billboard__caption-tab",
+          "fs": 10.4,
+          "text": "04"
+        }
+      ],
+      "lowContrast": [
+        {
+          "sel": "h1#billboard-owner-name.billboard__name",
+          "ratio": 1.92,
+          "text": "Rakshit Trivedi"
+        },
+        {
+          "sel": "div.workshop-plaque",
+          "ratio": 1.09,
+          "text": "Mentaify — AI student wellness app · SIH 2025"
+        },
+        {
+          "sel": "div.workshop-plaque",
+          "ratio": 1.09,
+          "text": "Prashikshan — Smart India Hackathon · ~1,000 act"
+        }
+      ],
+      "placeholders": [
+        {
+          "id": "epilogue-name",
+          "ratio": 6.68
+        },
+        {
+          "id": "epilogue-email",
+          "ratio": 6.68
+        },
+        {
+          "id": "epilogue-message",
+          "ratio": 6.68
+        }
+      ],
+      "restingOverlaps": []
+    },
+    "1440": {
+      "overflowX": false,
+      "scrollHeight": 11494,
+      "modalAudit": null
+    },
+    "1920": {
+      "overflowX": false,
+      "scrollHeight": 13654,
+      "modalAudit": null
+    }
+  }
+}

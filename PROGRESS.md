@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** UI/UX Polish R2 — Phase 1, Phase 2 & Phase 3 (P0) Complete (stopped at P0 checkpoint for owner review)
+- **Current Milestone:** UI/UX Polish R2 — Complete (`R2-P1P2` + 5-width automated verification done on `ui/r2-polish`)
 - **Active Branch:** `ui/r2-polish` (branched from tag `pre-ui-r2` @ `76cec61`)
-- **Last Completed Task ID:** `R2-P0` (Tokens/z-index/layout vars, 7-stop clickable rail, dynamic next-section HUD button, docked Skip link, Home Base legible name + Part 1–4 controls + seam fix, Ride 22–34px single-line narration + brighter corridor, Workshop 3×2/2×3 visible-label hotspots with zero overlap)
-- **Next Task ID:** `R2-P1P2` (Type floor across Control/Concourse/Gallery/Epilogue/Footer, Architecture modal SVG scaling + blur/scroll lock/focus trap/plaque stacking, Concourse summary expand controls, Workshop↔Control separation, responsive Gallery, Footer & Contact Form contrast/clipping — awaiting approval)
+- **Last Completed Task ID:** `R2-P1P2` (Type floor `>= 12px`, semantic surfaces/temp/card variants, portaled Architecture modal with `blur(10px)` + scroll lock + `VIEW_W=1080` + `12px` SVG floor, Control Cabin separation & `'act-3'` HUD ID fix, collapsed Concourse summary cards, full-width responsive Gallery, integrated obsidian/gold Epilogue & Footer with `6.68:1` placeholders, clipped mobile Workshop overflow, 5-width CDP verification in `scripts/verify-ui-overlap.mjs`)
+- **Next Task ID:** Owner review & optional merge (NOTE: do not push `ui/r2-polish` to `main` without considering Vercel GitHub auto-build lacking gitignored `assets/generated/` cutouts; Home Base remains at `pre-ui-r2` per owner override)
 
 ## Source of Truth Verified
 - `/requirements.md`
@@ -28,6 +28,7 @@
 
 - Built M3 Transit Engine & HUD (`src/components/TransitEngine/` sky, silhouettes, pulse, paintFlood, particles, Narration, window; `src/components/HUD/HUD.ts`; `src/data/stations.ts`; `src/scenes/act1.ts`), wired after `"boarded"` alongside Prologue.
 - Built M4 Workshop (`src/components/Workshop/` room background + grain + entry narration, 6 hotspots with monochrome SVG icons, 2 non-interactive shelf plaques, camera push/pull, accessible dialog panel with Tab focus trap and Escape close), wired after Act I in `src/main.ts`.
+- Completed R2 UI/UX Polish (`ui/r2-polish`): reverted Home Base (`Billboard.ts`/`billboard.css`) back to `pre-ui-r2` per owner preference (`b009703`); fixed `HUD.ts` section ID (`'control-room'` -> `'act-3'`), widened `ArchDiagram.ts` (`VIEW_W=1080`, `NODE_W=152`, `svgMinFs: 12`), portaled `.workshop-dimmer` & `.arch-panel` to `document.body` with scroll lock and `backdrop-filter: blur(10px)` (vendor prefix ordered before standard rule so LightningCSS keeps both), clipped `.workshop` overflow below `900px` and `.workshop-hotspot__aura` inside cards, compacted Epilogue/Footer to fit `1280x720` cleanly, and verified zero horizontal overflow across `390/768/1280/1440/1920` and zero resting overlaps at `390` and `1280` (`qa/after-r2/audit-after-r2.json`).
 
 ## Open Blockers & Missing Assets
 1. **RESOLVED (`autograph`):** Seed `1` autograph locked and generated in `assets/autograph.svg` and `assets/autograph-stroke.svg` (`design.md § 11.5`); `Loader.ts` updated to animate `.autograph-mask-path` strokes cleanly.
