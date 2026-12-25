@@ -134,12 +134,22 @@ function createR1StationBackdropSvg(): SVGSVGElement {
 
   defs.append(skyGrad, lampGlowLeft, lampGlowRight, beamGrad, bokehBlur);
 
-  // Night canvas + soft continuous sodium lamp wash (no vertical center seam)
+  // Night canvas + dual sodium lamp atmospheric cones + diagonal volumetric lamp shafts
   svg.append(
     defs,
     createSvgEl('rect', { width: '1440', height: '900', fill: 'url(#r1-station-sky)' }),
     createSvgEl('rect', { width: '1440', height: '900', fill: 'url(#r1-lamp-glow-left)' }),
     createSvgEl('rect', { width: '1440', height: '900', fill: 'url(#r1-lamp-glow-right)' }),
+    createSvgEl('polygon', {
+      points: '370,74 440,74 620,860 150,860',
+      fill: 'url(#r1-lamp-beam)',
+      opacity: '0.68',
+    }),
+    createSvgEl('polygon', {
+      points: '1020,74 1110,74 1340,860 760,860',
+      fill: 'url(#r1-lamp-beam)',
+      opacity: '0.92',
+    }),
   );
 
   // Distant receding platform signal & tail-lamp bokeh orbs
@@ -536,8 +546,8 @@ export function mountBillboard(container: HTMLElement): BillboardHandle {
           tab.type = 'button';
           tab.className = 'billboard__caption-tab';
           tab.setAttribute('role', 'tab');
-          tab.textContent = `Part ${idx + 1}`;
-          tab.setAttribute('aria-label', `Story note ${idx + 1} of ${captionTexts.length}`);
+          tab.textContent = `0${idx + 1}`;
+          tab.setAttribute('aria-label', `Story note ${idx + 1}`);
           tab.addEventListener('click', () => {
             selectBeat(idx);
           });

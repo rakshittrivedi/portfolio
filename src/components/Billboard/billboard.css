@@ -153,15 +153,15 @@
   position: absolute;
   top: -20%;
   left: -60%;
-  width: 65%;
+  width: 45%;
   height: 140%;
   background: linear-gradient(
     105deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.025) 50%,
+    rgba(255, 255, 255, 0.06) 50%,
     rgba(255, 255, 255, 0) 100%
   );
-  animation: billboard-sweep 6s ease-in-out infinite;
+  animation: billboard-sweep 3s linear infinite;
 }
 
 @keyframes billboard-sweep {
@@ -215,12 +215,10 @@
    R1 Direction Override — 2.5D Obsidian Station Hoarding Composition
    ========================================================================== */
 :root[data-rev='r1'] .billboard {
-  background-color: var(--surface-0, #07080b);
+  background-color: var(--color-ink-navy);
   min-height: 100vh;
   min-height: 100dvh;
-  padding: calc(var(--hud-h, 4.5rem) + 0.85rem) clamp(1.25rem, 3.5vw, 3rem)
-    calc(var(--rail-h, 3.75rem) + 0.85rem);
-  scroll-margin-top: 0;
+  padding: clamp(4.75rem, 8.5vh, 5.75rem) clamp(1.25rem, 3.5vw, 3rem) clamp(4.25rem, 7.5vh, 5rem);
 }
 
 :root[data-rev='r1'] .billboard__station-svg {
@@ -230,39 +228,44 @@
 }
 
 :root[data-rev='r1'] .billboard__hoarding {
-  inset: calc(var(--hud-h, 4.5rem) + 0.5rem) clamp(1rem, 3vw, 2.5rem)
-    calc(var(--rail-h, 3.75rem) + 0.5rem);
-  border-radius: var(--card-radius, 0.625rem);
+  inset: clamp(4.25rem, 7.5vh, 5rem) clamp(1rem, 3vw, 2.5rem) clamp(3.75rem, 6.5vh, 4.5rem);
+  border-radius: var(--radius-card);
   background:
-    var(--temp-platform),
-    linear-gradient(180deg, rgba(14, 18, 25, 0.9) 0%, rgba(7, 8, 11, 0.96) 100%);
+    radial-gradient(ellipse 46% 62% at 75% 18%, rgba(240, 196, 138, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 48% 54% at 24% 12%, rgba(240, 196, 138, 0.1) 0%, transparent 62%),
+    linear-gradient(
+      148deg,
+      rgba(13, 16, 23, 0.88) 0%,
+      rgba(7, 8, 11, 0.94) 68%,
+      rgba(11, 14, 20, 0.92) 100%
+    );
   box-shadow:
-    0 28px 76px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(240, 196, 138, 0.16);
+    0 32px 84px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(240, 196, 138, 0.16),
+    inset 0 0 96px rgba(0, 0, 0, 0.72);
 }
 
 :root[data-rev='r1'] .billboard__stage {
   position: relative;
   width: min(100%, 84rem);
-  min-height: calc(100dvh - var(--hud-h, 4.5rem) - var(--rail-h, 3.75rem) - 2.5rem);
-  padding: clamp(1rem, 2.2vw, 2rem) clamp(1.25rem, 3.2vw, 2.75rem) 0;
+  min-height: min(74vh, 610px);
+  padding: clamp(1rem, 2.5vw, 2.5rem) clamp(1.25rem, 3.5vw, 3rem) 0;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.95fr);
-  grid-template-rows: auto 1fr;
-  column-gap: clamp(1.5rem, 3vw, 3rem);
-  row-gap: 0.45rem;
-  align-items: end;
+  grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.95fr);
+  grid-template-rows: 1fr;
+  gap: 1.75rem;
+  align-items: center;
 }
 
 /* Editorial copy stacks cleanly in column 1 */
 :root[data-rev='r1'] .billboard__bio {
   grid-column: 1;
-  grid-row: 1 / span 2;
+  grid-row: 1;
   align-self: center;
   z-index: 4;
-  gap: 0.85rem;
+  gap: 0.75rem;
   padding-bottom: clamp(0.75rem, 2vh, 1.5rem);
-  max-width: var(--measure-prose, 65ch);
+  max-width: 60ch;
 }
 
 :root[data-rev='r1'] .billboard__kicker {
@@ -270,10 +273,10 @@
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--accent, #f0c48a);
+  color: var(--color-station-yellow);
 }
 
 :root[data-rev='r1'] .billboard__kicker::before {
@@ -281,54 +284,51 @@
   width: 0.42rem;
   height: 0.42rem;
   border-radius: 50%;
-  background: var(--accent, #f0c48a);
-  box-shadow: 0 0 10px var(--accent, #f0c48a);
+  background: var(--color-station-yellow);
+  box-shadow: 0 0 10px var(--color-station-yellow);
 }
 
 :root[data-rev='r1'] .billboard__headline {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 3.6vw, 3.2rem);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  color: var(--text-primary, #f2f4f6);
+  font-weight: 300;
+  font-size: clamp(2rem, 3.8vw, 3.45rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--color-white);
   text-wrap: balance;
 }
 
 :root[data-rev='r1'] .billboard__bio-lead {
   font-family: var(--font-body);
-  font-size: clamp(1.05rem, 1.3vw, 1.22rem);
-  line-height: 1.55;
-  color: var(--text-primary, #f2f4f6);
-  max-width: 56ch;
+  font-size: clamp(1.04rem, 1.4vw, 1.26rem);
+  line-height: 1.48;
+  color: var(--color-ticket-cream);
+  max-width: 52ch;
 }
 
 :root[data-rev='r1'] .billboard__captions {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.55rem;
   margin-top: 0.25rem;
 }
 
 :root[data-rev='r1'] .billboard__caption-tabs {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
 }
 
 :root[data-rev='r1'] .billboard__caption-tab {
   appearance: none;
-  min-height: 2rem;
-  padding: 0.32rem 0.78rem;
-  border-radius: 0.375rem;
-  border: 1px solid rgba(242, 244, 246, 0.22);
-  background: rgba(14, 18, 25, 0.88);
-  color: var(--text-secondary, #ccd3da);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 196, 138, 0.24);
+  background: rgba(13, 16, 23, 0.72);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
   cursor: pointer;
   transition:
     border-color var(--dur-fast) var(--ease-out-expo),
@@ -336,29 +336,22 @@
     background-color var(--dur-fast) var(--ease-out-expo);
 }
 
-:root[data-rev='r1'] .billboard__caption-tab:hover,
-:root[data-rev='r1'] .billboard__caption-tab:focus-visible {
-  border-color: var(--accent, #f0c48a);
-  color: var(--text-primary, #f2f4f6);
-}
-
 :root[data-rev='r1'] .billboard__caption-tab[data-active='true'] {
-  border-color: var(--accent, #f0c48a);
-  background: var(--accent-soft, rgba(240, 196, 138, 0.14));
-  color: var(--accent, #f0c48a);
+  border-color: var(--color-station-yellow);
+  background: rgba(240, 196, 138, 0.14);
+  color: var(--color-station-yellow);
 }
 
 :root[data-rev='r1'] .billboard__caption-card {
-  padding: 0.85rem 1.05rem;
-  border-radius: var(--card-radius, 0.625rem);
-  border: var(--card-border-subtle);
-  border-left: 2px solid var(--accent, #f0c48a);
-  background: var(--card-bg-subtle);
+  padding: 0.75rem 1rem;
+  border-left: 2px solid rgba(240, 196, 138, 0.42);
+  background: rgba(16, 20, 28, 0.62);
+  backdrop-filter: blur(8px);
   font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.58;
-  color: var(--text-secondary, #ccd3da);
-  max-width: 58ch;
+  font-size: clamp(0.88rem, 1.04vw, 0.96rem);
+  line-height: 1.54;
+  color: var(--color-text-muted);
+  max-width: 54ch;
   min-height: 5.5rem;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
 }
@@ -376,98 +369,103 @@
 }
 
 :root[data-rev='r1'] .billboard__scroll-hint {
-  margin-top: 0.25rem;
+  margin-top: 0.2rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent, #f0c48a);
+  color: rgba(240, 196, 138, 0.72);
 }
 
-/* Column 2: High-contrast Name cleanly ABOVE the uncropped Portrait */
+/* Column 2: Oversized Name BEHIND the foreground Cutout Portrait */
 :root[data-rev='r1'] .billboard__title-wrap {
   grid-column: 2;
   grid-row: 1;
-  align-self: end;
-  justify-self: center;
-  z-index: 5;
+  align-self: center;
+  justify-self: stretch;
+  z-index: 2;
   text-align: center;
-  padding: 0.5rem 0 0.2rem;
+  padding-bottom: clamp(4.5rem, 11vh, 8rem);
   pointer-events: none;
 }
 
 :root[data-rev='r1'] .billboard__name {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
-  line-height: 1;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  font-size: clamp(3.6rem, 7.6vw, 7.25rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
   text-transform: none;
-  color: var(--text-primary, #f2f4f6);
-  -webkit-text-stroke: 0;
-  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
+  color: rgba(244, 239, 230, 0.24);
+  -webkit-text-stroke: 1px rgba(240, 196, 138, 0.42);
+  text-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
 }
 
 :root[data-rev='r1'] .billboard__portrait {
   position: relative;
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 1;
   align-self: end;
   justify-self: center;
   z-index: 4;
-  width: min(100%, 420px);
+  width: min(100%, 430px);
   overflow: visible;
 }
 
 :root[data-rev='r1'] .billboard__portrait::before {
   content: '';
   position: absolute;
-  inset: 8% 6% 14%;
+  inset: 10% 8% 18%;
   z-index: -1;
   border-radius: 50%;
   background: radial-gradient(
-    circle at 50% 42%,
+    circle at 50% 38%,
     rgba(240, 196, 138, 0.24) 0%,
-    rgba(101, 223, 255, 0.06) 48%,
+    rgba(95, 230, 255, 0.08) 46%,
     transparent 74%
   );
-  filter: blur(22px);
+  filter: blur(18px);
   pointer-events: none;
 }
 
 :root[data-rev='r1'] .billboard__portrait-img {
-  display: block;
   width: 100%;
   height: auto;
-  max-height: min(56vh, 470px);
+  max-height: min(68vh, 580px);
   object-fit: contain;
   object-position: bottom center;
-  mask-image: linear-gradient(180deg, #000 80%, rgba(0, 0, 0, 0.88) 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 80%, rgba(0, 0, 0, 0.88) 92%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.85) 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.85) 86%, transparent 100%);
   filter: drop-shadow(0 22px 48px rgba(0, 0, 0, 0.88)) contrast(1.04);
 }
 
 :root[data-rev='r1'] .billboard__fg-silhouette {
-  display: none;
+  position: absolute;
+  right: clamp(0.5rem, 2vw, 1.5rem);
+  bottom: clamp(3.5rem, 6.5vh, 4.5rem);
+  width: clamp(18px, 2vw, 32px);
+  height: 44vh;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(16, 20, 28, 0.92), rgba(7, 8, 11, 0.98));
+  border-left: 1px solid rgba(240, 196, 138, 0.2);
+  filter: blur(2.5px);
+  opacity: 0.72;
 }
 
 @media (max-width: 960px) {
   :root[data-rev='r1'] .billboard {
     height: auto;
     min-height: 100dvh;
-    padding: calc(var(--hud-h, 5.75rem) + 0.75rem) 0.75rem calc(var(--rail-h, 3.5rem) + 1rem);
-  }
-
-  :root[data-rev='r1'] .billboard__hoarding {
-    inset: calc(var(--hud-h, 5.75rem) + 0.35rem) 0.5rem calc(var(--rail-h, 3.5rem) + 0.35rem);
+    padding-top: 4.25rem;
+    padding-bottom: 5.5rem;
   }
 
   :root[data-rev='r1'] .billboard__stage {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
     min-height: auto;
     padding: 0.75rem 0.65rem 0.5rem;
-    gap: 0.65rem;
+    gap: 0.85rem;
   }
 
   :root[data-rev='r1'] .billboard__title-wrap,
@@ -478,22 +476,25 @@
 
   :root[data-rev='r1'] .billboard__title-wrap {
     grid-row: 1;
-    padding-top: 0.15rem;
+    padding-top: 0.25rem;
   }
 
   :root[data-rev='r1'] .billboard__portrait {
-    grid-row: 2;
-    max-width: 240px;
-    padding-top: 0;
+    grid-row: 1;
+    max-width: 195px;
+    padding-top: 1.5rem;
   }
 
   :root[data-rev='r1'] .billboard__portrait-img {
-    max-height: 250px;
+    max-height: 205px;
   }
 
   :root[data-rev='r1'] .billboard__bio {
-    grid-row: 3;
-    padding-bottom: 0.5rem;
+    grid-row: 2;
+  }
+
+  :root[data-rev='r1'] .billboard__fg-silhouette {
+    display: none;
   }
 }
 
