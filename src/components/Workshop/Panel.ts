@@ -111,10 +111,14 @@ export function mountWorkshopPanel(
   controlsEl.className = 'arch-panel__controls';
 
   panel.append(header, noticeEl, diagramEl, controlsEl);
-  container.append(dimmer, panel);
+  // Portal dimmer & modal to document.body so parent transforms/stacking contexts
+  // (like workshop room camera push & shelf plaques) can never render above the modal.
+  const portalHost = typeof document !== 'undefined' && document.body ? document.body : container;
+  portalHost.append(dimmer, panel);
 
   let opened = false;
   let returnFocusTo: HTMLElement | null = null;
+  let previousBodyOverflow = '';
 
   const setPlaceholder = (name: string): void => {
     noticeEl.replaceChildren();
@@ -129,6 +133,10 @@ export function mountWorkshopPanel(
       const active = document.activeElement;
       if (active instanceof HTMLElement) {
         returnFocusTo = active;
+      }
+      if (document.body) {
+        previousBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
       }
     }
 
@@ -161,6 +169,10 @@ export function mountWorkshopPanel(
       return;
     }
     opened = false;
+
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.style.overflow = previousBodyOverflow;
+    }
 
     if (options.roomEl) {
       pullCamera(options.roomEl);
@@ -253,6 +265,9 @@ export function mountWorkshopPanel(
     isOpen: () => opened,
     setPlaceholder,
     destroy() {
+      if (opened && typeof document !== 'undefined' && document.body) {
+        document.body.style.overflow = previousBodyOverflow;
+      }
       opened = false;
       gsap.killTweensOf([panel, dimmer]);
       closeBtn.removeEventListener('click', close);

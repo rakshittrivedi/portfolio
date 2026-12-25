@@ -107,12 +107,12 @@ export function mountStall(container: HTMLElement, def: StallDefinition): StallH
   const article = document.createElement('article');
   article.className = 'concourse-stall';
   article.dataset.stallId = def.id;
-  article.dataset.expanded = 'true';
+  article.dataset.expanded = 'false';
 
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'concourse-stall__trigger';
-  trigger.setAttribute('aria-expanded', 'true');
+  trigger.setAttribute('aria-expanded', 'false');
 
   const lead = document.createElement('span');
   lead.className = 'concourse-stall__lead';
@@ -138,7 +138,7 @@ export function mountStall(container: HTMLElement, def: StallDefinition): StallH
 
   const body = document.createElement('div');
   body.className = 'concourse-stall__body';
-  body.hidden = false;
+  body.hidden = true;
 
   if (def.placeholder) {
     const p = document.createElement('p');
@@ -168,7 +168,7 @@ export function mountStall(container: HTMLElement, def: StallDefinition): StallH
   article.append(trigger, body);
   container.appendChild(article);
 
-  let expanded = true;
+  let expanded = false;
   const setExpanded = (next: boolean): void => {
     expanded = next;
     article.dataset.expanded = String(expanded);

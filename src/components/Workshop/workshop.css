@@ -296,7 +296,7 @@
   :root[data-rev='r1'] .workshop {
     height: auto;
     min-height: 100dvh;
-    overflow: visible;
+    overflow: hidden;
   }
 
   :root[data-rev='r1'] .workshop__room {
@@ -312,8 +312,9 @@
     transform: none;
     width: 100%;
     font-size: 1.08rem;
-    opacity: 1;
+    opacity: 1 !important;
     order: 1;
+    z-index: 5;
   }
 
   :root[data-rev='r1'] .workshop__shelf-zone {

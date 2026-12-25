@@ -4,10 +4,10 @@ import { prefersReducedMotion } from '../../lib/reduced-motion';
 import './archdiagram.css';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const VIEW_W = 960;
-const VIEW_H = 340;
-const NODE_W = 148;
-const NODE_H = 56;
+const VIEW_W = 1080;
+const VIEW_H = 380;
+const NODE_W = 152;
+const NODE_H = 74;
 
 const KIND_ACCENT: Record<ArchNodeKind, string> = {
   source: 'var(--color-signal-green)',
@@ -105,15 +105,15 @@ function buildCurvePath(from: ArchNode, to: ArchNode): { d: string; mx: number; 
 }
 
 function buildWavePath(noiseLevel: number): string {
-  const amp = 1.5 + (Math.max(0, Math.min(100, noiseLevel)) / 100) * 6.5;
+  const amp = 1.2 + (Math.max(0, Math.min(100, noiseLevel)) / 100) * 4.2;
   const pts: string[] = [];
   for (let i = 0; i <= 14; i++) {
-    const x = 18 + i * 8;
+    const x = 22 + i * 8.2;
     const wave =
       noiseLevel > 25
-        ? (i % 2 === 0 ? -amp : amp) * (0.65 + (i % 3) * 0.18)
-        : Math.sin(i * 0.9) * 2.2;
-    const y = 44 + wave;
+        ? (i % 2 === 0 ? -amp : amp) * (0.65 + (i % 3) * 0.14)
+        : Math.sin(i * 0.9) * 1.8;
+    const y = 60 + wave;
     pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
   }
   return pts.join(' ');
@@ -368,12 +368,12 @@ export function mountArchDiagram(
     const labelText = createSvgEl('text', {
       class: 'arch-diagram__node-label',
       x: String(NODE_W / 2),
-      y: lines.length > 1 ? '23' : '32',
+      y: node.id === 'conditioning' ? '24' : lines.length > 1 ? '31' : '41',
     });
     lines.forEach((line, idx) => {
       const span = createSvgEl('tspan', {
         x: String(NODE_W / 2),
-        dy: idx === 0 ? '0' : '14',
+        dy: idx === 0 ? '0' : '16',
       });
       span.textContent = line;
       labelText.appendChild(span);
@@ -394,16 +394,16 @@ export function mountArchDiagram(
     if (node.concept) {
       const badge = createSvgEl('rect', {
         class: 'arch-diagram__concept-pill',
-        x: String(NODE_W - 58),
-        y: '-9',
-        width: '54',
-        height: '16',
-        rx: '8',
+        x: String(NODE_W - 78),
+        y: '-11',
+        width: '74',
+        height: '20',
+        rx: '10',
       });
       const badgeTxt = createSvgEl('text', {
         class: 'arch-diagram__concept-text',
-        x: String(NODE_W - 31),
-        y: '2',
+        x: String(NODE_W - 41),
+        y: '3',
       });
       badgeTxt.textContent = 'CONCEPT';
       g.append(badge, badgeTxt);

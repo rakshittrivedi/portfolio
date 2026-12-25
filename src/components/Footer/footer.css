@@ -1,13 +1,13 @@
 .site-footer {
   width: 100%;
-  padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.25rem, 4vw, 3.5rem) 5rem;
-  background-color: var(--color-ticket-cream);
-  color: #0d1117;
-  border-top: 1px solid rgba(13, 17, 23, 0.16);
+  padding: 0.78rem clamp(1.25rem, 4vw, 3.5rem) calc(var(--rail-h, 3.75rem) + 0.78rem);
+  background: linear-gradient(180deg, #0b0e14 0%, #07080b 100%);
+  color: var(--text-secondary, #ccd3da);
+  border-top: 1px solid rgba(240, 196, 138, 0.22);
 }
 
 .site-footer__inner {
-  max-width: 74rem;
+  max-width: 78rem;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -19,28 +19,31 @@
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .site-footer__link {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #0d1117;
+  color: var(--accent, #f0c48a);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 
+.site-footer__link:hover,
 .site-footer__link:focus-visible {
-  outline: 2px solid #0d1117;
+  color: var(--text-primary, #f2f4f6);
+  outline: 2px solid var(--accent, #f0c48a);
   outline-offset: 3px;
 }
 
 .site-footer__footnote {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 0.84rem;
-  line-height: 1.45;
-  color: rgba(13, 17, 23, 0.78);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted, #9aa5b0);
+  max-width: 65ch;
 }

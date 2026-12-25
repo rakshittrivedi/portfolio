@@ -108,7 +108,7 @@ export const R1_JOURNEY_SECTIONS: readonly JourneySectionDef[] = [
   { id: 'prologue', code: '01', label: 'Home Base' },
   { id: 'act-1', code: '02', label: 'Ride' },
   { id: 'act-2', code: '03', label: 'Workshop' },
-  { id: 'control-room', code: '04', label: 'Control Cabin' },
+  { id: 'act-3', code: '04', label: 'Control Cabin' },
   { id: 'concourse', code: '05', label: 'Concourse' },
   { id: 'moments', code: '06', label: 'Gallery' },
   { id: 'epilogue', code: '07', label: 'Departure' },

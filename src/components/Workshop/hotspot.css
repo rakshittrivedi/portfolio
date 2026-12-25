@@ -122,6 +122,7 @@
   background: rgba(14, 18, 25, 0.62);
   backdrop-filter: blur(6px);
   gap: 0.55rem;
+  overflow: hidden;
 }
 
 :root[data-rev='r1'] .workshop-hotspot__aura {
