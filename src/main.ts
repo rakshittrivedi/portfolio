@@ -106,6 +106,10 @@ export function mountApp(root: HTMLElement | null): (() => void) | undefined {
     if (!epilogue) epilogue = initEpilogue(main);
     if (!footer) footer = mountFooter(main);
     if (!hud) hud = mountHUD(root);
+    if (hud?.actionsSlot && skipBtn.parentElement !== hud.actionsSlot) {
+      skipBtn.dataset.docked = 'true';
+      hud.actionsSlot.appendChild(skipBtn);
+    }
     if (!navigatorHandle) navigatorHandle = mountNavigator(root);
   };
 

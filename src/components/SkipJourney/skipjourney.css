@@ -1,32 +1,38 @@
 .skip-journey-btn {
   position: fixed;
-  bottom: 0.9rem;
-  right: 1.35rem;
-  z-index: 130;
-  padding: 0.3rem 0.72rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(7, 8, 11, 0.72);
-  backdrop-filter: blur(10px);
-  color: rgba(245, 240, 232, 0.62);
+  bottom: 1.15rem;
+  right: 1.25rem;
+  z-index: var(--z-rail, 110);
+  min-height: 2rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(242, 244, 246, 0.24);
+  background: rgba(14, 18, 25, 0.92);
+  color: var(--text-secondary, #ccd3da);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
   cursor: pointer;
+  white-space: nowrap;
   transition:
     border-color 180ms ease,
     color 180ms ease,
     background-color 180ms ease;
 }
 
-@media (max-width: 900px) {
-  .skip-journey-btn {
-    bottom: auto;
-    top: 3.15rem;
-    right: 0.85rem;
-    padding: 0.24rem 0.58rem;
-    font-size: 0.54rem;
+/* When docked inside the top HUD bar after boarding, never overlap rail/content */
+.skip-journey-btn[data-docked='true'] {
+  position: static;
+  margin-left: 0.35rem;
+  border-color: rgba(242, 244, 246, 0.18);
+  background: rgba(21, 27, 38, 0.7);
+  padding: 0.28rem 0.6rem;
+}
+
+@media (max-width: 767px) {
+  .skip-journey-btn[data-docked='true'] {
+    padding: 0.25rem 0.45rem;
   }
 }
 

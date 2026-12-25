@@ -93,8 +93,47 @@ export function formatKmhValue(kmh: number): string {
 export interface HudHandle {
   element: HTMLElement;
   navigatorButton: HTMLButtonElement;
+  actionsSlot?: HTMLElement;
   setStation: (name: string, nextName: string | null) => void;
   destroy: () => void;
+}
+
+export interface JourneySectionDef {
+  id: string;
+  code: string;
+  label: string;
+}
+
+export const R1_JOURNEY_SECTIONS: readonly JourneySectionDef[] = [
+  { id: 'prologue', code: '01', label: 'Home Base' },
+  { id: 'act-1', code: '02', label: 'Ride' },
+  { id: 'act-2', code: '03', label: 'Workshop' },
+  { id: 'control-room', code: '04', label: 'Control Cabin' },
+  { id: 'concourse', code: '05', label: 'Concourse' },
+  { id: 'moments', code: '06', label: 'Gallery' },
+  { id: 'epilogue', code: '07', label: 'Departure' },
+];
+
+export function resolveActiveSectionIndex(
+  sections: readonly JourneySectionDef[] = R1_JOURNEY_SECTIONS,
+  viewportHeight: number = typeof window !== 'undefined' ? window.innerHeight || 720 : 720,
+): number {
+  if (typeof document === 'undefined') {
+    return 0;
+  }
+  const threshold = viewportHeight * 0.42;
+  let activeIdx = 0;
+  for (let i = 0; i < sections.length; i++) {
+    const def = sections[i];
+    if (!def) continue;
+    const el = document.getElementById(def.id);
+    if (!el) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= threshold) {
+      activeIdx = i;
+    }
+  }
+  return activeIdx;
 }
 
 function createFieldElement(
@@ -169,6 +208,7 @@ function mountR1Hud(container: HTMLElement): HudHandle {
 
   const sepNext = document.createElement('span');
   sepNext.className = 'r1-chrome__sep r1-chrome__sep--next';
+  sepNext.setAttribute('aria-hidden', 'true');
   sepNext.textContent = '→';
 
   const nextEl = document.createElement('span');
@@ -193,17 +233,17 @@ function mountR1Hud(container: HTMLElement): HudHandle {
   navBtn.setAttribute('title', chromeJson.hud.navigatorAria);
   navBtn.appendChild(createCompassSvg());
 
-  const skipBtn = document.createElement('button');
-  skipBtn.type = 'button';
-  skipBtn.className = 'r1-chrome__btn';
-  skipBtn.setAttribute('aria-label', 'Jump to The Workshop');
-  skipBtn.textContent = 'Workshop ↓';
+  const nextSectionBtn = document.createElement('button');
+  nextSectionBtn.type = 'button';
+  nextSectionBtn.className = 'r1-chrome__btn r1-chrome__btn--next';
+  nextSectionBtn.setAttribute('aria-label', 'Jump to Ride');
+  nextSectionBtn.textContent = 'Ride ↓';
 
-  actions.append(navBtn, skipBtn);
+  actions.append(navBtn, nextSectionBtn);
   bar.append(statusWrap, counters, actions);
   chrome.append(brand, bar);
 
-  // Bottom horizontal station progress rail
+  // Bottom horizontal 7-stop station progress rail synced to real DOM sections
   const rail = document.createElement('nav');
   rail.className = 'r1-rail';
   rail.setAttribute('aria-label', 'Route stations');
@@ -218,10 +258,13 @@ function mountR1Hud(container: HTMLElement): HudHandle {
   line.appendChild(fill);
   track.appendChild(line);
 
-  const stopEls = chromeJson.stations.map((st, idx) => {
-    const item = document.createElement('div');
+  const stopEls = R1_JOURNEY_SECTIONS.map((st, idx) => {
+    const item = document.createElement('button');
+    item.type = 'button';
     item.className = 'r1-rail__stop';
     item.dataset.stationIndex = String(idx);
+    item.dataset.targetId = st.id;
+    item.setAttribute('aria-label', `Jump to ${st.label}`);
 
     const node = document.createElement('span');
     node.className = 'r1-rail__node';
@@ -229,9 +272,13 @@ function mountR1Hud(container: HTMLElement): HudHandle {
 
     const label = document.createElement('span');
     label.className = 'r1-rail__label';
-    label.textContent = `${st.code} ${st.name}`;
+    label.textContent = st.label;
 
     item.append(node, label);
+    item.addEventListener('click', () => {
+      const target = document.getElementById(st.id);
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     track.appendChild(item);
     return item;
   });
@@ -244,6 +291,7 @@ function mountR1Hud(container: HTMLElement): HudHandle {
   let lastTimestamp = typeof performance !== 'undefined' ? performance.now() : 0;
   let smoothedKmh = 0;
   let rafId: number | null = null;
+  let currentTargetId = R1_JOURNEY_SECTIONS[1]?.id ?? 'act-1';
 
   const renderState = (km: number, kmh: number): void => {
     const docHeight =
@@ -251,9 +299,12 @@ function mountR1Hud(container: HTMLElement): HudHandle {
     const viewportH = typeof window !== 'undefined' ? window.innerHeight || 720 : 720;
     const scrollY = typeof window !== 'undefined' ? window.scrollY : 0;
     const resolved = resolveR1Telemetry(scrollY, docHeight, viewportH);
+    const activeSecIdx = resolveActiveSectionIndex(R1_JOURNEY_SECTIONS, viewportH);
+    const activeSec = R1_JOURNEY_SECTIONS[activeSecIdx] ?? R1_JOURNEY_SECTIONS[0]!;
+    const nextSec = R1_JOURNEY_SECTIONS[activeSecIdx + 1] ?? null;
 
-    const activeName = manualOverride?.name ?? resolved.currentName;
-    const nextName = manualOverride !== null ? manualOverride.nextName : resolved.nextName;
+    const activeName = manualOverride?.name ?? activeSec.label;
+    const nextName = manualOverride !== null ? manualOverride.nextName : (nextSec?.label ?? null);
 
     if (stationEl.textContent !== activeName) {
       stationEl.textContent = activeName;
@@ -263,6 +314,21 @@ function mountR1Hud(container: HTMLElement): HudHandle {
     nextEl.textContent = nextDisplay;
     sepNext.style.display = nextDisplay ? '' : 'none';
     nextEl.style.display = nextDisplay ? '' : 'none';
+
+    if (nextSec) {
+      currentTargetId = nextSec.id;
+      const btnText = `${nextSec.label} ↓`;
+      if (nextSectionBtn.textContent !== btnText) {
+        nextSectionBtn.textContent = btnText;
+        nextSectionBtn.setAttribute('aria-label', `Jump to ${nextSec.label}`);
+      }
+    } else {
+      currentTargetId = R1_JOURNEY_SECTIONS[0]?.id ?? 'prologue';
+      if (nextSectionBtn.textContent !== 'Top ↑') {
+        nextSectionBtn.textContent = 'Top ↑';
+        nextSectionBtn.setAttribute('aria-label', 'Jump back to Home Base');
+      }
+    }
 
     const kmText = `${formatKmValue(km)} ${chromeJson.hud.stationNames.kmUnit}`;
     if (kmEl.textContent !== kmText) {
@@ -277,8 +343,14 @@ function mountR1Hud(container: HTMLElement): HudHandle {
     for (let i = 0; i < stopEls.length; i++) {
       const stop = stopEls[i];
       if (!stop) continue;
-      stop.dataset.active = String(i === resolved.activeIndex);
-      stop.dataset.passed = String(i < resolved.activeIndex);
+      const isActive = i === activeSecIdx;
+      stop.dataset.active = String(isActive);
+      stop.dataset.passed = String(i < activeSecIdx);
+      if (isActive) {
+        stop.setAttribute('aria-current', 'step');
+      } else {
+        stop.removeAttribute('aria-current');
+      }
     }
   };
 
@@ -305,9 +377,9 @@ function mountR1Hud(container: HTMLElement): HudHandle {
     window.dispatchEvent(new CustomEvent(NAVIGATOR_OPEN_EVENT));
   };
 
-  const handleSkipClick = (): void => {
-    const workshopEl = document.querySelector<HTMLElement>('#act-2');
-    workshopEl?.scrollIntoView({ behavior: 'smooth' });
+  const handleNextClick = (): void => {
+    const targetEl = document.getElementById(currentTargetId);
+    targetEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const tick = (now: number): void => {
@@ -346,12 +418,13 @@ function mountR1Hud(container: HTMLElement): HudHandle {
   window.addEventListener(STATION_ARRIVAL_EVENT, handleStationArrival);
   window.addEventListener('scroll', scheduleTick, { passive: true });
   navBtn.addEventListener('click', handleNavClick);
-  skipBtn.addEventListener('click', handleSkipClick);
+  nextSectionBtn.addEventListener('click', handleNextClick);
   renderState(0, 0);
 
   return {
     element: chrome,
     navigatorButton: navBtn,
+    actionsSlot: brand,
     setStation,
     destroy() {
       soundHandle?.destroy();
@@ -362,7 +435,7 @@ function mountR1Hud(container: HTMLElement): HudHandle {
       window.removeEventListener(STATION_ARRIVAL_EVENT, handleStationArrival);
       window.removeEventListener('scroll', scheduleTick);
       navBtn.removeEventListener('click', handleNavClick);
-      skipBtn.removeEventListener('click', handleSkipClick);
+      nextSectionBtn.removeEventListener('click', handleNextClick);
       chrome.remove();
       rail.remove();
     },
