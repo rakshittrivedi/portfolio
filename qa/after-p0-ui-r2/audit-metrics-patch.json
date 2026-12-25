@@ -1,0 +1,5776 @@
+{
+  "capturedAt": "2026-12-25T12:27:43.264Z",
+  "viewports": {
+    "390": {
+      "layout": {
+        "scrollHeight": 13092,
+        "innerHeight": 862,
+        "overflowX": false,
+        "scrollWidth": 398,
+        "innerWidth": 398,
+        "sections": {
+          "prologue": {
+            "top": 0,
+            "height": 1034,
+            "bottom": 1034
+          },
+          "act1": {
+            "top": 1034,
+            "height": 844,
+            "bottom": 1878
+          },
+          "workshop": {
+            "top": 6942,
+            "height": 844,
+            "bottom": 7786
+          },
+          "control-room": {
+            "top": 7786,
+            "height": 1274,
+            "bottom": 9060
+          },
+          "concourse": {
+            "top": 9060,
+            "height": 1416,
+            "bottom": 10476
+          },
+          "moments": {
+            "top": 10476,
+            "height": 1372,
+            "bottom": 11847
+          },
+          "epilogue": {
+            "top": 11847,
+            "height": 1010,
+            "bottom": 12858
+          }
+        }
+      },
+      "workshopCheck": {
+        "hotspots": [
+          {
+            "id": "neurospeak",
+            "w": 175,
+            "h": 110,
+            "t": 223,
+            "b": 333,
+            "l": 14,
+            "r": 189,
+            "fullyVisible": true,
+            "labelOpacity": "1",
+            "labelText": "NeuroSpeak"
+          },
+          {
+            "id": "eeg-rl",
+            "w": 175,
+            "h": 110,
+            "t": 223,
+            "b": 333,
+            "l": 201,
+            "r": 376,
+            "fullyVisible": true,
+            "labelOpacity": "1",
+            "labelText": "EEG-RL"
+          },
+          {
+            "id": "stock",
+            "w": 175,
+            "h": 110,
+            "t": 345,
+            "b": 455,
+            "l": 14,
+            "r": 189,
+            "fullyVisible": true,
+            "labelOpacity": "1",
+            "labelText": "Stock Predictor"
+          },
+          {
+            "id": "lendiq",
+            "w": 175,
+            "h": 110,
+            "t": 345,
+            "b": 455,
+            "l": 201,
+            "r": 376,
+            "fullyVisible": true,
+            "labelOpacity": "1",
+            "labelText": "LendIQ"
+          },
+          {
+            "id": "urbaniq",
+            "w": 175,
+            "h": 110,
+            "t": 467,
+            "b": 577,
+            "l": 14,
+            "r": 189,
+            "fullyVisible": true,
+            "labelOpacity": "1",
+            "labelText": "UrbanIQ"
+          },
+          {
+            "id": "geoai",
+            "w": 175,
+            "h": 110,
+            "t": 467,
+            "b": 577,
+            "l": 201,
+            "r": 376,
+            "fullyVisible": true,
+            "labelOpacity": "1",
+            "labelText": "Geo AI"
+          }
+        ],
+        "makerRect": {
+          "t": 631,
+          "b": 903,
+          "l": 103,
+          "r": 288
+        },
+        "plaques": [
+          {
+            "text": "Mentaify — AI student wellness app ·",
+            "t": 107,
+            "b": 153,
+            "l": 14,
+            "r": 376,
+            "z": "auto",
+            "inBounds": true
+          },
+          {
+            "text": "Prashikshan — Smart India Hackathon ",
+            "t": 161,
+            "b": 207,
+            "l": 14,
+            "r": 376,
+            "z": "auto",
+            "inBounds": true
+          }
+        ],
+        "controlHeaderVisibleDuringWorkshop": true,
+        "controlHeaderTop": 1071
+      },
+      "rideCheck": {
+        "narrs": [
+          {
+            "cls": "transit-layer transit-narration",
+            "op": "1",
+            "fs": "16px",
+            "text": "A night train is the only honest way to ",
+            "t": 0,
+            "b": 844
+          },
+          {
+            "cls": "transit-narration__line",
+            "op": "0.9995",
+            "fs": "22px",
+            "text": "A night train is the only honest way to ",
+            "t": 124,
+            "b": 245
+          },
+          {
+            "cls": "transit-narration__line",
+            "op": "0",
+            "fs": "22px",
+            "text": "Somewhere between one platform and the n",
+            "t": 124,
+            "b": 215
+          }
+        ],
+        "chips": []
+      },
+      "overlapSummary": {
+        "samplePositions": 35,
+        "positionsWithOverlaps": 16,
+        "railCollisionCount": 0,
+        "totalContentOverlaps": 37,
+        "samples": [
+          {
+            "scrollY": 0,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.billboard__caption-card",
+                "text": "Funny, because the world is lighter with a",
+                "scrollY": 0,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 704,
+                  "b": 910,
+                  "l": 22,
+                  "r": 368
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 350,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.billboard__kicker",
+                "text": "01 · Udaipur Platform",
+                "scrollY": 350,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 77,
+                  "b": 95,
+                  "l": 22,
+                  "r": 368
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.transit-narration__line",
+                "text": "A night train is the only honest way to ar",
+                "scrollY": 350,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 808,
+                  "b": 929,
+                  "l": 20,
+                  "r": 370
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 700,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.billboard__caption-card",
+                "text": "Funny, because the world is lighter with a",
+                "scrollY": 700,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 4,
+                  "b": 210,
+                  "l": 22,
+                  "r": 368
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 6300,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.transit-narration__line",
+                "text": "Somewhere between one platform and the nex",
+                "scrollY": 6300,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": -78,
+                  "b": 13,
+                  "l": 20,
+                  "r": 370
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "div.workshop-plaque",
+                "text": "Mentaify — AI student wellness app · SIH 2",
+                "scrollY": 6300,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 750,
+                  "b": 795,
+                  "l": 14,
+                  "r": 376
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "div.workshop-plaque",
+                "text": "Prashikshan — Smart India Hackathon · ~1,0",
+                "scrollY": 6300,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 803,
+                  "b": 849,
+                  "l": 14,
+                  "r": 376
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 6650,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "nav.r1-rail",
+                "content": "div.workshop-hotspot",
+                "text": "UrbanIQ",
+                "scrollY": 6650,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 759,
+                  "b": 869,
+                  "l": 14,
+                  "r": 189
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "div.workshop-hotspot",
+                "text": "Geo AI",
+                "scrollY": 6650,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 759,
+                  "b": 869,
+                  "l": 201,
+                  "r": 376
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 7000,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "div.workshop-plaque",
+                "text": "Mentaify — AI student wellness app · SIH 2",
+                "scrollY": 7000,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 50,
+                  "b": 95,
+                  "l": 14,
+                  "r": 376
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 7350,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "div.workshop-hotspot",
+                "text": "Stock Predictor",
+                "scrollY": 7350,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": -63,
+                  "b": 47,
+                  "l": 14,
+                  "r": 189
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "div.workshop-hotspot",
+                "text": "LendIQ",
+                "scrollY": 7350,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": -63,
+                  "b": 47,
+                  "l": 201,
+                  "r": 376
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "div.workshop-hotspot",
+                "text": "UrbanIQ",
+                "scrollY": 7350,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 59,
+                  "b": 169,
+                  "l": 14,
+                  "r": 189
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "div.workshop-hotspot",
+                "text": "Geo AI",
+                "scrollY": 7350,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 59,
+                  "b": 169,
+                  "l": 201,
+                  "r": 376
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 8050,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.control-room__narration",
+                "text": "In a control room nothing moves unless som",
+                "scrollY": 8050,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": -4,
+                  "b": 71,
+                  "l": 20,
+                  "r": 370
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 8750,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.concourse__kicker",
+                "text": "05 · GRAND CONCOURSE HALL",
+                "scrollY": 8750,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 804,
+                  "b": 828,
+                  "l": 75,
+                  "r": 315
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.concourse__narration",
+                "text": "A station is not only platforms. It is the",
+                "scrollY": 8750,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 835,
+                  "b": 986,
+                  "l": 20,
+                  "r": 370
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 9450,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "GDG AI/ML Sessions (GITS Udaipur)",
+                "scrollY": 9450,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 769,
+                  "b": 797,
+                  "l": 39,
+                  "r": 351
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "Google Gemini Student Ambassador Talks",
+                "scrollY": 9450,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 801,
+                  "b": 830,
+                  "l": 39,
+                  "r": 351
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 9800,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "nav.r1-rail",
+                "content": "button.concourse-stall__trigger",
+                "text": "THE NOTICE BOARDCommunity & Roles+",
+                "scrollY": 9800,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 774,
+                  "b": 832,
+                  "l": 21,
+                  "r": 369
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "h3.concourse-stall__title",
+                "text": "Community & Roles",
+                "scrollY": 9800,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 800,
+                  "b": 823,
+                  "l": 87,
+                  "r": 250
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.concourse-stall__copy",
+                "text": "Platforms carried alongside the main track",
+                "scrollY": 9800,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 832,
+                  "b": 888,
+                  "l": 39,
+                  "r": 351
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 10150,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.concourse-stall__copy",
+                "text": "I speak to large audiences at campus stage",
+                "scrollY": 10150,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": -66,
+                  "b": 26,
+                  "l": 39,
+                  "r": 351
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "li.concourse-stall__pin",
+                "text": "Startup Talks & Campus Stages",
+                "scrollY": 10150,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 36,
+                  "b": 64,
+                  "l": 39,
+                  "r": 351
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "li.concourse-stall__pin",
+                "text": "GDG AI/ML Sessions (GITS Udaipur)",
+                "scrollY": 10150,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 69,
+                  "b": 97,
+                  "l": 39,
+                  "r": 351
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.concourse-stall__copy",
+                "text": "Away from keyboards and soldering benches,",
+                "scrollY": 10150,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 729,
+                  "b": 822,
+                  "l": 39,
+                  "r": 351
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "Space, History & Philosophy",
+                "scrollY": 10150,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 831,
+                  "b": 860,
+                  "l": 39,
+                  "r": 351
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 10500,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "li.concourse-stall__pin",
+                "text": "System Architecture & Experiment Notes",
+                "scrollY": 10500,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": -16,
+                  "b": 12,
+                  "l": 39,
+                  "r": 351
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "li.concourse-stall__pin",
+                "text": "Philosophy, History & Long-Form Writing",
+                "scrollY": 10500,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 17,
+                  "b": 45,
+                  "l": 39,
+                  "r": 351
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "button.concourse-stall__trigger",
+                "text": "THE NOTICE BOARDCommunity & Roles+",
+                "scrollY": 10500,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 74,
+                  "b": 132,
+                  "l": 21,
+                  "r": 369
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.moments__narration",
+                "text": "Every photograph on this wall is a platfor",
+                "scrollY": 10500,
+                "fixedRect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 765,
+                  "b": 815,
+                  "l": 20,
+                  "r": 370
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 10850,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "button.concourse-stall__trigger",
+                "text": "OPEN STALLAnd a good deal more+",
+                "scrollY": 10850,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": -30,
+                  "b": 29,
+                  "l": 21,
+                  "r": 369
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "h3.concourse-stall__title",
+                "text": "And a good deal more",
+                "scrollY": 10850,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": -3,
+                  "b": 20,
+                  "l": 87,
+                  "r": 267
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.concourse-stall__copy",
+                "text": "Away from keyboards and soldering benches,",
+                "scrollY": 10850,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 29,
+                  "b": 122,
+                  "l": 39,
+                  "r": 351
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 11200,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.moments__kicker",
+                "text": "06 · PLATFORM GALLERY",
+                "scrollY": 11200,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 30,
+                  "b": 54,
+                  "l": 94,
+                  "r": 296
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.moments__narration",
+                "text": "Every photograph on this wall is a platfor",
+                "scrollY": 11200,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 65,
+                  "b": 115,
+                  "l": 20,
+                  "r": 370
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 11550,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390,
+                  "h": 95
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 788,
+                  "b": 844,
+                  "l": 0,
+                  "r": 390,
+                  "h": 56
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "h3.hoarding__caption",
+                "text": "HackX 4.0, 2026",
+                "scrollY": 11550,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 95,
+                  "l": 0,
+                  "r": 390
+                },
+                "contentRect": {
+                  "t": 13,
+                  "b": 41,
+                  "l": 34,
+                  "r": 167
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          }
+        ]
+      },
+      "navBtnStates": [
+        {
+          "scrollY": 0,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 350,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 700,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 1050,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 1400,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 1750,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 2100,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 2450,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 2800,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 3150,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 3500,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 3850,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 4200,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 4550,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 4900,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 5250,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 5600,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 5950,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 6300,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 6650,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 7000,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 7350,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 7700,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 8050,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 8400,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 8750,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 9100,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 9450,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 9800,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 10150,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 10500,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 10850,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 11200,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 11550,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        },
+        {
+          "scrollY": 11900,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 95,
+          "brandBottom": null,
+          "railTop": 788,
+          "railHeight": 56
+        }
+      ],
+      "smallTextCount": 29,
+      "smallText": [
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Machine Learning",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Reinforcement Learning",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Signal Processing",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "NLP",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 22,
+            "h": 14
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Embedded Systems (ESP32)",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 42
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Geospatial AI",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Python & NumPy",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Full-Stack Web",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Research Writing",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Public Speaking",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "concourse",
+          "selector": "span.concourse-stall__kicker",
+          "text": "THE LOUDSPEAKER",
+          "fontSize": 10.4,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 133,
+            "h": 14
+          }
+        },
+        {
+          "section": "concourse",
+          "selector": "span.concourse-stall__kicker",
+          "text": "THE READING ROOM",
+          "fontSize": 10.4,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 161,
+            "h": 14
+          }
+        },
+        {
+          "section": "concourse",
+          "selector": "span.concourse-stall__kicker",
+          "text": "THE NOTICE BOARD",
+          "fontSize": 10.4,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 163,
+            "h": 14
+          }
+        },
+        {
+          "section": "concourse",
+          "selector": "span.concourse-stall__kicker",
+          "text": "OPEN STALL",
+          "fontSize": 10.4,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 180,
+            "h": 14
+          }
+        },
+        {
+          "section": "moments",
+          "selector": "span.hoarding__count",
+          "text": "4 photos",
+          "fontSize": 10.56,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 59,
+            "h": 16
+          }
+        },
+        {
+          "section": "moments",
+          "selector": "span.hoarding__count",
+          "text": "5 photos",
+          "fontSize": 10.56,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 59,
+            "h": 16
+          }
+        },
+        {
+          "section": "moments",
+          "selector": "span.hoarding__count",
+          "text": "6 photos",
+          "fontSize": 10.56,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 59,
+            "h": 16
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "a.epilogue__link",
+          "text": "LinkedIn",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 90,
+            "h": 32
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "a.epilogue__link",
+          "text": "GitHub",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 75,
+            "h": 32
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "button.epilogue__link.epilogue__link--copy",
+          "text": "rakshittrivedi106@gmail.com",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 215,
+            "h": 29
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "p.epilogue__contact-kicker",
+          "text": "DIRECT DISPATCH · END OF THE LINE",
+          "fontSize": 10.4,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 308,
+            "h": 16
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "label",
+          "text": "Name",
+          "fontSize": 10.56,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 308,
+            "h": 16
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "label",
+          "text": "Email",
+          "fontSize": 10.56,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 308,
+            "h": 16
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "label",
+          "text": "Message",
+          "fontSize": 10.56,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 52,
+            "h": 16
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "span.epilogue__counter",
+          "text": "0 / 1200",
+          "fontSize": 9.92,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 48,
+            "h": 15
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "button.epilogue__submit",
+          "text": "Send message →",
+          "fontSize": 11.52,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "600",
+          "rect": {
+            "w": 151,
+            "h": 35
+          }
+        },
+        {
+          "section": "site-footer",
+          "selector": "a.site-footer__link",
+          "text": "Email",
+          "fontSize": 11.84,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 40,
+            "h": 18
+          }
+        },
+        {
+          "section": "site-footer",
+          "selector": "a.site-footer__link",
+          "text": "LinkedIn",
+          "fontSize": 11.84,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 64,
+            "h": 18
+          }
+        },
+        {
+          "section": "site-footer",
+          "selector": "a.site-footer__link",
+          "text": "GitHub",
+          "fontSize": 11.84,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 48,
+            "h": 18
+          }
+        }
+      ],
+      "lowContrastCount": 2,
+      "lowContrast": [
+        {
+          "section": "act-2",
+          "selector": "div.workshop-plaque",
+          "text": "Mentaify — AI student wellness app · SIH 2025",
+          "fontSize": 12,
+          "ratio": 1.09,
+          "threshold": 4.5,
+          "fg": "rgb(24,20,16)",
+          "bg": "rgb(7,8,11)"
+        },
+        {
+          "section": "act-2",
+          "selector": "div.workshop-plaque",
+          "text": "Prashikshan — Smart India Hackathon · ~1,000 active user",
+          "fontSize": 12,
+          "ratio": 1.09,
+          "threshold": 4.5,
+          "fg": "rgb(24,20,16)",
+          "bg": "rgb(7,8,11)"
+        }
+      ],
+      "placeholderIssues": [
+        {
+          "selector": "input#epilogue-name",
+          "placeholder": "Your name",
+          "ratio": 4.35,
+          "fg": "rgb(117, 117, 117)",
+          "bg": "rgb(7,8,11)",
+          "fontSize": 15.04
+        },
+        {
+          "selector": "input#epilogue-email",
+          "placeholder": "you@domain.com",
+          "ratio": 4.35,
+          "fg": "rgb(117, 117, 117)",
+          "bg": "rgb(7,8,11)",
+          "fontSize": 15.04
+        },
+        {
+          "selector": "textarea#epilogue-message",
+          "placeholder": "Project idea, hackathon, talk invite, or just say hello...",
+          "ratio": 4.35,
+          "fg": "rgb(117, 117, 117)",
+          "bg": "rgb(7,8,11)",
+          "fontSize": 15.04
+        }
+      ],
+      "modalCheck": {
+        "found": true,
+        "panelZ": "150",
+        "panelRect": {
+          "w": 359,
+          "h": 734,
+          "t": 55,
+          "b": 789
+        },
+        "svgViewBox": "0 0 960 340",
+        "svgRect": {
+          "w": 291,
+          "h": 220
+        },
+        "svgTextSample": [
+          {
+            "text": "µV EOG",
+            "fs": "10px"
+          },
+          {
+            "text": "ADC 250 Hz",
+            "fs": "10px"
+          },
+          {
+            "text": "alt switch",
+            "fs": "10px"
+          },
+          {
+            "text": "speak",
+            "fs": "10px"
+          },
+          {
+            "text": "event log",
+            "fs": "10px"
+          },
+          {
+            "text": "EOG Electrodes",
+            "fs": "11.5px"
+          },
+          {
+            "text": "SignalConditioning",
+            "fs": "11.5px"
+          },
+          {
+            "text": "Touch Sensor",
+            "fs": "11.5px"
+          },
+          {
+            "text": "ESP32 BlinkDetection",
+            "fs": "11.5px"
+          },
+          {
+            "text": "Voice / AlertOutput",
+            "fs": "11.5px"
+          }
+        ],
+        "bodyOverflow": "visible",
+        "htmlOverflow": "visible",
+        "backdropFilter": "none",
+        "plaques": [
+          {
+            "text": "Mentaify — AI student we",
+            "z": "auto",
+            "overlapsPanel": false
+          },
+          {
+            "text": "Prashikshan — Smart Indi",
+            "z": "auto",
+            "overlapsPanel": true
+          }
+        ]
+      }
+    },
+    "1280": {
+      "layout": {
+        "scrollHeight": 9784,
+        "innerHeight": 720,
+        "overflowX": false,
+        "scrollWidth": 1265,
+        "innerWidth": 1280,
+        "sections": {
+          "prologue": {
+            "top": 0,
+            "height": 720,
+            "bottom": 720
+          },
+          "act1": {
+            "top": 720,
+            "height": 720,
+            "bottom": 1440
+          },
+          "workshop": {
+            "top": 5760,
+            "height": 720,
+            "bottom": 6480
+          },
+          "control-room": {
+            "top": 6480,
+            "height": 762,
+            "bottom": 7242
+          },
+          "concourse": {
+            "top": 7242,
+            "height": 844,
+            "bottom": 8086
+          },
+          "moments": {
+            "top": 8086,
+            "height": 774,
+            "bottom": 8860
+          },
+          "epilogue": {
+            "top": 8860,
+            "height": 723,
+            "bottom": 9584
+          }
+        }
+      },
+      "workshopCheck": {
+        "hotspots": [
+          {
+            "id": "neurospeak",
+            "w": 200,
+            "h": 121,
+            "t": 241,
+            "b": 361,
+            "l": 308,
+            "r": 508,
+            "fullyVisible": true,
+            "labelOpacity": "1",
+            "labelText": "NeuroSpeak"
+          },
+          {
+            "id": "eeg-rl",
+            "w": 200,
+            "h": 121,
+            "t": 241,
+            "b": 361,
+            "l": 635,
+            "r": 835,
+            "fullyVisible": true,
+            "labelOpacity": "1",
+            "labelText": "EEG-RL"
+          },
+          {
+            "id": "stock",
+            "w": 200,
+            "h": 121,
+            "t": 241,
+            "b": 361,
+            "l": 962,
+            "r": 1162,
+            "fullyVisible": true,
+            "labelOpacity": "1",
+            "labelText": "Stock Predictor"
+          },
+          {
+            "id": "lendiq",
+            "w": 200,
+            "h": 121,
+            "t": 464,
+            "b": 585,
+            "l": 308,
+            "r": 508,
+            "fullyVisible": true,
+            "labelOpacity": "1",
+            "labelText": "LendIQ"
+          },
+          {
+            "id": "urbaniq",
+            "w": 200,
+            "h": 121,
+            "t": 464,
+            "b": 585,
+            "l": 635,
+            "r": 835,
+            "fullyVisible": true,
+            "labelOpacity": "1",
+            "labelText": "UrbanIQ"
+          },
+          {
+            "id": "geoai",
+            "w": 200,
+            "h": 121,
+            "t": 464,
+            "b": 585,
+            "l": 962,
+            "r": 1162,
+            "fullyVisible": true,
+            "labelOpacity": "1",
+            "labelText": "Geo AI"
+          }
+        ],
+        "makerRect": {
+          "t": 358,
+          "b": 660,
+          "l": 18,
+          "r": 223
+        },
+        "plaques": [
+          {
+            "text": "Mentaify — AI student wellness app ·",
+            "t": 142,
+            "b": 172,
+            "l": 168,
+            "r": 574,
+            "z": "auto",
+            "inBounds": true
+          },
+          {
+            "text": "Prashikshan — Smart India Hackathon ",
+            "t": 142,
+            "b": 172,
+            "l": 594,
+            "r": 1098,
+            "z": "auto",
+            "inBounds": true
+          }
+        ],
+        "controlHeaderVisibleDuringWorkshop": false,
+        "controlHeaderTop": 786
+      },
+      "rideCheck": {
+        "narrs": [
+          {
+            "cls": "transit-layer transit-narration",
+            "op": "1",
+            "fs": "16px",
+            "text": "A night train is the only honest way to ",
+            "t": 0,
+            "b": 720
+          },
+          {
+            "cls": "transit-narration__line",
+            "op": "0.9996",
+            "fs": "32px",
+            "text": "A night train is the only honest way to ",
+            "t": 216,
+            "b": 348
+          },
+          {
+            "cls": "transit-narration__line",
+            "op": "0",
+            "fs": "32px",
+            "text": "Somewhere between one platform and the n",
+            "t": 216,
+            "b": 304
+          }
+        ],
+        "chips": []
+      },
+      "overlapSummary": {
+        "samplePositions": 33,
+        "positionsWithOverlaps": 15,
+        "railCollisionCount": 0,
+        "totalContentOverlaps": 53,
+        "samples": [
+          {
+            "scrollY": 280,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.billboard__bio-lead",
+                "text": "They say I'm smart, funny, and lazy, usual",
+                "scrollY": 280,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 12,
+                  "b": 90,
+                  "l": 86,
+                  "r": 618
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.transit-narration__line",
+                "text": "A night train is the only honest way to ar",
+                "scrollY": 280,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 656,
+                  "b": 788,
+                  "l": 83,
+                  "r": 700
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 560,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.billboard__scroll-hint",
+                "text": "Kind. Curious. Unhurried.",
+                "scrollY": 560,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 18,
+                  "b": 36,
+                  "l": 86,
+                  "r": 664
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 5320,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.transit-narration__line",
+                "text": "Somewhere between one platform and the nex",
+                "scrollY": 5320,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": -64,
+                  "b": 24,
+                  "l": 83,
+                  "r": 700
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "div.workshop-hotspot",
+                "text": "NeuroSpeak",
+                "scrollY": 5320,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 681,
+                  "b": 801,
+                  "l": 308,
+                  "r": 508
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "div.workshop-hotspot",
+                "text": "EEG-RL",
+                "scrollY": 5320,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 681,
+                  "b": 801,
+                  "l": 635,
+                  "r": 835
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "div.workshop-hotspot",
+                "text": "Stock Predictor",
+                "scrollY": 5320,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 681,
+                  "b": 801,
+                  "l": 962,
+                  "r": 1162
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 5600,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "nav.r1-rail",
+                "content": "div.workshop-hotspot",
+                "text": "LendIQ",
+                "scrollY": 5600,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 624,
+                  "b": 745,
+                  "l": 308,
+                  "r": 508
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "div.workshop-hotspot",
+                "text": "UrbanIQ",
+                "scrollY": 5600,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 624,
+                  "b": 745,
+                  "l": 635,
+                  "r": 835
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "div.workshop-hotspot",
+                "text": "Geo AI",
+                "scrollY": 5600,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 624,
+                  "b": 745,
+                  "l": 962,
+                  "r": 1162
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 5880,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "div.workshop-plaque",
+                "text": "Mentaify — AI student wellness app · SIH 2",
+                "scrollY": 5880,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 22,
+                  "b": 52,
+                  "l": 168,
+                  "r": 574
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "div.workshop-plaque",
+                "text": "Prashikshan — Smart India Hackathon · ~1,0",
+                "scrollY": 5880,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 22,
+                  "b": 52,
+                  "l": 594,
+                  "r": 1097
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.workshop__narration",
+                "text": "The room smells of solder and unfinished s",
+                "scrollY": 5880,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": -32,
+                  "b": 4,
+                  "l": 211,
+                  "r": 1054
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.control-room__kicker",
+                "text": "04 · CONTROL CABIN INTERLOCK",
+                "scrollY": 5880,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 666,
+                  "b": 690,
+                  "l": 498,
+                  "r": 767
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.control-room__narration",
+                "text": "In a control room nothing moves unless som",
+                "scrollY": 5880,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 700,
+                  "b": 768,
+                  "l": 352,
+                  "r": 913
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 6160,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "div.workshop-hotspot",
+                "text": "LendIQ",
+                "scrollY": 6160,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 64,
+                  "b": 185,
+                  "l": 308,
+                  "r": 508
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "div.workshop-hotspot",
+                "text": "UrbanIQ",
+                "scrollY": 6160,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 64,
+                  "b": 185,
+                  "l": 635,
+                  "r": 835
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "div.workshop-hotspot",
+                "text": "Geo AI",
+                "scrollY": 6160,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 64,
+                  "b": 185,
+                  "l": 962,
+                  "r": 1162
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 6720,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.concourse__narration",
+                "text": "A station is not only platforms. It is the",
+                "scrollY": 6720,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 619,
+                  "b": 751,
+                  "l": 297,
+                  "r": 968
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 7000,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "Startup Talks & Campus Stages",
+                "scrollY": 7000,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 634,
+                  "b": 663,
+                  "l": 338,
+                  "r": 739
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "GDG AI/ML Sessions (GITS Udaipur)",
+                "scrollY": 7000,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 667,
+                  "b": 695,
+                  "l": 338,
+                  "r": 739
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "Google Gemini Student Ambassador Talks",
+                "scrollY": 7000,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 700,
+                  "b": 728,
+                  "l": 338,
+                  "r": 739
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "Technical Research Papers",
+                "scrollY": 7000,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 634,
+                  "b": 663,
+                  "l": 793,
+                  "r": 1194
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "System Architecture & Experiment Notes",
+                "scrollY": 7000,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 667,
+                  "b": 695,
+                  "l": 793,
+                  "r": 1194
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "Philosophy, History & Long-Form Writing",
+                "scrollY": 7000,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 700,
+                  "b": 728,
+                  "l": 793,
+                  "r": 1194
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 7280,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.concourse__kicker",
+                "text": "05 · GRAND CONCOURSE HALL",
+                "scrollY": 7280,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 27,
+                  "b": 51,
+                  "l": 512,
+                  "r": 752
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.concourse__narration",
+                "text": "A station is not only platforms. It is the",
+                "scrollY": 7280,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 59,
+                  "b": 191,
+                  "l": 297,
+                  "r": 968
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "Google Student Ambassador (Gemini Program ",
+                "scrollY": 7280,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 640,
+                  "b": 668,
+                  "l": 338,
+                  "r": 739
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "ML internship at Infyntrek",
+                "scrollY": 7280,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 672,
+                  "b": 701,
+                  "l": 338,
+                  "r": 739
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "Mountains & Quiet Notebooks",
+                "scrollY": 7280,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 658,
+                  "b": 687,
+                  "l": 793,
+                  "r": 1194
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "li.concourse-stall__pin",
+                "text": "Friendly Neighbourhood Builder Ethos",
+                "scrollY": 7280,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 691,
+                  "b": 719,
+                  "l": 793,
+                  "r": 1194
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 7560,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.concourse-stall__copy",
+                "text": "I speak to large audiences at campus stage",
+                "scrollY": 7560,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": -10,
+                  "b": 65,
+                  "l": 338,
+                  "r": 739
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.concourse-stall__copy",
+                "text": "I write research papers alongside building",
+                "scrollY": 7560,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": -10,
+                  "b": 65,
+                  "l": 793,
+                  "r": 1194
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.moments__narration",
+                "text": "Every photograph on this wall is a platfor",
+                "scrollY": 7560,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 629,
+                  "b": 662,
+                  "l": 359,
+                  "r": 906
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 7840,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.concourse-stall__copy",
+                "text": "Platforms carried alongside the main track",
+                "scrollY": 7840,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": -18,
+                  "b": 37,
+                  "l": 338,
+                  "r": 739
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "li.concourse-stall__pin",
+                "text": "GDG AI/ML Lead (college)",
+                "scrollY": 7840,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 47,
+                  "b": 75,
+                  "l": 338,
+                  "r": 739
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.concourse-stall__copy",
+                "text": "Away from keyboards and soldering benches,",
+                "scrollY": 7840,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": -18,
+                  "b": 56,
+                  "l": 793,
+                  "r": 1194
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "li.concourse-stall__pin",
+                "text": "Space, History & Philosophy",
+                "scrollY": 7840,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 65,
+                  "b": 94,
+                  "l": 793,
+                  "r": 1194
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 8120,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.moments__kicker",
+                "text": "06 · PLATFORM GALLERY",
+                "scrollY": 8120,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 34,
+                  "b": 58,
+                  "l": 532,
+                  "r": 733
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.moments__narration",
+                "text": "Every photograph on this wall is a platfor",
+                "scrollY": 8120,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 69,
+                  "b": 102,
+                  "l": 359,
+                  "r": 906
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 8400,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "h3.hoarding__caption",
+                "text": "HackX 4.0, 2026",
+                "scrollY": 8400,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 67,
+                  "b": 95,
+                  "l": 295,
+                  "r": 427
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "h3.hoarding__caption",
+                "text": "Techmanthan, 2026",
+                "scrollY": 8400,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 67,
+                  "b": 95,
+                  "l": 655,
+                  "r": 817
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "h3.epilogue__contact-title",
+                "text": "Write directly to my inbox",
+                "scrollY": 8400,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 657,
+                  "b": 699,
+                  "l": 661,
+                  "r": 1178
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.epilogue__contact-sub",
+                "text": "Replies go straight to rakshittrivedi106@g",
+                "scrollY": 8400,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 703,
+                  "b": 725,
+                  "l": 661,
+                  "r": 1178
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 8680,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "h3.hoarding__caption",
+                "text": "MUJ HackX 3.0, 2025",
+                "scrollY": 8680,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 70,
+                  "b": 98,
+                  "l": 295,
+                  "r": 467
+                }
+              },
+              {
+                "fixed": "header.r1-chrome",
+                "content": "h3.hoarding__caption",
+                "text": "Startup Talks, 2025",
+                "scrollY": 8680,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 70,
+                  "b": 98,
+                  "l": 655,
+                  "r": 815
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "textarea",
+                "text": "",
+                "scrollY": 8680,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 559,
+                  "b": 667,
+                  "l": 661,
+                  "r": 1178
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "button.epilogue__submit",
+                "text": "Send message →",
+                "scrollY": 8680,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 697,
+                  "b": 732,
+                  "l": 1027,
+                  "r": 1178
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          },
+          {
+            "scrollY": 8960,
+            "fixedCount": 2,
+            "fixedSummary": [
+              {
+                "selector": "header.r1-chrome",
+                "rect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 72
+                },
+                "z": "100"
+              },
+              {
+                "selector": "nav.r1-rail",
+                "rect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265,
+                  "h": 60
+                },
+                "z": "110"
+              }
+            ],
+            "overlaps": [
+              {
+                "fixed": "header.r1-chrome",
+                "content": "p.epilogue__kicker",
+                "text": "07 · DAWN PLATFORM",
+                "scrollY": 8960,
+                "fixedRect": {
+                  "t": 0,
+                  "b": 72,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": -20,
+                  "b": 4,
+                  "l": 232,
+                  "r": 404
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "a.site-footer__link",
+                "text": "Email",
+                "scrollY": 8960,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 666,
+                  "b": 684,
+                  "l": 51,
+                  "r": 91
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "a.site-footer__link",
+                "text": "LinkedIn",
+                "scrollY": 8960,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 666,
+                  "b": 684,
+                  "l": 107,
+                  "r": 172
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "a.site-footer__link",
+                "text": "GitHub",
+                "scrollY": 8960,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 666,
+                  "b": 684,
+                  "l": 188,
+                  "r": 236
+                }
+              },
+              {
+                "fixed": "nav.r1-rail",
+                "content": "p.site-footer__footnote",
+                "text": "Spider-Man is a Marvel character, mentione",
+                "scrollY": 8960,
+                "fixedRect": {
+                  "t": 660,
+                  "b": 720,
+                  "l": 0,
+                  "r": 1265
+                },
+                "contentRect": {
+                  "t": 665,
+                  "b": 684,
+                  "l": 586,
+                  "r": 1214
+                }
+              }
+            ],
+            "railCollisions": [],
+            "fixedSelfOverlaps": []
+          }
+        ]
+      },
+      "navBtnStates": [
+        {
+          "scrollY": 0,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 280,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 560,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 840,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 1120,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 1400,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 1680,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 1960,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 2240,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 2520,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 2800,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 3080,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 3360,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 3640,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 3920,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 4200,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 4480,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 4760,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 5040,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 5320,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 5600,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 5880,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 6160,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 6440,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 6720,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 7000,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 7280,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 7560,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 7840,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 8120,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 8400,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 8680,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        },
+        {
+          "scrollY": 8960,
+          "railCount": 7,
+          "railLabels": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "activeRail": [
+            "Home Base",
+            "Ride",
+            "Workshop",
+            "Control Cabin",
+            "Concourse",
+            "Gallery",
+            "Departure"
+          ],
+          "nextBtnText": null,
+          "hudBottom": 72,
+          "brandBottom": null,
+          "railTop": 660,
+          "railHeight": 60
+        }
+      ],
+      "smallTextCount": 29,
+      "smallText": [
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Machine Learning",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Reinforcement Learning",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Signal Processing",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "NLP",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 22,
+            "h": 14
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Embedded Systems (ESP32)",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 42
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Geospatial AI",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Python & NumPy",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Full-Stack Web",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Research Writing",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "act-3",
+          "selector": "span.lever-unit__label",
+          "text": "Public Speaking",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "500",
+          "rect": {
+            "w": 78,
+            "h": 28
+          }
+        },
+        {
+          "section": "concourse",
+          "selector": "span.concourse-stall__kicker",
+          "text": "THE LOUDSPEAKER",
+          "fontSize": 10.4,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 164,
+            "h": 14
+          }
+        },
+        {
+          "section": "concourse",
+          "selector": "span.concourse-stall__kicker",
+          "text": "THE READING ROOM",
+          "fontSize": 10.4,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 198,
+            "h": 14
+          }
+        },
+        {
+          "section": "concourse",
+          "selector": "span.concourse-stall__kicker",
+          "text": "THE NOTICE BOARD",
+          "fontSize": 10.4,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 201,
+            "h": 14
+          }
+        },
+        {
+          "section": "concourse",
+          "selector": "span.concourse-stall__kicker",
+          "text": "OPEN STALL",
+          "fontSize": 10.4,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 221,
+            "h": 14
+          }
+        },
+        {
+          "section": "moments",
+          "selector": "span.hoarding__count",
+          "text": "4 photos",
+          "fontSize": 10.56,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 59,
+            "h": 16
+          }
+        },
+        {
+          "section": "moments",
+          "selector": "span.hoarding__count",
+          "text": "5 photos",
+          "fontSize": 10.56,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 59,
+            "h": 16
+          }
+        },
+        {
+          "section": "moments",
+          "selector": "span.hoarding__count",
+          "text": "6 photos",
+          "fontSize": 10.56,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 59,
+            "h": 16
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "a.epilogue__link",
+          "text": "LinkedIn",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 90,
+            "h": 32
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "a.epilogue__link",
+          "text": "GitHub",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 75,
+            "h": 32
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "button.epilogue__link.epilogue__link--copy",
+          "text": "rakshittrivedi106@gmail.com",
+          "fontSize": 10.88,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 215,
+            "h": 32
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "p.epilogue__contact-kicker",
+          "text": "DIRECT DISPATCH · END OF THE LINE",
+          "fontSize": 10.4,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 517,
+            "h": 16
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "label",
+          "text": "Name",
+          "fontSize": 10.56,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 252,
+            "h": 16
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "label",
+          "text": "Email",
+          "fontSize": 10.56,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 252,
+            "h": 16
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "label",
+          "text": "Message",
+          "fontSize": 10.56,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 52,
+            "h": 16
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "span.epilogue__counter",
+          "text": "0 / 1200",
+          "fontSize": 9.92,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 48,
+            "h": 15
+          }
+        },
+        {
+          "section": "epilogue",
+          "selector": "button.epilogue__submit",
+          "text": "Send message →",
+          "fontSize": 11.52,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "600",
+          "rect": {
+            "w": 151,
+            "h": 35
+          }
+        },
+        {
+          "section": "site-footer",
+          "selector": "a.site-footer__link",
+          "text": "Email",
+          "fontSize": 11.84,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 40,
+            "h": 18
+          }
+        },
+        {
+          "section": "site-footer",
+          "selector": "a.site-footer__link",
+          "text": "LinkedIn",
+          "fontSize": 11.84,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 64,
+            "h": 18
+          }
+        },
+        {
+          "section": "site-footer",
+          "selector": "a.site-footer__link",
+          "text": "GitHub",
+          "fontSize": 11.84,
+          "fontFamily": "JetBrains Mono",
+          "fontWeight": "400",
+          "rect": {
+            "w": 48,
+            "h": 18
+          }
+        }
+      ],
+      "lowContrastCount": 2,
+      "lowContrast": [
+        {
+          "section": "act-2",
+          "selector": "div.workshop-plaque",
+          "text": "Mentaify — AI student wellness app · SIH 2025",
+          "fontSize": 12,
+          "ratio": 1.09,
+          "threshold": 4.5,
+          "fg": "rgb(24,20,16)",
+          "bg": "rgb(7,8,11)"
+        },
+        {
+          "section": "act-2",
+          "selector": "div.workshop-plaque",
+          "text": "Prashikshan — Smart India Hackathon · ~1,000 active user",
+          "fontSize": 12,
+          "ratio": 1.09,
+          "threshold": 4.5,
+          "fg": "rgb(24,20,16)",
+          "bg": "rgb(7,8,11)"
+        }
+      ],
+      "placeholderIssues": [
+        {
+          "selector": "input#epilogue-name",
+          "placeholder": "Your name",
+          "ratio": 4.35,
+          "fg": "rgb(117, 117, 117)",
+          "bg": "rgb(7,8,11)",
+          "fontSize": 15.04
+        },
+        {
+          "selector": "input#epilogue-email",
+          "placeholder": "you@domain.com",
+          "ratio": 4.35,
+          "fg": "rgb(117, 117, 117)",
+          "bg": "rgb(7,8,11)",
+          "fontSize": 15.04
+        },
+        {
+          "selector": "textarea#epilogue-message",
+          "placeholder": "Project idea, hackathon, talk invite, or just say hello...",
+          "ratio": 4.35,
+          "fg": "rgb(117, 117, 117)",
+          "bg": "rgb(7,8,11)",
+          "fontSize": 15.04
+        }
+      ],
+      "modalCheck": {
+        "found": true,
+        "panelZ": "150",
+        "panelRect": {
+          "w": 960,
+          "h": 488,
+          "t": 116,
+          "b": 604
+        },
+        "svgViewBox": "0 0 960 340",
+        "svgRect": {
+          "w": 604,
+          "h": 220
+        },
+        "svgTextSample": [
+          {
+            "text": "µV EOG",
+            "fs": "10px"
+          },
+          {
+            "text": "ADC 250 Hz",
+            "fs": "10px"
+          },
+          {
+            "text": "alt switch",
+            "fs": "10px"
+          },
+          {
+            "text": "speak",
+            "fs": "10px"
+          },
+          {
+            "text": "event log",
+            "fs": "10px"
+          },
+          {
+            "text": "EOG Electrodes",
+            "fs": "11.5px"
+          },
+          {
+            "text": "SignalConditioning",
+            "fs": "11.5px"
+          },
+          {
+            "text": "Touch Sensor",
+            "fs": "11.5px"
+          },
+          {
+            "text": "ESP32 BlinkDetection",
+            "fs": "11.5px"
+          },
+          {
+            "text": "Voice / AlertOutput",
+            "fs": "11.5px"
+          }
+        ],
+        "bodyOverflow": "visible",
+        "htmlOverflow": "visible",
+        "backdropFilter": "none",
+        "plaques": [
+          {
+            "text": "Mentaify — AI student we",
+            "z": "auto",
+            "overlapsPanel": false
+          },
+          {
+            "text": "Prashikshan — Smart Indi",
+            "z": "auto",
+            "overlapsPanel": false
+          }
+        ]
+      }
+    }
+  },
+  "consoleErrors": []
+}

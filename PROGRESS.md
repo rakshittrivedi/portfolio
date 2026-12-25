@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** UI/UX Polish R2 — Phase 0 Audit Complete (stopped for owner approval before Phase 1 CSS/layout changes)
+- **Current Milestone:** UI/UX Polish R2 — Phase 1, Phase 2 & Phase 3 (P0) Complete (stopped at P0 checkpoint for owner review)
 - **Active Branch:** `ui/r2-polish` (branched from tag `pre-ui-r2` @ `76cec61`)
-- **Last Completed Task ID:** `R2-PHASE0` (Tag `pre-ui-r2` pushed, 45 baseline screenshots in `qa/baseline-ui-r2/` across `390`/`768`/`1280`/`1440`/`1920`, automated contrast/type/overlap audit in `UI-AUDIT-R2.md`)
-- **Next Task ID:** `R2-PHASE1` (Global z-index & layout vars `--hud-h`/`--rail-h`, colour roles + act temperatures, type floor, 2 card variants — awaiting approval)
+- **Last Completed Task ID:** `R2-P0` (Tokens/z-index/layout vars, 7-stop clickable rail, dynamic next-section HUD button, docked Skip link, Home Base legible name + Part 1–4 controls + seam fix, Ride 22–34px single-line narration + brighter corridor, Workshop 3×2/2×3 visible-label hotspots with zero overlap)
+- **Next Task ID:** `R2-P1P2` (Type floor across Control/Concourse/Gallery/Epilogue/Footer, Architecture modal SVG scaling + blur/scroll lock/focus trap/plaque stacking, Concourse summary expand controls, Workshop↔Control separation, responsive Gallery, Footer & Contact Form contrast/clipping — awaiting approval)
 
 ## Source of Truth Verified
 - `/requirements.md`
