@@ -1,10 +1,10 @@
 # Progress — Signal Express Portfolio
 
 ## Status
-- **Current Milestone:** M13 Complete (Local QA, Lighthouse 100/100/100/92, Security Audit, SEO & 4-Breakpoint Chrome QA) — Ready for M14 Launch / Deploy & Remaining Cross-Browser Verification
-- **Active Branch:** `revision/r1-direction` (canonical R1 active by default; `VITE_REV=m4` retains M4 baseline)
-- **Last Completed Task ID:** `M13-T07` (SEO meta tags, Open Graph, canonical URL, Person JSON-LD; plus `M12-T01`..`M12-T04` code-first line-art polish, `M13-T01`..`M13-T03`, and `4`-breakpoint Chromium QA sweep)
-- **Next Task ID:** `M14-T01` (Launch readiness sign-off, Safari/Firefox cross-browser check, Cloudflare Worker & Vercel production deploy)
+- **Current Milestone:** UI/UX Polish R2 — Phase 0 Audit Complete (stopped for owner approval before Phase 1 CSS/layout changes)
+- **Active Branch:** `ui/r2-polish` (branched from tag `pre-ui-r2` @ `76cec61`)
+- **Last Completed Task ID:** `R2-PHASE0` (Tag `pre-ui-r2` pushed, 45 baseline screenshots in `qa/baseline-ui-r2/` across `390`/`768`/`1280`/`1440`/`1920`, automated contrast/type/overlap audit in `UI-AUDIT-R2.md`)
+- **Next Task ID:** `R2-PHASE1` (Global z-index & layout vars `--hud-h`/`--rail-h`, colour roles + act temperatures, type floor, 2 card variants — awaiting approval)
 
 ## Source of Truth Verified
 - `/requirements.md`
